@@ -732,3 +732,209 @@ stage1:
         - {id: m12-l09, title: "Code Coverage and Regression Testing"}
         - {id: m12-l10, title: "Test-Driven Development"}
         - {id: m12-l13, title: "Edge Cases and Maintainable Test Suites", covers: "Added in the Level 1 audit"}
+
+# ---------------------------------------------------------------------------------------------
+# Stage 2: ids are globally unique (s02-mXX, s02-mXX-lYY, s02-t-…); see docs/STAGE-2-PLAN.md
+stage2:
+  id: 2
+  title: "Mathematics & ML Foundations"
+  objective: >-
+    Build the mathematical intuition an AI engineer needs (vectors and matrices, derivatives and
+    gradients, probability and statistics) and use it to implement and evaluate machine-learning
+    models and small neural networks from scratch in NumPy, so that later stages on deep learning,
+    LLMs and embeddings rest on understanding rather than magic.
+  passMark: 80
+  finalSummary: "Linear algebra, calculus, probability and statistics, machine-learning fundamentals and neural networks: concepts, NumPy code reading, debugging and from-scratch implementations."
+  finalDescription: "The final exam combines everything in Stage 2: linear algebra with NumPy, derivatives and gradients, probability and statistical inference, the machine-learning workflow and its metrics, and neural networks trained with backpropagation. It mixes concept questions, shape and output prediction, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s02-t-linalg
+      title: "Linear Algebra"
+      exams:
+        - {module: s02-m01, title: "Linear Algebra Exam", short: "Linear Algebra"}
+      children:
+        - id: s02-t-linalg-vectors
+          title: "Vectors & Matrices"
+          lessons: [s02-m01-l01, s02-m01-l02, s02-m01-l03, s02-m01-l04]
+        - id: s02-t-linalg-dot
+          title: "Dot Products"
+          lessons: [s02-m01-l05, s02-m01-l06, s02-m01-l07]
+        - id: s02-t-linalg-matmul
+          title: "Matrix Multiplication"
+          lessons: [s02-m01-l08, s02-m01-l09, s02-m01-l10, s02-m01-l11, s02-m01-l12]
+        - id: s02-t-linalg-eigen
+          title: "Eigenvalues & Eigenvectors"
+          lessons: [s02-m01-l13, s02-m01-l14, s02-m01-l15]
+    - id: s02-t-calculus
+      title: "Calculus"
+      exams:
+        - {module: s02-m02, title: "Calculus Exam", short: "Calculus"}
+      children:
+        - id: s02-t-calc-derivatives
+          title: "Derivatives"
+          lessons: [s02-m02-l01, s02-m02-l02, s02-m02-l03]
+        - id: s02-t-calc-partial
+          title: "Partial Derivatives"
+          lessons: [s02-m02-l04, s02-m02-l05, s02-m02-l06]
+        - id: s02-t-calc-gradients
+          title: "Gradients"
+          lessons: [s02-m02-l07, s02-m02-l08, s02-m02-l09]
+        - id: s02-t-calc-chain
+          title: "Chain Rule"
+          lessons: [s02-m02-l10, s02-m02-l11, s02-m02-l12]
+    - id: s02-t-probstats
+      title: "Probability & Statistics"
+      exams:
+        - {module: s02-m03, title: "Probability & Statistics Exam", short: "Prob & Stats"}
+      children:
+        - id: s02-t-prob-distributions
+          title: "Probability Distributions"
+          lessons: [s02-m03-l01, s02-m03-l02, s02-m03-l03, s02-m03-l04, s02-m03-l05]
+        - id: s02-t-prob-bayes
+          title: "Bayes' Theorem"
+          lessons: [s02-m03-l06, s02-m03-l07, s02-m03-l08]
+        - id: s02-t-prob-meanvar
+          title: "Mean & Variance"
+          lessons: [s02-m03-l09, s02-m03-l10, s02-m03-l11]
+        - id: s02-t-prob-inference
+          title: "Statistical Inference"
+          lessons: [s02-m03-l12, s02-m03-l13, s02-m03-l14, s02-m03-l15, s02-m03-l16]
+    - id: s02-t-ml
+      title: "Machine Learning Fundamentals"
+      exams:
+        - {module: s02-m04, title: "Machine Learning Fundamentals Exam", short: "ML"}
+      children:
+        - id: s02-t-ml-paradigms
+          title: "Supervised & Unsupervised Learning"
+          lessons: [s02-m04-l01, s02-m04-l02, s02-m04-l03, s02-m04-l04, s02-m04-l05]
+        - id: s02-t-ml-traintest
+          title: "Training & Testing"
+          lessons: [s02-m04-l06, s02-m04-l07, s02-m04-l08]
+        - id: s02-t-ml-fit
+          title: "Overfitting & Underfitting"
+          lessons: [s02-m04-l09, s02-m04-l10, s02-m04-l11]
+        - id: s02-t-ml-loss
+          title: "Loss Functions"
+          lessons: [s02-m04-l12, s02-m04-l13, s02-m04-l14, s02-m04-l15]
+        - id: s02-t-ml-eval
+          title: "Model Evaluation"
+          lessons: [s02-m04-l16, s02-m04-l17, s02-m04-l18, s02-m04-l19]
+    - id: s02-t-dl
+      title: "Deep Learning Fundamentals"
+      exams:
+        - {module: s02-m05, title: "Deep Learning Fundamentals Exam", short: "DL"}
+      children:
+        - id: s02-t-dl-nn
+          title: "Neural Networks"
+          lessons: [s02-m05-l01, s02-m05-l02, s02-m05-l03]
+        - id: s02-t-dl-backprop
+          title: "Backpropagation"
+          lessons: [s02-m05-l04, s02-m05-l05]
+        - id: s02-t-dl-gd
+          title: "Gradient Descent"
+          lessons: [s02-m05-l06, s02-m05-l07]
+        - id: s02-t-dl-activations
+          title: "Activation Functions"
+          lessons: [s02-m05-l08, s02-m05-l09]
+        - id: s02-t-dl-together
+          title: "Putting It Together"
+          extra: true
+          lessons: [s02-m05-l10, s02-m05-l11]
+  modules:
+    - id: s02-m01
+      num: 1
+      title: Linear Algebra
+      outcome: Represent data as vectors and matrices, reason about shapes, and use dot products, matrix products and eigen-decompositions in NumPy.
+      lessons:
+        - {id: s02-m01-l01, title: "Scalars, Vectors, Matrices and NumPy Arrays"}
+        - {id: s02-m01-l02, title: "Vector Operations and Geometry"}
+        - {id: s02-m01-l03, title: "Norms and Distances"}
+        - {id: s02-m01-l04, title: "Special Matrices: Transpose, Identity and Inverse"}
+        - {id: s02-m01-l05, title: "The Dot Product and the Angle Between Vectors"}
+        - {id: s02-m01-l06, title: "Projections"}
+        - {id: s02-m01-l07, title: "Cosine Similarity"}
+        - {id: s02-m01-l08, title: "Matrix Multiplication as Transformation"}
+        - {id: s02-m01-l09, title: "Shapes, Rules and Broadcasting Pitfalls"}
+        - {id: s02-m01-l10, title: "Systems of Linear Equations"}
+        - {id: s02-m01-l11, title: "Linear Independence, Rank and Basis"}
+        - {id: s02-m01-l12, title: "Batch Operations: The Shape of ML"}
+        - {id: s02-m01-l13, title: "Eigenvalues and Eigenvectors: Intuition"}
+        - {id: s02-m01-l14, title: "Computing and Interpreting Eigenvalues"}
+        - {id: s02-m01-l15, title: "PCA and SVD Intuition"}
+    - id: s02-m02
+      num: 2
+      title: Calculus
+      outcome: Differentiate the functions used in ML, compute gradients by hand and numerically, and trace the chain rule through a computational graph.
+      lessons:
+        - {id: s02-m02-l01, title: "Rate of Change and Limits"}
+        - {id: s02-m02-l02, title: "Differentiation Rules"}
+        - {id: s02-m02-l03, title: "Derivatives of Common ML Functions"}
+        - {id: s02-m02-l04, title: "Multivariable Functions"}
+        - {id: s02-m02-l05, title: "Partial Derivatives"}
+        - {id: s02-m02-l06, title: "The Jacobian"}
+        - {id: s02-m02-l07, title: "The Gradient Vector"}
+        - {id: s02-m02-l08, title: "Gradient Descent Intuition"}
+        - {id: s02-m02-l09, title: "Numerical vs Analytical Gradients"}
+        - {id: s02-m02-l10, title: "The Chain Rule"}
+        - {id: s02-m02-l11, title: "Computational Graphs"}
+        - {id: s02-m02-l12, title: "The Chain Rule Through a Tiny Network"}
+    - id: s02-m03
+      num: 3
+      title: Probability & Statistics
+      outcome: Model uncertainty with distributions, update beliefs with Bayes' theorem, summarise data, and draw sound conclusions from samples and experiments.
+      lessons:
+        - {id: s02-m03-l01, title: "Probability Basics"}
+        - {id: s02-m03-l02, title: "Random Variables and Expectation"}
+        - {id: s02-m03-l03, title: "Discrete Distributions: Bernoulli, Binomial, Categorical"}
+        - {id: s02-m03-l04, title: "Continuous Distributions and the Gaussian"}
+        - {id: s02-m03-l05, title: "Softmax as a Categorical Distribution"}
+        - {id: s02-m03-l06, title: "Conditional Probability and Independence"}
+        - {id: s02-m03-l07, title: "Bayes' Theorem"}
+        - {id: s02-m03-l08, title: "A Naive Bayes Classifier from Scratch"}
+        - {id: s02-m03-l09, title: "Mean, Median and Mode"}
+        - {id: s02-m03-l10, title: "Variance and Standard Deviation"}
+        - {id: s02-m03-l11, title: "Covariance and Correlation"}
+        - {id: s02-m03-l12, title: "Sampling, the Law of Large Numbers and the CLT"}
+        - {id: s02-m03-l13, title: "Maximum Likelihood Estimation"}
+        - {id: s02-m03-l14, title: "Confidence Intervals"}
+        - {id: s02-m03-l15, title: "Hypothesis Tests and p-values"}
+        - {id: s02-m03-l16, title: "A/B Testing"}
+    - id: s02-m04
+      num: 4
+      title: Machine Learning Fundamentals
+      outcome: Frame problems as supervised or unsupervised learning, train and evaluate models without leakage, implement core algorithms from scratch and use scikit-learn properly.
+      lessons:
+        - {id: s02-m04-l01, title: "What Machine Learning Is"}
+        - {id: s02-m04-l02, title: "Regression vs Classification"}
+        - {id: s02-m04-l03, title: "k-Nearest Neighbours"}
+        - {id: s02-m04-l04, title: "Clustering with k-Means"}
+        - {id: s02-m04-l05, title: "Dimensionality Reduction in Practice"}
+        - {id: s02-m04-l06, title: "Train, Validation and Test Splits"}
+        - {id: s02-m04-l07, title: "Data Leakage"}
+        - {id: s02-m04-l08, title: "Cross-Validation"}
+        - {id: s02-m04-l09, title: "The Bias–Variance Trade-off"}
+        - {id: s02-m04-l10, title: "Regularisation: L1 and L2"}
+        - {id: s02-m04-l11, title: "Learning Curves and Model Complexity"}
+        - {id: s02-m04-l12, title: "Regression Losses: MSE and MAE"}
+        - {id: s02-m04-l13, title: "Cross-Entropy Loss"}
+        - {id: s02-m04-l14, title: "Linear Regression from Scratch"}
+        - {id: s02-m04-l15, title: "Logistic Regression from Scratch"}
+        - {id: s02-m04-l16, title: "Confusion Matrix, Precision, Recall and F1"}
+        - {id: s02-m04-l17, title: "ROC Curves and AUC"}
+        - {id: s02-m04-l18, title: "Regression Metrics"}
+        - {id: s02-m04-l19, title: "The scikit-learn Workflow and Comparing Models"}
+    - id: s02-m05
+      num: 5
+      title: Deep Learning Fundamentals
+      outcome: Build, train and debug a small neural network from scratch in NumPy, explaining every step of the forward pass, backpropagation and the update.
+      lessons:
+        - {id: s02-m05-l01, title: "The Artificial Neuron"}
+        - {id: s02-m05-l02, title: "Layers and the Forward Pass"}
+        - {id: s02-m05-l03, title: "Parameters, Initialisation and Capacity"}
+        - {id: s02-m05-l04, title: "Backpropagation by Hand"}
+        - {id: s02-m05-l05, title: "Vectorised Backpropagation"}
+        - {id: s02-m05-l06, title: "Batch, Stochastic and Mini-Batch Gradient Descent"}
+        - {id: s02-m05-l07, title: "Learning Rate and Momentum"}
+        - {id: s02-m05-l08, title: "Activation Functions: Sigmoid, tanh, ReLU and Softmax"}
+        - {id: s02-m05-l09, title: "Vanishing and Exploding Gradients"}
+        - {id: s02-m05-l10, title: "A Two-Layer Network from Scratch"}
+        - {id: s02-m05-l11, title: "Debugging and Diagnosing Training"}

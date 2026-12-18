@@ -6,7 +6,26 @@
   let pyPromise = null;
 
   const HELPER = `
-import sys, io, time, traceback, linecache
+import sys, io, os, time, traceback, linecache, warnings
+os.environ['MPLBACKEND'] = 'AGG'   # draw figures off-screen; they are returned as PNG images
+warnings.filterwarnings('ignore', message='.*(non-interactive|non-GUI backend).*')
+
+def __aiea_figures():
+    # collect every open matplotlib figure as base64 PNG, then close them all
+    plt = sys.modules.get('matplotlib.pyplot')
+    if plt is None:
+        return []
+    import base64
+    out = []
+    for num in plt.get_fignums():
+        b = io.BytesIO()
+        try:
+            plt.figure(num).savefig(b, format='png', dpi=96, bbox_inches='tight')
+            out.append(base64.b64encode(b.getvalue()).decode('ascii'))
+        except Exception as e:
+            print('(could not render figure: %s)' % e)
+    plt.close('all')
+    return out
 
 class _Timeout(BaseException):
     pass
@@ -110,7 +129,11 @@ def __aiea_run(code, check, limit=8.0):
             if _f.startswith(_tmp) or _f.startswith('/home/pyodide'):
                 sys.modules.pop(_name, None)
         sys.path[:] = _path_before
-    return ok, check_ok, buf.getvalue()
+    try:
+        figs = __aiea_figures()
+    except Exception:
+        figs = []
+    return ok, check_ok, buf.getvalue(), figs
 `;
 
   function loadScript(src) {
@@ -142,13 +165,18 @@ def __aiea_run(code, check, limit=8.0):
     if (/zoneinfo/.test(all)) { try { await py.loadPackage('tzdata'); } catch (e) { /* ignore */ } }
     const fn = py.globals.get('__aiea_run');
     const res = fn(code, check || null);
-    const [ok, checkOk, output] = res.toJs();
+    const [ok, checkOk, output, figs] = res.toJs();
     res.destroy && res.destroy();
-    return { ok, checkOk, output };
+    return { ok, checkOk, output, images: Array.from(figs || []) };
   }
+
+  /* packages the code imports that Pyodide has to download first (numpy, matplotlib, …) */
+  const HEAVY = /^\s*(?:import|from)\s+(numpy|pandas|scipy|sklearn|matplotlib|sympy|networkx|pydantic)\b/m;
+  function needsPackages(code) { return HEAVY.test(code || ''); }
 
   window.PyRunner = {
     run,
+    needsPackages,
     isReady: () => !!pyPromise,
     warm: () => getPyodide().catch(() => {}),
   };

@@ -188,7 +188,8 @@ def parse_source(path: Path) -> dict:
                 widget = None
             elif directive == "exercise":
                 ex = {"id": pos[0], "level": kw.get("level", "basic"), "title": kw.get("title", ""),
-                      "lesson": kw.get("lesson"), "prompt": [], "hints": []}
+                      "lesson": kw.get("lesson"), "kind": kw.get("kind", "code"),
+                      "prompt": [], "hints": []}
                 doc["exercises"].append(ex)
                 start(ex, "prompt")
             elif directive == "quiz":
@@ -196,7 +197,7 @@ def parse_source(path: Path) -> dict:
                      "prompt": [], "options": [], "explain": [], "accept": []}
                 doc["quiz"].append(q)
                 start(q, "prompt")
-            elif directive in ("starter", "solution", "check", "explain", "accept", "options"):
+            elif directive in ("starter", "solution", "check", "explain", "accept", "options", "rubric"):
                 start(cur, directive)
             elif directive == "hint":
                 cur["hints"].append([])
@@ -254,7 +255,13 @@ def compile_doc(doc: dict, path: Path, kind: str) -> dict:
 
     exs = []
     for ex in doc["exercises"]:
+        rubric = [md_inline(l.strip()[2:]) for l in ex.get("rubric", []) if l.strip().startswith("- ")]
+        if ex["kind"] == "rubric" and not rubric:
+            raise BuildError(f"{path}: exercise {ex['id']}: kind=rubric needs a @@rubric list of '- item' lines")
+        if ex["kind"] not in ("code", "rubric"):
+            raise BuildError(f"{path}: exercise {ex['id']}: unknown kind {ex['kind']}")
         exs.append({
+            "kind": ex["kind"], "rubric": rubric,
             "id": ex["id"], "level": ex["level"], "title": ex["title"], "lesson": ex.get("lesson"),
             "prompt": md_to_html(join(ex["prompt"])),
             "starter": strip_code_fence(join(ex.get("starter", []))),
@@ -292,30 +299,36 @@ def compile_doc(doc: dict, path: Path, kind: str) -> dict:
     return out
 
 
-# --------------------------------------------------------------------------- main
+# --------------------------------------------------------------------------- stages
 
-def main() -> int:
-    OUT.mkdir(exist_ok=True)
-    curriculum = yaml.safe_load((SRC / "curriculum.yaml").read_text(encoding="utf-8"))
-    projects_path = SRC / "projects.yaml"
-    projects = yaml.safe_load(projects_path.read_text(encoding="utf-8")) if projects_path.exists() else {}
-    if projects:
-        for p in projects.get("projects", []):
-            for key in ("overview", "body"):
-                if key in p:
-                    p[key + "_html"] = md_to_html(p.pop(key))
-            for ms in p.get("milestones", []):
-                if "detail" in ms:
-                    ms["detail_html"] = md_to_html(ms.pop("detail"))
-
+def build_stage(curriculum: dict, skey: str, roadmap: dict, all_ids: dict) -> int:
+    """Compile one stage: content-src/stageN/<module>/*.md -> data/stageN/<module>.js."""
     errors = 0
-    stage = curriculum["stage1"]
-    for module in stage["modules"]:
+    stage = curriculum[skey]
+    n = stage["id"]
+    if skey != f"stage{n}":
+        print(f"ERROR {skey}: id must be {skey[5:]}"); return 1
+    if n != 1:
+        stage.pop("parts", None)   # legacy fallback, Stage 1 only
+    print(f"Stage {n}: {stage.get('title')}")
+    rm = roadmap.get(n)
+    if rm and stage.get("title") != rm["title"]:
+        print(f"ERROR {skey}: title {stage.get('title')!r} differs from roadmap {rm['title']!r}"); errors += 1
+    src_dir, out_dir = SRC / skey, OUT / skey
+    for module in stage.get("modules", []):
         mid = module["id"]
-        mdir = SRC / "stage1" / mid
-        bundle = {"id": mid, "lessons": {}, "exam": None}
+        for ident in [mid] + [l["id"] for l in module["lessons"]]:
+            if ident in all_ids:
+                print(f"ERROR {skey}: id {ident} already used in {all_ids[ident]}"); errors += 1
+            all_ids[ident] = skey
+        if n != 1 and not re.fullmatch(rf"s{n:02d}-m\d\d", mid):
+            print(f"ERROR {skey}: module id {mid} should look like s{n:02d}-m01"); errors += 1
+        mdir = src_dir / mid
+        bundle = {"id": mid, "stage": n, "lessons": {}, "exam": None}
         ready = 0
         for lesson in module["lessons"]:
+            if n != 1 and not lesson["id"].startswith(mid + "-l"):
+                print(f"ERROR {skey}: lesson id {lesson['id']} should start with {mid}-l"); errors += 1
             f = mdir / f"{lesson['id']}.md"
             if f.exists():
                 try:
@@ -347,41 +360,112 @@ def main() -> int:
         else:
             module["examReady"] = False
         module["ready"] = ready == len(module["lessons"]) and module.get("examReady", False)
-        if ready:
-            (OUT / "stage1").mkdir(exist_ok=True)
+        if ready or bundle["exam"]:
+            out_dir.mkdir(parents=True, exist_ok=True)
             js = "ACADEMY.registerModule(" + json.dumps(bundle, ensure_ascii=False) + ");\n"
-            (OUT / "stage1" / f"{mid}.js").write_text(js, encoding="utf-8")
-            print(f"  {mid}: {ready}/{len(module['lessons'])} lessons, exam={'yes' if bundle['exam'] else 'no'}")
+            (out_dir / f"{mid}.js").write_text(js, encoding="utf-8")
+        print(f"  {mid}: {ready}/{len(module['lessons'])} lessons, exam={'yes' if bundle['exam'] else 'no'}")
 
-    # stage1.topics: the roadmap topic tree used for display; every lesson must appear exactly once
+    # topics: the roadmap topic tree used for display; every lesson must appear exactly once
     if stage.get("topics"):
-        placed = []
+        placed, tids = [], []
         def walk(ts):
             for t in ts:
+                tids.append(t["id"])
                 placed.extend(t.get("lessons", []))
                 walk(t.get("children", []))
         walk(stage["topics"])
-        known = [l["id"] for m in stage["modules"] for l in m["lessons"]]
+        for tid in tids:
+            if tid in all_ids:
+                print(f"ERROR {skey}: topic id {tid} already used in {all_ids[tid]}"); errors += 1
+            all_ids[tid] = skey
+            if n != 1 and not tid.startswith(f"s{n:02d}-t-"):
+                print(f"ERROR {skey}: topic id {tid} should start with s{n:02d}-t-"); errors += 1
+        known = [l["id"] for m in stage.get("modules", []) for l in m["lessons"]]
         dup = sorted({x for x in placed if placed.count(x) > 1})
         missing = sorted(set(known) - set(placed))
         unknown = sorted(set(placed) - set(known))
         for label, items in (("duplicated", dup), ("missing", missing), ("unknown", unknown)):
             if items:
-                print(f"ERROR stage1.topics: {label} lessons: {', '.join(items)}"); errors += 1
+                print(f"ERROR {skey}.topics: {label} lessons: {', '.join(items)}"); errors += 1
         if not (dup or missing or unknown):
             print(f"  topics: {len(stage['topics'])} groups, {len(placed)} lessons placed")
+        # the tree must not drift from the roadmap: top-level non-extra titles, in order
+        if rm and rm.get("topics"):
+            want = [t["title"] for t in rm["topics"]]
+            have = [t["title"] for t in stage["topics"] if not t.get("extra")]
+            if want != have:
+                print(f"ERROR {skey}.topics: top-level titles {have} differ from roadmap {want}"); errors += 1
+            for t in stage["topics"]:
+                rt = next((r for r in rm["topics"] if r["title"] == t["title"]), None)
+                if rt and rt.get("children"):
+                    kids = [c["title"] for c in t.get("children", []) if not c.get("extra")]
+                    if kids != rt["children"]:
+                        print(f"ERROR {skey}.topics: children of {t['title']!r} {kids} differ from roadmap {rt['children']}"); errors += 1
 
-    final_f = SRC / "stage1" / "final-exam.md"
+    final_f = src_dir / "final-exam.md"
+    stage["finalExamId"] = "final" if n == 1 else f"stage{n}-final"
     if final_f.exists():
         try:
             fe = compile_doc(parse_source(final_f), final_f, "exam")
-            (OUT / "stage1" / "final.js").write_text(
+            fe["stage"] = n
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "final.js").write_text(
                 "ACADEMY.registerFinal(" + json.dumps(fe, ensure_ascii=False) + ");\n", encoding="utf-8")
             stage["finalExamReady"] = True
+            print(f"  final exam: {len(fe['quiz'])} questions, {len(fe['exercises'])} challenges")
         except BuildError as e:
             print("ERROR", e); errors += 1
     else:
         stage["finalExamReady"] = False
+    return errors
+
+
+# --------------------------------------------------------------------------- main
+
+def main() -> int:
+    OUT.mkdir(exist_ok=True)
+    curriculum = yaml.safe_load((SRC / "curriculum.yaml").read_text(encoding="utf-8"))
+    projects_path = SRC / "projects.yaml"
+    projects = yaml.safe_load(projects_path.read_text(encoding="utf-8")) if projects_path.exists() else {}
+
+    errors = 0
+    stage_keys = sorted((k for k in curriculum if re.fullmatch(r"stage\d+", k)), key=lambda k: int(k[5:]))
+    roadmap = {r["id"]: r for r in curriculum.get("roadmap", [])}
+    all_ids: dict[str, str] = {}
+    for skey in stage_keys:
+        errors += build_stage(curriculum, skey, roadmap, all_ids)
+
+    # projects: projects.yaml (stage defaults to 1) plus optional projects-stageN.yaml files
+    all_projects = []
+    for p in projects.get("projects", []) if projects else []:
+        p.setdefault("stage", 1)
+        all_projects.append(p)
+    for extra in sorted(SRC.glob("projects-stage*.yaml")):
+        n = int(re.search(r"stage(\d+)", extra.name).group(1))
+        data = yaml.safe_load(extra.read_text(encoding="utf-8")) or {}
+        for p in data.get("projects", []):
+            p.setdefault("stage", n)
+            all_projects.append(p)
+    seen_p = set()
+    for p in all_projects:
+        if p["id"] in seen_p:
+            print(f"ERROR projects: duplicate id {p['id']}"); errors += 1
+        seen_p.add(p["id"])
+        for key in ("overview", "body"):
+            if key in p:
+                p[key + "_html"] = md_to_html(p.pop(key))
+        for ms in p.get("milestones", []):
+            if "detail" in ms:
+                ms["detail_html"] = md_to_html(ms.pop("detail"))
+        for mid in p.get("after", []):
+            if mid not in all_ids:
+                print(f"ERROR project {p['id']}: unknown module in after: {mid}"); errors += 1
+    for skey in stage_keys:
+        n = curriculum[skey]["id"]
+        cnt = sum(1 for p in all_projects if p["stage"] == n)
+        print(f"  {skey}: {cnt} projects")
+    projects = {"projects": all_projects}
 
     curriculum["projects"] = projects.get("projects", [])
     (OUT / "curriculum.js").write_text(

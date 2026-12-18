@@ -3,10 +3,13 @@
 Runs every runnable Python example in the lesson sources and every exercise's
 reference solution against its automatic checks.
 
-Usage: python3 tools/verify_content.py [m01-l03 ...]
+Usage: python3 tools/verify_content.py [FILTER ...]
+  FILTER matches a file name (m01-l03, s02-m01-l04, exam) or a folder (stage2, s02-m03).
+  No filter = every stage. Stage 2+ needs numpy, scipy, pandas, scikit-learn, matplotlib.
 Examples that are *meant* to fail should contain an error comment; the report
 lists every block that raised so a human can confirm it was intentional.
 """
+import os
 import re
 import subprocess
 import sys
@@ -23,7 +26,8 @@ def run(code: str, stdin: str = "Riham\n42\n3\nyes\n") -> tuple[int, str]:
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
         f.write(code)
     try:
-        p = subprocess.run([sys.executable, f.name], input=stdin, capture_output=True, text=True, timeout=20)
+        env = dict(os.environ, MPLBACKEND="Agg")   # figures render off-screen, as in the browser
+        p = subprocess.run([sys.executable, f.name], input=stdin, capture_output=True, text=True, timeout=60, env=env)
         return p.returncode, (p.stdout + p.stderr)
     except subprocess.TimeoutExpired:
         return 99, "TIMEOUT"
@@ -35,10 +39,11 @@ def last_line(out: str) -> str:
 
 
 def main(filters):
-    files = sorted((SRC / "stage1").rglob("*.md"))
+    files = sorted(SRC.glob("stage*/**/*.md"))
     total = errs = 0
     for f in files:
-        if filters and not any(x in f.name for x in filters):
+        rel = f.relative_to(SRC).as_posix()
+        if filters and not any(x in f.name or f"{x}/" in rel + "/" or rel.startswith(x + "/") for x in filters):
             continue
         doc = parse_source(f)
         raw = "\n".join(join(s["md"]) for s in doc["sections"].values())
@@ -84,6 +89,16 @@ def main(filters):
                 print(f"  EXERCISE {ex['id']} solution FAILED its check: {last_line(out)[:140]}")
             else:
                 print(f"  exercise {ex['id']}: solution passes check")
+            # the untouched starter must fail the check, or the check proves nothing
+            bare = ("_g = {'__name__': '__main__'}\n"
+                    f"_s = {starter!r}\n"
+                    "exec(compile(_s, '<your code>', 'exec'), _g)\n"
+                    f"exec(compile({check!r}, '<checks>', 'exec'), _g)\n"
+                    "print('__CHECK_OK__')\n")
+            rc, out = run(bare)
+            if "__CHECK_OK__" in out:
+                errs += 1
+                print(f"  EXERCISE {ex['id']}: the bare starter already passes the check")
     print(f"\n{total} items run, {errs} raised or failed (review the intentional ones above)")
 
 

@@ -1,0 +1,316 @@
+projects:
+- id: s02-p1
+  label: Project 1
+  title: A Linear Algebra Toolkit for Embeddings
+  tagline: Build and test a small NumPy library for vectors, similarity search, projections and PCA, then use it on real text embeddings.
+  after:
+  - s02-m01
+  overview: |
+    You will write `linalg_kit`, a small, well-tested Python package that does the linear algebra
+    behind semantic search: norms, cosine similarity, top-k nearest neighbours, projections,
+    least squares and PCA. Then you'll use it to explore a set of sentence embeddings.
+
+    **Why this project:** every retrieval system (Stages 9–10) runs these operations on millions
+    of vectors. Writing them yourself, vectorised and tested against NumPy/scikit-learn, makes the
+    maths concrete and teaches you to reason about shapes.
+
+    :::info Concepts you will use
+    Module 1: vectors and norms (Lessons 2–3), dot products and cosine similarity (5, 7),
+    projections (6), matrix shapes and broadcasting (8–9, 12), systems and least squares (10–11),
+    eigenvectors, PCA and SVD (13–15). Plus Stage 1 skills: packages, pytest and Git.
+    :::
+
+    ### Suggested structure
+    ```text
+    linalg-kit/
+    ├── linalg_kit/
+    │   ├── __init__.py
+    │   ├── vectors.py       # norms, normalise, cosine_similarity (single and batched)
+    │   ├── search.py        # top_k(query, matrix, k), with ties broken by index
+    │   ├── geometry.py      # project, orthogonal residual, least squares
+    │   └── pca.py           # PCA via SVD: fit, transform, inverse_transform
+    ├── tests/
+    ├── notebooks/explore_embeddings.ipynb
+    └── README.md
+    ```
+
+    ### Data
+    Use any small set of sentence embeddings: for example, embed 200–500 sentences with a
+    free local model (e.g. a `sentence-transformers` MiniLM model) and save them as a `.npy`
+    file. If you can't run a model, generate the matrix with scikit-learn's `TfidfVectorizer`
+    + `TruncatedSVD` on a public text dataset.
+  requirements:
+  - Implement L1, L2 and max norms, normalisation (safe for zero vectors), and cosine similarity for a pair, one-vs-many and all-pairs, all without Python loops over rows.
+  - Implement `top_k(query, matrix, k)` returning indices and scores sorted by similarity.
+  - Implement projection onto a vector and onto the column space of a matrix, and least squares with `np.linalg.lstsq`.
+  - Implement PCA via SVD with `fit`, `transform`, `inverse_transform` and `explained_variance_ratio_`.
+  - Validate shapes and raise clear `ValueError`s on mismatches.
+  - Test every function against NumPy or scikit-learn reference results, including edge cases (zero vectors, k larger than n, ties).
+  - 'Write an exploration notebook: nearest neighbours for 5 queries, a 2-D PCA plot of the embeddings coloured by topic, and the variance explained by the first 10 components.'
+  milestones:
+  - id: m1
+    title: Vectors and similarity
+    detail: |
+      Norms, normalisation and cosine similarity, vectorised for single pairs, one query vs a
+      matrix and all pairs. Tests compare with `np.linalg.norm` and
+      `sklearn.metrics.pairwise.cosine_similarity`.
+  - id: m2
+    title: Top-k search
+    detail: Use `np.argpartition` for speed, then sort the k winners. Benchmark against a full `argsort` on 100,000 random vectors.
+  - id: m3
+    title: Projections and least squares
+    detail: Check that residuals are orthogonal to the subspace (dot products ≈ 0) and that your least-squares solution matches `lstsq`.
+  - id: m4
+    title: PCA
+    detail: |
+      Centre the data, take the SVD, fix component signs so results are reproducible, and
+      compare with `sklearn.decomposition.PCA` up to sign.
+  - id: m5
+    title: Exploration and write-up
+    detail: Load the embeddings, run searches, plot the PCA projection, and summarise what you see in the README.
+  acceptance:
+  - '`pytest` passes, with reference comparisons for every public function.'
+  - No Python loops over data rows in the similarity, search or PCA code.
+  - Shape mismatches raise `ValueError` with messages that name the shapes.
+  - Nearest-neighbour results for the example queries are sensible and shown in the notebook.
+  - The PCA plot and explained-variance chart are labelled and discussed in the README.
+  review:
+  - Each function states expected shapes in its docstring.
+  - Numerical edge cases (zero vectors, ties) are handled deliberately, not by accident.
+  - Tests use small hand-checkable examples as well as random ones.
+
+- id: s02-p2
+  label: Project 2
+  title: A Gradient Descent Visualiser
+  tagline: Implement and animate gradient descent, momentum and Adam on 2-D loss surfaces, with gradient checks.
+  after:
+  - s02-m02
+  overview: |
+    You will build a small tool that draws contour plots of 2-D functions and overlays the
+    paths taken by different optimisers. It makes the calculus of Module 2 visible: gradients,
+    step sizes, ill-conditioning and why some methods zig-zag.
+
+    **Why this project:** every model you train or fine-tune is optimised by a variant of
+    gradient descent. Seeing how learning rate and curvature interact builds the intuition you'll
+    use to read training curves later.
+
+    :::info Concepts you will use
+    Module 2: derivatives (Lessons 2–3), partial derivatives and gradients (5, 7), gradient
+    descent (8), numerical gradients (9), the chain rule (10–12). Optimisers are previewed in
+    Module 5, Lesson 7; implement them from the formulas given there.
+    :::
+
+    ### Functions to include
+    A well-conditioned bowl, an ill-conditioned bowl (e.g. x² + 25y²), the Rosenbrock function
+    and one function with several local minima (e.g. a sum of Gaussians).
+  requirements:
+  - Each test function provides `f(p)` and an analytical `grad(p)`, verified by a central-difference gradient check in the tests.
+  - Implement plain gradient descent, momentum and Adam with a common interface that records the path.
+  - Plot contours with the paths of several optimisers or learning rates overlaid, with a legend and final loss values.
+  - Produce a learning-rate sweep showing too-small, good and diverging rates (and detect divergence instead of crashing).
+  - Provide a command-line or notebook interface to choose the function, optimiser, learning rate, start point and number of steps.
+  - Save at least one animation (GIF or MP4) or a sequence of frames.
+  milestones:
+  - id: m1
+    title: Functions and gradient checks
+    detail: Write the functions and their gradients; a pytest test compares every gradient with central differences at random points.
+  - id: m2
+    title: Optimisers
+    detail: Implement the three optimisers; unit-test their first steps against hand calculations (e.g. Adam's first step has size lr).
+  - id: m3
+    title: Static plots
+    detail: Contours with overlaid paths; a learning-rate sweep plot on a log scale.
+  - id: m4
+    title: Animation and interface
+    detail: Animate paths with `matplotlib.animation`; add a simple CLI with `argparse` or a notebook with widgets.
+  - id: m5
+    title: Write-up
+    detail: Explain in the README what the plots show about conditioning, learning rates and momentum.
+  acceptance:
+  - All gradient checks pass with relative error below 1e-6.
+  - Diverging runs are detected and reported, never crash the tool.
+  - The plots clearly show GD zig-zagging on the ill-conditioned bowl and momentum/Adam doing better.
+  - The README includes the figures and a short explanation of each.
+  review:
+  - Optimisers share one interface, so adding a new one touches one file.
+  - Plotting code is separated from optimisation code.
+  - Magic numbers (learning rates, step counts) are parameters with sensible defaults.
+
+- id: s02-p3
+  label: Project 3
+  title: A Statistical Evaluation Report
+  tagline: Compare two models or prompts honestly, with confidence intervals, paired tests and a power analysis.
+  after:
+  - s02-m03
+  overview: |
+    You will write a reusable evaluation-statistics module and use it to produce a short report
+    comparing two systems (two classifiers, or two LLM prompts graded right/wrong) on the same
+    examples. The report must say not just which is better but how sure we can be.
+
+    **Why this project:** AI teams constantly ask "is version B better?". Answering with
+    intervals and tests instead of single numbers is a core evaluation skill (Stage 15).
+
+    :::info Concepts you will use
+    Module 3: distributions (Lessons 3–4), descriptive statistics (9–11), the CLT (12),
+    confidence intervals (14), hypothesis tests (15) and A/B testing (16).
+    :::
+
+    ### Data
+    Either train two scikit-learn classifiers on a public dataset and record per-example
+    correctness on a test set, or grade the outputs of two prompts on 200+ questions. Save the
+    results as a CSV with one row per example.
+  requirements:
+  - Compute accuracy with Wilson confidence intervals for each system.
+  - Compute the paired difference with a bootstrap confidence interval and run McNemar's test.
+  - Run a permutation test as a second, assumption-light check, and compare the conclusions.
+  - Break results down by at least one category (e.g. question type) with intervals per group, and comment on small-group uncertainty.
+  - Do a power analysis - how many examples would be needed to detect a 2-point difference with 80% power?
+  - Produce a one-page report (Markdown or HTML) with a chart of accuracies and intervals and a plain-language conclusion.
+  - Test the statistics functions against `scipy.stats` / `statsmodels` or hand-computed values.
+  milestones:
+  - id: m1
+    title: Data collection
+    detail: Produce the per-example correctness CSV for both systems on the same examples.
+  - id: m2
+    title: Statistics module
+    detail: Wilson intervals, paired bootstrap, McNemar and permutation tests, with tests.
+  - id: m3
+    title: Breakdowns and power
+    detail: Per-category results and a sample-size calculation.
+  - id: m4
+    title: Report
+    detail: A one-page report with a chart and a conclusion that a non-statistician can follow.
+  acceptance:
+  - Every number in the report comes from code in the repository and can be regenerated with one command.
+  - The conclusion matches the intervals and tests (no "B is better" when the CI includes 0).
+  - Statistics functions are tested against reference implementations.
+  - The power analysis states its assumptions.
+  review:
+  - Paired analyses are used because both systems saw the same examples.
+  - Small groups are flagged rather than over-interpreted.
+  - Random seeds are fixed so results are reproducible.
+
+- id: s02-p4
+  label: Project 4
+  title: Machine Learning from Scratch vs scikit-learn
+  tagline: Implement linear regression, logistic regression, k-NN and k-means in NumPy and prove they match scikit-learn.
+  after:
+  - s02-m04
+  overview: |
+    You will implement four classic algorithms with a scikit-learn-like interface (`fit`,
+    `predict`, `predict_proba`, `score`), then run a leak-free comparison against scikit-learn on
+    real datasets using cross-validation and the right metrics.
+
+    **Why this project:** knowing what happens inside `fit` lets you debug models, choose
+    sensible defaults and explain results. Matching a reference implementation is also how real
+    ML code is tested.
+
+    :::info Concepts you will use
+    Module 4: k-NN (Lesson 3), k-means (4), splits, leakage and cross-validation (6–8),
+    regularisation (10), losses (12–13), linear and logistic regression (14–15), classification
+    and regression metrics (16–18), the scikit-learn workflow (19).
+    :::
+  requirements:
+  - 'Implement `LinearRegression` (closed form and gradient descent, optional L2), `LogisticRegression` (gradient descent, L2, binary), `KNNClassifier` and `KMeans` (k-means++ initialisation) in NumPy.'
+  - Follow the scikit-learn interface so your models work inside a `Pipeline` and with `cross_val_score` (inherit from `BaseEstimator` and the right mixin).
+  - Test that each model matches scikit-learn's results within a tolerance on fixed datasets.
+  - Compare against scikit-learn with 5-fold cross-validation inside Pipelines (scaling fitted per fold) on at least one regression and two classification datasets.
+  - Report the appropriate metrics (MAE/RMSE/R² for regression; accuracy, F1, ROC AUC for classification) with fold means and standard deviations, plus training time.
+  - Include learning curves for one model and a short bias–variance discussion.
+  milestones:
+  - id: m1
+    title: Linear regression
+    detail: Closed form and gradient descent; match `sklearn.linear_model.Ridge` for the same penalty.
+  - id: m2
+    title: Logistic regression
+    detail: Stable sigmoid and loss; match `LogisticRegression` (same C, no intercept penalty) on standardised data.
+  - id: m3
+    title: k-NN and k-means
+    detail: Vectorised distances; k-means++ initialisation; compare inertia and cluster agreement with scikit-learn.
+  - id: m4
+    title: Benchmark
+    detail: Cross-validated comparisons, a results table and a learning-curve plot.
+  acceptance:
+  - All model tests pass against scikit-learn references.
+  - Your estimators work inside `Pipeline` and `cross_val_score` without modification.
+  - The benchmark shows no leakage (scaling fitted per fold) and reports spreads, not just means.
+  - The README explains where and why your results differ from scikit-learn's.
+  review:
+  - Numerically stable implementations (no overflow in exp/log).
+  - Hyperparameters are constructor arguments, as in scikit-learn.
+  - Distance and gradient code is vectorised.
+
+- id: s02-final
+  label: Final Project
+  title: A Neural Network from Scratch for Digit Recognition
+  tagline: Build, train, debug and evaluate a multi-layer network in NumPy, then compare it with scikit-learn and logistic regression.
+  after:
+  - s02-m05
+  overview: |
+    The capstone of Level 2. You will write a small deep-learning library in NumPy (layers,
+    activations, losses, optimisers and a training loop with backpropagation), use it to
+    classify handwritten digits, and present the results like a professional evaluation.
+
+    **Why this project:** this is exactly what PyTorch does for you in Stage 5. Having written
+    every forward and backward pass yourself, framework code will be readable, and training
+    problems will be diagnosable.
+
+    :::info Concepts you will use
+    All of Level 2: matrix shapes (Module 1), the chain rule and gradient checks (Module 2),
+    softmax, cross-entropy and confidence intervals (Module 3), splits, regularisation and
+    metrics (Module 4), and every lesson of Module 5.
+    :::
+
+    ### Data
+    Start with scikit-learn's 8×8 digits (`load_digits`). As a stretch goal, train on MNIST
+    (28×28, 70,000 images, available via `sklearn.datasets.fetch_openml("mnist_784")`).
+
+    ### Suggested structure
+    ```text
+    nn-from-scratch/
+    ├── tinynn/
+    │   ├── layers.py        # Dense, ReLU, Tanh, (Dropout as a stretch goal)
+    │   ├── losses.py        # softmax cross-entropy (stable)
+    │   ├── optim.py         # SGD, Momentum, Adam/AdamW, LR schedules, clipping
+    │   ├── model.py         # Sequential: forward, backward, parameters
+    │   └── train.py         # mini-batch loop, validation, early stopping, checkpoints
+    ├── tests/               # gradient checks for every layer and the loss
+    ├── experiments/         # scripts that produce every figure in the report
+    └── REPORT.md
+    ```
+  requirements:
+  - Implement Dense, ReLU and Tanh layers and a stable softmax cross-entropy loss, each with a backward pass verified by gradient checks in the tests.
+  - Implement a `Sequential` model and SGD, momentum and Adam(W) optimisers with a warm-up + cosine learning-rate schedule and global-norm gradient clipping.
+  - Train with mini-batches, standardised inputs (training statistics only), weight decay, validation monitoring and early stopping that restores the best weights.
+  - Pass the sanity checks - initial loss ≈ ln 10 and overfitting 50 examples to 100% training accuracy.
+  - Reach at least 97% test accuracy on the 8×8 digits test split (fixed seed), and report it with a 95% confidence interval.
+  - Compare with logistic regression and `MLPClassifier` on the same split, and run an ablation (e.g. optimiser, depth or activation) with results in a table.
+  - Show a confusion matrix, the most confused class pairs and a grid of misclassified images.
+  - Write a report with training curves, results, ablations and a short discussion of what you'd change next.
+  milestones:
+  - id: m1
+    title: Layers, loss and gradient checks
+    detail: Every component has a forward and backward pass and a passing gradient check.
+  - id: m2
+    title: Optimisers and the training loop
+    detail: Mini-batching, optimisers, schedules, clipping, validation and early stopping with checkpointing (copies of the best weights).
+  - id: m3
+    title: Sanity checks and first results
+    detail: Initial loss, tiny-batch overfitting, then a full training run with curves.
+  - id: m4
+    title: Baselines and ablations
+    detail: Logistic regression and MLPClassifier baselines; at least one controlled ablation with several seeds.
+  - id: m5
+    title: Error analysis and report
+    detail: Confusion matrix, misclassified examples, confidence intervals and a written discussion.
+  acceptance:
+  - Gradient checks pass for every layer and the loss (relative error < 1e-6).
+  - Test accuracy ≥ 97% on 8×8 digits, reported with a confidence interval, from a script anyone can rerun.
+  - The best checkpoint (by validation loss) is the one evaluated on the test set, and the test set is used once.
+  - Baselines and ablations are run on identical splits with fixed seeds.
+  - The report explains the training curves and errors in plain language.
+  review:
+  - Layers share one interface (forward, backward, params, grads), so adding a layer is local.
+  - No test-set information is used for any choice during development.
+  - Numerically stable code throughout; no silent NaNs.
+  - Experiments are reproducible from the repository with documented commands.

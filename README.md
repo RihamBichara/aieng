@@ -1,6 +1,6 @@
 # AI Engineering Academy
 
-A self-paced, interactive academy for becoming an AI engineer. It shows the full 9-stage roadmap; **Stage 1: Programming & Software Engineering Foundations** is the current stage, and the later stages stay locked until Stage 1's completion requirements are met.
+A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals** and **Stage 2: Mathematics & ML Foundations** have full content; each stage unlocks when the previous one is complete, and later stages show their topic outline until their lessons are written.
 
 ## Open it
 
@@ -8,7 +8,7 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 
 - **Runnable code:** every Python example with a **▶ Run** button, and every exercise, runs in your browser using [Pyodide](https://pyodide.org) (real CPython compiled to WebAssembly). Pyodide is downloaded from `cdn.jsdelivr.net` the first time you press Run, so that needs an internet connection. Everything else works offline.
 - **If your browser blocks local files** (rare), serve the folder instead:
-  `python3 -m http.server 8000` in this folder, then open <http://localhost:8000>.
+  `python3 -m http.server 8000` in this folder, then open <http://localhost:8000>. A local server is also the most reliable way to run Stage 2, whose bundles are larger and whose examples load NumPy, SciPy, pandas, scikit-learn and matplotlib into Pyodide (the first Run of a session takes a little longer while those packages download).
 - **What can't run in the browser:** real network requests, threads/processes, subprocesses and pytest itself. Lessons show those examples with their real output, and exercises use fakes (fake HTTP clients and transports, plain-assert test runners). You run the real thing locally in the projects.
 
 ## How progress works
@@ -19,9 +19,12 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 | Module complete | All lessons complete *and* the module exam passed (≥ 80%) |
 | Stage 1 complete | All 12 modules + the Stage 1 final exam + all 11 projects signed off against their acceptance criteria |
 | Stage 2 unlocks | When Stage 1 is complete |
+| Stage 2 complete | All 5 modules + the Stage 2 final exam + all 5 projects signed off |
+| Stage N + 1 unlocks | When Stage N is complete |
 
 - Quiz attempts, best scores, every incorrect answer, exercise completion, exam results (with weak concepts) and project milestones are **saved automatically** in your browser's local storage. Your exercise code is saved too.
 - **Revision Center**: open mistakes grouped by lesson, a "practise my mistakes" quiz that clears them when answered correctly, weak-concept detection, and quick access to completed lessons.
+- **Preview locked stages:** *Settings & Backup → Preview locked stages* lets you open any stage that has content before it unlocks. Progress made while previewing is kept, and the stage unlocks for real once the previous stage is complete. The setting is stored separately (`aiea.preview`) and never changes your progress data.
 - **Back up your progress** in *Settings & Backup → Export*. Local storage is per browser: clearing browser data or switching browsers or computers needs an export and import.
 
 ## Current content: Level 1 complete
@@ -48,6 +51,22 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 - **11 cumulative projects**: a CLI task manager, an OO inventory manager, a concurrent API data collector, a reusable package, a data structures toolkit, a GitHub-managed repository, a terminal-only Linux operation project, an external REST API integration, a clean-code refactoring project, a complete pytest suite, and the final production-style application.
 - The audit behind this content, with the full concept coverage matrix, is in [`docs/CURRICULUM-AUDIT.md`](docs/CURRICULUM-AUDIT.md).
 
+## Current content: Level 2 complete
+
+- **All 5 modules of Level 2: 73 lessons**, same 11-part structure, teaching each idea as intuition → formula → NumPy code → where it shows up in AI engineering. Everything is implemented from scratch in NumPy and compared with scikit-learn where relevant.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Linear Algebra (vectors, dot products, cosine similarity, matrix multiplication, eigenvalues, PCA/SVD) | 15 |
+  | 2 Calculus (derivatives, partial derivatives, the Jacobian, gradients, the chain rule, computational graphs) | 12 |
+  | 3 Probability & Statistics (distributions, softmax, Bayes, naive Bayes, mean/variance, MLE, intervals, tests, A/B testing) | 16 |
+  | 4 Machine Learning Fundamentals (k-NN, k-means, splits, leakage, CV, bias–variance, regularisation, losses, linear/logistic regression, metrics) | 19 |
+  | 5 Deep Learning Fundamentals (neurons, backpropagation, gradient descent, optimisers, activations, vanishing gradients, a network from scratch, debugging) | 11 |
+
+- Five module exams and the **Stage 2 final exam** (40 questions + 4 integrative challenges).
+- **5 projects**: a linear algebra toolkit for embeddings, a gradient descent visualiser, a statistical evaluation report, ML from scratch vs scikit-learn, and a neural network from scratch for digit recognition.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-2-AUDIT.md`](docs/STAGE-2-AUDIT.md); the plan is in [`docs/STAGE-2-PLAN.md`](docs/STAGE-2-PLAN.md); the handover for Stages 3–23 is [`docs/HANDOVER-Stages-3-to-23.md`](docs/HANDOVER-Stages-3-to-23.md).
+
 ## Folder layout
 
 ```
@@ -56,22 +75,34 @@ app/                    engine (app.js), widgets, Python runner, styles
 data/                   compiled content bundles: generated, don't edit by hand
 content-src/            the lesson sources: edit these
   curriculum.yaml       roadmap, modules and lesson lists
-  projects.yaml         the cumulative projects
+  projects.yaml         Stage 1 projects (stage defaults to 1)
+  projects-stage2.yaml  Stage 2 projects (projects-stageN.yaml for later stages)
   stage1/m01/*.md       one file per lesson, plus exam.md (m01 … m12)
   stage1/final-exam.md  the Stage 1 final exam
-docs/                   curriculum audit and coverage matrix
-tools/build.py          compiles content-src → data
-tools/verify_content.py runs every code example and checks every exercise solution
+  stage2/s02-m01/*.md   Stage 2 lessons (s02-m01 … s02-m05), each module with exam.md
+  stage2/final-exam.md  the Stage 2 final exam (id stage2-final)
+docs/                   audits, plans, coverage matrices and the handover
+tools/build.py          compiles content-src → data (data/curriculum.js, data/stageN/*.js)
+tools/verify_content.py runs every code example and checks every exercise (solution passes, bare starter fails)
+tools/check_exam.py     checks exam challenges against a private solutions file (never shipped)
+tools/check_predicts.py re-runs predict widgets/questions and compares with the marked answer (Stage 2+)
 ```
 
 ## Editing or adding content
 
-Requirements: `pip install markdown pygments pyyaml` (add `pydantic` and `httpx` to run every example with `verify_content.py`)
+Requirements: `pip install markdown pygments pyyaml` to build. To verify everything: also `pydantic httpx` (Stage 1) and `numpy scipy pandas scikit-learn matplotlib sympy` (Stage 2). A virtual environment is recommended:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install markdown pygments pyyaml pydantic httpx numpy scipy pandas scikit-learn matplotlib sympy
+```
 
 ```bash
 python3 tools/build.py                         # rebuild data/ after editing content-src/
 python3 tools/verify_content.py                # run all examples and test all reference solutions
 python3 tools/verify_content.py m10-l15        # or just some lessons
+python3 tools/verify_content.py s02-m05-l10    # Stage 2 ids are prefixed with the stage
+python3 tools/check_exam.py content-src/stage2/s02-m05/exam.md /private/path/s02-m05.py   # SOLS = {"c1": "code", ...}
+python3 tools/check_predicts.py content-src/stage2
 ```
 
 ### Lesson source format
