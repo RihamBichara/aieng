@@ -1,0 +1,666 @@
+projects:
+- id: p1
+  label: Project 1
+  title: Python CLI Task Manager
+  tagline: A command-line task manager with JSON storage, modular code, error handling, tests and Git.
+  after:
+  - m01
+  - m02
+  overview: |
+    Your first real application. You will build `tasks`, a command-line tool to add, edit,
+    delete and list tasks, stored in a JSON file. The point is not the features (they are simple)
+    but the *engineering*: splitting the program into modules, validating every input, failing
+    gracefully, and proving it works with tests.
+
+    **Why this project:** almost every backend or AI service is "take input, validate it, change
+    some stored state, report back". A CLI strips away the web layer so you can focus on that core.
+
+    :::info Concepts you will use
+    Module 1 (data types, dicts, lists, loops, string formatting) · Module 2 (functions, modules,
+    `__main__`) · Module 4 (exceptions, JSON, pathlib) · Module 8 (Git) · Module 12 (pytest).
+    You can start after Modules 1–2 and add tests and Git as you learn them.
+    :::
+
+    ### Example session
+    ```bash
+    $ python -m tasks add "Read the asyncio docs" --priority high
+    Added task #1
+    $ python -m tasks list
+    #1  [ ] Read the asyncio docs     (high)
+    $ python -m tasks done 1
+    Task #1 marked as done
+    $ python -m tasks edit 7 --title "x"
+    Error: no task with id 7
+    ```
+
+    ### Suggested structure
+    ```text
+    task-manager/
+    ├── tasks/
+    │   ├── __init__.py
+    │   ├── __main__.py      # entry point: parses arguments, calls commands
+    │   ├── models.py        # how a task is represented and validated
+    │   ├── storage.py       # load/save JSON — the ONLY module that touches the file
+    │   └── commands.py      # add / edit / delete / list / done logic
+    ├── tests/
+    │   ├── test_models.py
+    │   ├── test_storage.py
+    │   └── test_commands.py
+    ├── README.md
+    └── .gitignore
+    ```
+  requirements:
+  - Add, edit, delete and list tasks; mark a task as done.
+  - Persist tasks in a JSON file and load them on the next run.
+  - Reject invalid input (empty titles, unknown ids, bad priority values) with a clear message and a non-zero exit code. Never
+    show a raw traceback.
+  - Organise the code into functions and modules. File I/O lives only in the storage module.
+  - Handle a missing or corrupted JSON file gracefully.
+  - Write unit tests for models, storage and commands.
+  - Use Git from the first commit, with small, meaningful commits.
+  milestones:
+  - id: m1
+    title: Data model and in-memory commands
+    detail: |
+      Represent a task as a dictionary (later you can refactor it into a dataclass), with
+      `id`, `title`, `done`, `priority` and `created_at`. Write `add_task`, `edit_task`,
+      `delete_task` and `list_tasks` as pure functions that take a list of tasks and return a
+      new list or result. No file I/O yet.
+  - id: m2
+    title: JSON persistence
+    detail: |
+      Write `load_tasks(path)` and `save_tasks(path, tasks)`. A missing file means "no tasks
+      yet". A corrupted file should raise a custom error that the CLI reports clearly. Save
+      atomically: write to a temporary file, then rename it over the original.
+  - id: m3
+    title: Command-line interface
+    detail: |
+      Use `argparse` with sub-commands (`add`, `edit`, `delete`, `list`, `done`). Put the
+      entry point under `if __name__ == "__main__":` or in `__main__.py`.
+  - id: m4
+    title: Validation and error handling
+    detail: Validate every input at the boundary. Map each error to a friendly message and an exit code.
+  - id: m5
+    title: Tests
+    detail: Write pytest tests, using `tmp_path` for storage tests. Aim for every command, the happy path and every error
+      path.
+  - id: m6
+    title: Git history and README
+    detail: Make clean commits, add a `.gitignore`, and write a README with installation, usage examples and how to run the
+      tests.
+  acceptance:
+  - All five commands work, and data persists between runs.
+  - Invalid inputs produce a helpful message and a non-zero exit status; no traceback is ever shown to the user.
+  - Deleting the JSON file, or filling it with garbage, does not crash the program.
+  - Only storage.py reads or writes files.
+  - '`pytest` passes, with at least one test per command and per error case.'
+  - The Git history shows incremental progress with descriptive commit messages.
+  - The README lets a stranger install, use and test the tool.
+- id: p2
+  label: Project 2
+  title: Object-Oriented Inventory Manager
+  tagline: Multiple interacting classes, validation, persistence and tests.
+  after:
+  - m01
+  - m02
+  - m03
+  overview: |
+    Build an inventory system for a small shop: products, stock levels, suppliers and orders.
+    This project is about **modelling**: deciding which classes exist, what each one is
+    responsible for, and how they collaborate, without over-engineering.
+
+    ### Domain
+    - A **Product** has a SKU, a name, a unit price and a category.
+    - **Inventory** tracks the quantity of each product, rejects negative stock and raises a low-stock alert.
+    - A **Supplier** supplies some products and has a lead time.
+    - An **Order** (purchase or sale) has order lines; fulfilling an order changes inventory.
+    - A **Repository** saves the whole state to JSON and loads it back.
+
+    ### Design questions to answer in your README
+    1. Which relationships are *composition* ("an order has lines") and which are *association* ("a product is supplied by a supplier")?
+    2. Where did you use inheritance, if anywhere, and why was composition not better there?
+    3. Which class owns validation for each rule?
+  requirements:
+  - At least four interacting classes with clear, single responsibilities.
+  - Use encapsulation (properties for validated attributes), at least one dataclass, and dunder methods where they add clarity
+    (__repr__, __eq__).
+  - Validate data (prices > 0, quantity ≥ 0, valid SKU format) with custom exceptions.
+  - Persist and restore the complete state to and from JSON.
+  - Use a clean package structure, with a small CLI or script demonstrating the main flows.
+  - Write unit tests for every class and for the end-to-end order flow.
+  milestones:
+  - id: m1
+    title: Domain model on paper
+    detail: Write a short design note (classes, responsibilities, relationships) before coding.
+  - id: m2
+    title: Core classes with validation
+  - id: m3
+    title: Order flow (purchase and sale) updating inventory
+  - id: m4
+    title: JSON persistence through a repository class
+  - id: m5
+    title: Test suite
+  - id: m6
+    title: README with design decisions
+  acceptance:
+  - Each class can be described in one sentence that does not contain "and".
+  - Invalid data is impossible to store; the attempt raises a meaningful custom exception.
+  - Saving and then loading reproduces an equal state (a round-trip test proves it).
+  - Selling more than is in stock is rejected, and inventory stays unchanged.
+  - Tests cover every class; pytest passes.
+  - The README explains the class design and justifies composition vs inheritance choices.
+- id: p4
+  label: Project 3
+  title: Concurrent API Data Collector
+  tagline: Collect data from many endpoints concurrently with asyncio, limits, timeouts and partial-failure handling.
+  after:
+  - m04
+  - m05
+  overview: |
+    Build `collector`, a tool that downloads data from **many** HTTP endpoints at once (for example
+    40 GitHub repositories' metadata, or the Open-Meteo forecast for 50 cities), validates every
+    response and writes the combined result to a JSONL file.
+
+    The point is **concurrency done right**: bounded parallelism, timeouts, cancellation, retries,
+    and a run that still succeeds when some endpoints fail. You'll also *measure* the speed-up
+    over a sequential version.
+
+    :::info Concepts you will use
+    Module 4 (Pydantic validation, JSONL, typing) · Module 5 (asyncio, tasks, gather, semaphores,
+    timeouts, cancellation, httpx.AsyncClient, threads vs processes) · Module 12 (testing async code,
+    introduced later — add tests when you get there).
+    :::
+
+    ### Example session
+    ```bash
+    $ python -m collector --input cities.txt --concurrency 8 --timeout 5 --out forecasts.jsonl
+    fetched 48/50 in 2.1s (sequential estimate 19.7s) — 2 failed: see collector.log
+    ```
+  requirements:
+  - Read the list of targets from a text or YAML file; at least 30 targets.
+  - Fetch concurrently with httpx.AsyncClient and asyncio, limiting in-flight requests with a semaphore (configurable).
+  - Apply a per-request timeout and an overall deadline; retry transient failures (timeouts, 429, 5xx) with backoff.
+  - Validate every response with a Pydantic model; invalid payloads are logged and skipped.
+  - Write successful results to a JSONL file and failures (target + reason) to a separate report.
+  - 'Support Ctrl-C: cancel outstanding tasks cleanly and close the client.'
+  - Provide a --sequential mode and print the measured speed-up.
+  - Contain CPU-heavy post-processing (if any) in a process pool, never blocking the event loop.
+  milestones:
+  - id: m1
+    title: Sequential baseline
+    detail: A synchronous version that fetches every target one by one. Time it.
+  - id: m2
+    title: Async version with bounded concurrency
+    detail: AsyncClient, `asyncio.gather` or a TaskGroup, and a semaphore. Compare timings.
+  - id: m3
+    title: Timeouts, retries and partial failure
+    detail: Per-request timeouts, exponential backoff with jitter for transient errors, and a failure report instead of a
+      crash.
+  - id: m4
+    title: Validation and output
+    detail: Pydantic models, JSONL output, a summary line with counts and timings.
+  - id: m5
+    title: Graceful cancellation
+    detail: Ctrl-C cancels pending work, flushes what's done and closes resources.
+  - id: m6
+    title: Tests and README
+    detail: Fake async client tests (concurrency peak, timeout, retry) — once you reach Module 12 — and a README with your
+      measurements.
+  acceptance:
+  - The async run is measurably faster than the sequential run, and the README states both timings.
+  - Peak concurrency never exceeds the configured limit (verified by a test or log).
+  - One failing or slow endpoint does not fail or stall the whole run.
+  - No unvalidated payload reaches the output file.
+  - Ctrl-C leaves no half-written output file and no unclosed client warnings.
+  - Tests run offline using fakes; none touch the network.
+- id: p5
+  label: Project 4
+  title: Reusable Python Package
+  tagline: Turn a utility into an installable, versioned, documented package with a CLI entry point.
+  after:
+  - m06
+  overview: |
+    Package a small, genuinely reusable library — for example `textkit` (slugify, truncate,
+    reading time, keyword extraction) or `retrykit` (retry/backoff decorators) — so anyone can
+    `pip install` it and use it from code **and** from the command line.
+
+    This project is about the professional plumbing around code: environments, dependencies,
+    project metadata, the src layout, versioning, building and publishing.
+
+    ### Target layout
+    ```text
+    textkit/
+    ├── pyproject.toml
+    ├── src/textkit/
+    │   ├── __init__.py      # public API and __version__
+    │   ├── core.py
+    │   └── cli.py           # console entry point
+    ├── tests/
+    ├── README.md
+    ├── CHANGELOG.md
+    └── LICENSE
+    ```
+  requirements:
+  - Use the src layout and a pyproject.toml with complete metadata (name, version, description, license, requires-python,
+    dependencies, optional dev dependencies).
+  - Expose a small public API through __init__.py (and __all__); keep internals private.
+  - Provide a console script entry point (e.g. `textkit slug "Hello World"`).
+  - Manage dependencies in a virtual environment; pin them for development (requirements/lock file); uv is optional.
+  - Use semantic versioning and keep a CHANGELOG.
+  - Build a wheel and sdist (`python -m build`) and install the wheel in a fresh venv to prove it works.
+  - Optionally publish to TestPyPI.
+  - Include tests, type hints and a README with installation and usage.
+  milestones:
+  - id: m1
+    title: Choose and design the API
+    detail: 'Write the README usage section first: what does a user import and call?'
+  - id: m2
+    title: Project skeleton
+    detail: venv, src layout, pyproject.toml, editable install (`pip install -e .`).
+  - id: m3
+    title: Implementation and tests
+  - id: m4
+    title: CLI entry point
+  - id: m5
+    title: Build, install from wheel in a clean environment
+  - id: m6
+    title: Version 1.0.0, changelog, (optional) TestPyPI
+  acceptance:
+  - '`pip install dist/*.whl` in a brand-new virtual environment works, and the CLI runs.'
+  - '`import textkit; textkit.__version__` matches the version in pyproject.toml.'
+  - Only the documented names are part of the public API.
+  - Development dependencies are separated from runtime dependencies.
+  - Tests pass; the README explains installation, usage and development setup.
+- id: p6
+  label: Project 5
+  title: Data Structures & Algorithms Toolkit
+  tagline: Implement core data structures from scratch, measure them, and use them to solve a realistic problem.
+  after:
+  - m07
+  overview: |
+    Implement a small library of data structures — a dynamic array, a hash map, a binary heap,
+    an LRU cache and a graph with BFS/Dijkstra — then use them in a realistic mini-application:
+    a **document index** that de-duplicates documents (hashing), keeps the top-k by score (heap),
+    caches recent queries (LRU) and finds related documents (graph traversal).
+
+    The goal is understanding, not competitive programming: for each structure, explain the
+    problem it solves, its complexity, and when Python's built-ins are the better choice.
+  requirements:
+  - 'Implement at least five structures from scratch (no dict/set/heapq/OrderedDict inside them): dynamic array, hash map
+    with collision handling, binary heap/priority queue, LRU cache, graph with BFS and Dijkstra.'
+  - Each structure has unit tests including edge cases (empty, one element, duplicates, resize/rehash boundaries).
+  - Document the Big-O of each operation and justify it from the implementation.
+  - Benchmark your structures against Python built-ins (timeit) and report the results in a table.
+  - Build the document-index demo that uses at least three of the structures.
+  milestones:
+  - id: m1
+    title: Dynamic array and hash map
+  - id: m2
+    title: Heap / priority queue and top-k
+  - id: m3
+    title: LRU cache (hash map + doubly linked list)
+  - id: m4
+    title: Graph, BFS and Dijkstra
+  - id: m5
+    title: Benchmarks and complexity report
+  - id: m6
+    title: Document-index demo and README
+  acceptance:
+  - All structures pass their tests, including edge cases.
+  - LRU get/put and heap push/pop are O(1)/O(log n) as documented, and a benchmark supports it.
+  - The README explains when to use each structure and when the built-in is preferable.
+  - The demo produces correct top-k and shortest-path results on a provided sample.
+- id: p7
+  label: Project 6
+  title: A GitHub Repository for a Python Application
+  tagline: 'Run a real Git and GitHub workflow: branches, pull requests, reviews, CI, releases and safe undo.'
+  after:
+  - m08
+  overview: |
+    Take one of your previous projects (for example the CLI Task Manager) and run it like a
+    team project on GitHub. You'll practise the everyday workflow and the recovery moves that
+    professionals rely on.
+
+    ### What you'll practise
+    - Feature branches and pull requests with descriptions and self-review
+    - A GitHub Actions workflow running tests on every push and PR
+    - Branch protection on `main`
+    - Resolving a deliberate merge conflict, rebasing a branch, and squashing commits
+    - Undoing safely: `revert` a bad commit on `main`, `reset`/`restore` locally, recovering with `reflog`
+    - Tagging a release with release notes
+  requirements:
+  - A public GitHub repository with a README, LICENSE, .gitignore (no secrets, venvs or caches committed) and .env.example
+    if configuration is needed.
+  - At least three feature branches merged through pull requests with descriptive titles and bodies.
+  - Conventional commit messages (feat:, fix:, docs:, test:, refactor:…).
+  - A GitHub Actions workflow that installs the project and runs the tests on every PR.
+  - Branch protection on main requiring passing checks.
+  - Document (in docs/git-log.md) one merge conflict you resolved, one interactive rebase, and one revert of a bad commit,
+    with the commands used.
+  - A tagged release (v1.0.0) with release notes.
+  milestones:
+  - id: m1
+    title: Repository setup and first push
+  - id: m2
+    title: CI workflow running tests
+  - id: m3
+    title: Feature branches and PRs
+  - id: m4
+    title: Conflict, rebase and revert exercises documented
+  - id: m5
+    title: Branch protection and release v1.0.0
+  acceptance:
+  - The default branch is protected; CI must pass before merging.
+  - Every merged change went through a PR with a meaningful description.
+  - '`git log --oneline` reads as a clear history of the project.'
+  - No secrets, virtual environments or generated files exist anywhere in the history.
+  - docs/git-log.md shows a real conflict resolution, rebase and revert.
+- id: p8
+  label: Project 7
+  title: Run a Python Project Entirely from the Terminal
+  tagline: Set up, run, schedule and troubleshoot a Python project on Linux using only the command line.
+  after:
+  - m09
+  overview: |
+    Using only a terminal (Linux, WSL or a cloud VM via SSH), take a Python project from a bare
+    machine to a scheduled, logged, maintainable job. No IDE, no GUI.
+
+    ### Scenario
+    Deploy your Concurrent API Data Collector (or another project) so it runs every night, writes
+    logs, rotates old output, and can be diagnosed when something goes wrong.
+  requirements:
+  - 'Provision the environment from the terminal: install Python and Git with the OS package manager, clone the repository,
+    create a virtual environment and install dependencies.'
+  - Configure secrets via environment variables in a file with permissions 600, never committed.
+  - Write a bash script (set -euo pipefail) that runs the job, writes logs with timestamps and exits non-zero on failure.
+  - Schedule it with cron (or a systemd timer) using absolute paths and the venv's interpreter.
+  - Write a cleanup script that compresses logs older than 7 days and deletes archives older than 30 (find, gzip).
+  - Use grep/pipes to produce a one-line daily summary of errors from the logs.
+  - Access the machine over SSH with key-based authentication (if using a remote VM) and keep long jobs in tmux.
+  - Document every command in a RUNBOOK.md, including how to diagnose common failures (permissions, PATH, port in use, missing
+    env vars).
+  milestones:
+  - id: m1
+    title: Provision and run manually
+  - id: m2
+    title: Run script with strict mode and logging
+  - id: m3
+    title: Scheduling with cron/systemd
+  - id: m4
+    title: Log rotation and error summary pipeline
+  - id: m5
+    title: RUNBOOK.md and a simulated incident
+  acceptance:
+  - A fresh machine can be set up by following RUNBOOK.md, using only terminal commands.
+  - The scheduled job runs unattended and its logs show each run with timestamps and exit status.
+  - Secrets are only in a 600-permission env file outside the repository.
+  - Deliberately breaking the job (wrong env var, missing permission) is diagnosed and fixed using the runbook.
+- id: p3
+  label: Project 8
+  title: External REST API Integration
+  tagline: A resilient API client with logging, configuration and mocked tests.
+  after:
+  - m01
+  - m02
+  - m04
+  - m06
+  - m10
+  overview: |
+    Build a Python application that consumes a public REST API. Suggested options: Open-Meteo
+    (weather, no key), the GitHub REST API, or any API you find interesting. Example: a
+    "weather briefing" tool that fetches forecasts for several cities and prints a summary.
+
+    This is where real-world messiness appears: networks fail, APIs return errors, responses
+    have unexpected shapes. Your job is to make the program **robust** and **observable**.
+  requirements:
+  - Make HTTP requests with httpx or requests, behind a small client class.
+  - Handle the different status-code classes (2xx, 4xx, 429, 5xx) deliberately.
+  - Parse JSON into validated structures (dataclasses or Pydantic models).
+  - Set timeouts; handle timeouts and connection errors with retries and backoff.
+  - Read configuration (base URL, API key if any) from environment variables or .env, never from hard-coded values.
+  - Use the logging module, not print, for diagnostics.
+  - Write tests that mock the HTTP layer; no test may touch the network.
+  milestones:
+  - id: m1
+    title: Explore the API with curl
+  - id: m2
+    title: Client class with timeouts and error mapping
+  - id: m3
+    title: Response models and validation
+  - id: m4
+    title: Retries with exponential backoff and handling of 429
+  - id: m5
+    title: Configuration and logging
+  - id: m6
+    title: Mocked test suite and README
+  acceptance:
+  - A network outage or timeout produces a clear error message, not a crash.
+  - A 404, 429 and 500 are each handled differently and appropriately.
+  - Malformed JSON or missing fields are detected and reported.
+  - No secrets are in the code or in the Git history; .env is in .gitignore.
+  - Logs show request attempts, retries and failures, with levels used appropriately.
+  - The tests run offline and cover success, every error class and the retry logic.
+- id: p9
+  label: Project 9
+  title: Clean-Code Refactoring Project
+  tagline: Refactor a messy legacy script into a clean, modular, tested package without changing its behaviour.
+  after:
+  - m11
+  - m12
+  overview: |
+    You'll be given (or write yourself) a deliberately messy 300–400 line script: a "report
+    generator" with a giant `main()`, global state, magic numbers, copy-pasted logic, bare
+    `except:` blocks, prints instead of logging and hard-coded paths and secrets.
+
+    Your job: make it **maintainable** — without changing what it outputs. Characterization
+    tests first, then small, committed refactoring steps.
+  requirements:
+  - Write characterization tests that pin the current outputs before changing any code.
+  - Refactor in small commits (each keeping tests green); no behaviour change mixed into refactoring commits.
+  - 'Apply separation of concerns: I/O at the edges, pure logic in the core, configuration loaded once.'
+  - Remove duplicated knowledge, magic numbers and dead code; introduce clear names and small functions.
+  - Replace prints with logging and bare excepts with a small custom exception hierarchy.
+  - Use dependency injection for time, randomness, file system or network access.
+  - 'Avoid over-engineering: justify every new abstraction in REFACTORING.md.'
+  - 'Document before/after metrics: function lengths, number of modules, test coverage.'
+  milestones:
+  - id: m1
+    title: Characterization tests
+  - id: m2
+    title: Naming, constants and small functions
+  - id: m3
+    title: Separate concerns and inject dependencies
+  - id: m4
+    title: Error handling and logging
+  - id: m5
+    title: Package structure, docs and REFACTORING.md
+  acceptance:
+  - Outputs are byte-for-byte identical to the original for all characterization cases.
+  - No function is longer than ~30 lines; no module mixes I/O with business rules.
+  - Every refactoring commit keeps the test suite green (visible in the history).
+  - REFACTORING.md lists each smell found, the refactoring applied and why.
+  review:
+  - Names reveal intent; no magic numbers remain.
+  - Each module has one reason to change.
+  - No speculative abstractions were introduced.
+  - Errors are never swallowed silently; logs never contain secrets.
+- id: p10
+  label: Project 10
+  title: A Complete pytest Suite
+  tagline: 'Design a fast, trustworthy test suite for a real application: unit, integration, mocks, async, coverage.'
+  after:
+  - m12
+  overview: |
+    Write a professional test suite for one of your applications (the Concurrent API Data
+    Collector or the API Integration project are ideal because they have pure logic, I/O,
+    HTTP and async code).
+  requirements:
+  - Organise tests into unit/ and integration/ with shared fixtures in conftest.py.
+  - Use fixtures (including tmp_path and a factory fixture) and parametrized tests for tables of cases.
+  - Test HTTP code without the network (MockTransport or fakes), including 4xx, 429, 5xx, timeouts and malformed payloads.
+  - Test configuration via monkeypatch (environment variables).
+  - Test exceptions with pytest.raises (type, message, attributes).
+  - 'Test async code: results, concurrency limit, timeout and cancellation behaviour.'
+  - Measure branch coverage (pytest-cov) and reach ≥ 85% on core logic; explain any exclusions.
+  - Add at least one regression test named after a real bug you fixed, and one property-style test.
+  - Run the suite in CI; the full suite takes under 30 seconds.
+  milestones:
+  - id: m1
+    title: 'Test plan: risks and levels'
+  - id: m2
+    title: Unit tests with fixtures and parametrize
+  - id: m3
+    title: HTTP and configuration tests (no network)
+  - id: m4
+    title: Async and exception tests
+  - id: m5
+    title: Coverage, CI and TESTING.md
+  acceptance:
+  - pytest passes offline and deterministically (run 20 times with random order without a failure).
+  - Branch coverage of core logic is at least 85%.
+  - Every external boundary is faked; no test calls a real API.
+  - Breaking any core rule (try three deliberate mutations) makes at least one test fail.
+  - TESTING.md explains the strategy, how to run the suite and what each folder contains.
+- id: final
+  label: Final Project
+  title: Production-Style Python Application
+  tagline: 'The capstone of Level 1: concurrency, validation, data structures, configuration, Linux operation, Git workflow,
+    clean design and a complete test suite.'
+  after:
+  - m01
+  - m02
+  - m03
+  - m04
+  - m05
+  - m06
+  - m07
+  - m08
+  - m09
+  - m10
+  - m11
+  - m12
+  overview: |
+    Build **"Research Digest"**, a command-line application that collects items from several
+    public APIs concurrently, validates and de-duplicates them, ranks them, stores the results
+    and produces a readable digest. (You may propose an equivalent domain, as long as it meets
+    every requirement.)
+
+    **Example:** `digest run --topic "vector databases" --sources hackernews,github,arxiv --limit 20`
+    fetches from three sources *at the same time* with `asyncio`, normalises everything into one
+    Pydantic model, removes duplicates, scores items, saves them to a JSON store and writes a
+    Markdown digest.
+
+    The capstone deliberately exercises every Level 1 module: Python and OOP (M1–M3), typing, Pydantic, YAML/JSONL and SQL storage (M4), asyncio (M5), packaging (M6), data structures for de-duplication and top-k ranking (M7), a GitHub workflow (M8), operation from the Linux terminal (M9), resilient HTTP clients (M10), clean architecture (M11) and a full pytest suite (M12).
+
+    This mirrors the shape of real AI systems: gathering data from many APIs, validating messy
+    inputs, running I/O concurrently, and producing a structured output. That is exactly what
+    a retrieval or agent pipeline does in Stages 6–7.
+
+    ### Architecture (suggested)
+    ```text
+    research-digest/
+    ├── src/digest/
+    │   ├── __init__.py
+    │   ├── cli.py             # argument parsing; no business logic
+    │   ├── config.py          # settings from env/.env (Pydantic settings or a dataclass)
+    │   ├── models.py          # Pydantic models: Item, Source, DigestResult
+    │   ├── sources/
+    │   │   ├── base.py        # Source protocol / ABC
+    │   │   ├── hackernews.py
+    │   │   ├── github.py
+    │   │   └── arxiv.py
+    │   ├── pipeline.py        # orchestrates fetch → validate → dedupe → rank → store
+    │   ├── ranking.py         # pure functions: scoring and de-duplication
+    │   ├── storage.py         # repository for persisted results
+    │   └── render.py          # Markdown digest output
+    ├── tests/
+    │   ├── unit/
+    │   └── integration/
+    ├── pyproject.toml
+    ├── README.md
+    ├── .env.example
+    └── .gitignore
+    ```
+  requirements:
+  - 'OOP: sources implement a shared interface (ABC or Protocol); the pipeline depends on that interface, not on concrete
+    classes.'
+  - Modular architecture with clear separation of concerns (CLI, configuration, domain, I/O, rendering).
+  - Type hints throughout; mypy (or pyright) passes in basic mode.
+  - Pydantic models validate every external payload; invalid items are logged and skipped, never crash the run.
+  - Fetch from at least two real APIs concurrently with asyncio and httpx.AsyncClient, with timeouts, limited concurrency
+    (a semaphore) and retries.
+  - A deliberate error-handling strategy, with custom exceptions per failure category.
+  - Structured logging with configurable levels.
+  - Unit tests for pure logic (ranking, de-duplication, models) and integration tests for the pipeline using mocked HTTP.
+  - Installable with pyproject.toml; runnable as a console command.
+  - A public GitHub repository with a professional workflow (feature branches, PRs or reviewed merges, conventional commits).
+  - A professional README covering purpose, architecture diagram, setup, configuration, usage, testing and design decisions.
+  - Configuration lives in a validated YAML file (sources, limits, schedule) with secrets taken from environment variables
+    only.
+  - 'Use appropriate data structures deliberately: hashing for de-duplication, a heap for top-k ranking, and an LRU cache
+    for repeated lookups; document their complexity.'
+  - Persist results in SQLite (via a repository class) and export JSONL; queries use parameters, never string formatting.
+  - 'Operate it like production: a bash run script with strict mode, scheduling via cron or a systemd timer, log rotation,
+    and a RUNBOOK.md.'
+  - 'Resilient HTTP: timeouts, retries with jittered backoff honouring Retry-After, response validation, and rate-limit awareness.'
+  milestones:
+  - id: m1
+    title: Design document
+    detail: |
+      One page: problem statement, architecture diagram, data model, list of sources, error
+      strategy and test strategy. Commit it as `docs/design.md` *before* writing code.
+  - id: m2
+    title: Project skeleton and tooling
+    detail: pyproject.toml, src layout, virtual environment, pytest, linting/formatting, .gitignore, .env.example, first commit,
+      GitHub repository.
+  - id: m3
+    title: Domain models and pure logic
+    detail: Pydantic models, ranking and de-duplication as pure functions, fully unit-tested (TDD encouraged).
+  - id: m4
+    title: First source end-to-end (synchronous is fine at first)
+    detail: The source interface, one implementation, and the pipeline from fetch to stored result to Markdown.
+  - id: m5
+    title: Concurrency
+    detail: Convert to async, add a second and third source, a semaphore, timeouts and retries. Measure and document the speed-up
+      over sequential fetching.
+  - id: m6
+    title: Robustness and observability
+    detail: Custom exceptions, partial-failure handling (one source down is not a failed run), structured logging.
+  - id: m7
+    title: Test suite completion
+    detail: Integration tests with mocked HTTP (e.g. respx or a fake client), failure-path tests, a coverage report.
+  - id: m8
+    title: Documentation and release
+    detail: README, a tagged v1.0.0 release, and a self code review using the checklist below.
+  - id: m9
+    title: Operations
+    detail: Run script, scheduling, log rotation and a RUNBOOK.md written while running the app only from the terminal.
+  acceptance:
+  - '`pip install -e .` followed by `digest run ...` works in a fresh virtual environment, following only the README.'
+  - Fetching from three sources concurrently is measurably faster than sequential fetching, and the README states the numbers.
+  - If one source is down or returns garbage, the run still completes with the other sources, and the failure is logged.
+  - No unvalidated external data reaches ranking, storage or rendering.
+  - Type checking passes; linting passes; there are no bare except clauses.
+  - Unit and integration tests pass offline; coverage of core logic is at least 80%.
+  - Configuration comes from the environment; no secrets are in the repository or its history.
+  - The repository shows a professional workflow (branches, descriptive commits, at least one merged PR).
+  - The README would let another engineer understand, run, test and extend the project.
+  - The YAML configuration is validated at startup; an invalid file produces one clear error listing every problem.
+  - Top-k ranking and de-duplication use the documented data structures and are covered by tests (including duplicates and
+    ties).
+  - The scheduled job runs unattended from cron/systemd using the venv's interpreter and leaves timestamped logs.
+  review:
+  - Every module has a single, clear responsibility; the CLI contains no business logic.
+  - Names describe intent (no `data2`, `tmp`, `process_stuff`); functions are short and do one thing.
+  - Dependencies point inward; the core logic does not import CLI or HTTP details (dependency injection used for the HTTP
+    client).
+  - Errors are handled at the right level; exceptions carry context; nothing is silently swallowed.
+  - Async code never blocks the event loop (no time.sleep, no blocking I/O inside coroutines).
+  - Resources are closed properly (async with for clients, with for files).
+  - Logging uses appropriate levels and never logs secrets.
+  - Tests are deterministic, isolated, fast and named after behaviour; mocks only at system boundaries.
+  - Type hints are precise (no unnecessary Any); Pydantic models express the real constraints.
+  - There is no duplicated logic that should be shared, and no speculative abstractions that are not used (YAGNI).
+  - The README, docstrings and design document are accurate for the final code.
+  - Data structures were chosen for the access patterns, and their complexity is documented.
+  - SQL uses parameterised queries; schema creation is idempotent.

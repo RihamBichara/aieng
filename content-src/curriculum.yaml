@@ -1,0 +1,734 @@
+# AI Engineering Academy — curriculum map.
+# The roadmap follows Riham's 23-section AI Engineer Roadmap. Only Stage 1 is implemented.
+# Stage 1 lessons are shown by topic (stage1.topics); modules remain the exam units.
+
+academy:
+  title: AI Engineering Academy
+  learner: Riham
+
+roadmap:
+  - id: 1
+    title: "Programming Fundamentals"
+    summary: "Python, Data Structures & Algorithms, Git & GitHub, Linux & Command Line, HTTP & Networking Fundamentals, REST APIs and more."
+    topics:
+      - title: "Python"
+        children: ["Variables & Data Types", "Functions & Modules", "OOP & Exception Handling", "List & Dictionary Comprehensions", "Iterators & Generators", "Decorators & Context Managers", "Asyncio & Concurrency", "Type Hints & Pydantic", "Virtual Environments & Packaging"]
+      - title: "Data Structures & Algorithms"
+      - title: "Git & GitHub"
+      - title: "Linux & Command Line"
+      - title: "HTTP & Networking Fundamentals"
+      - title: "REST APIs"
+      - title: "JSON, YAML & Serialization"
+  - id: 2
+    title: "Mathematics & ML Foundations"
+    summary: "Linear Algebra, Calculus, Probability & Statistics, Machine Learning Fundamentals, Deep Learning Fundamentals."
+    topics:
+      - title: "Linear Algebra"
+        children: ["Vectors & Matrices", "Dot Products", "Matrix Multiplication", "Eigenvalues & Eigenvectors"]
+      - title: "Calculus"
+        children: ["Derivatives", "Partial Derivatives", "Gradients", "Chain Rule"]
+      - title: "Probability & Statistics"
+        children: ["Probability Distributions", "Bayes' Theorem", "Mean & Variance", "Statistical Inference"]
+      - title: "Machine Learning Fundamentals"
+        children: ["Supervised & Unsupervised Learning", "Training & Testing", "Overfitting & Underfitting", "Loss Functions", "Model Evaluation"]
+      - title: "Deep Learning Fundamentals"
+        children: ["Neural Networks", "Backpropagation", "Gradient Descent", "Activation Functions"]
+  - id: 3
+    title: "Data Engineering & Processing"
+    summary: "NumPy, Pandas, Data Cleaning, Data Transformation, Exploratory Data Analysis, SQL & PostgreSQL and more."
+    topics:
+      - title: "NumPy"
+      - title: "Pandas"
+      - title: "Data Cleaning"
+      - title: "Data Transformation"
+      - title: "Exploratory Data Analysis"
+      - title: "SQL & PostgreSQL"
+      - title: "JSON & JSONL"
+      - title: "CSV, XML & Parquet"
+      - title: "Data Pipelines"
+      - title: "Web Scraping"
+      - title: "Data Validation"
+      - title: "Dataset Preparation"
+  - id: 4
+    title: "Deep Learning & Neural Networks"
+    summary: "Perceptrons, Feedforward Neural Networks, Forward & Backpropagation, Loss Functions, Optimizers, CNNs & RNNs and more."
+    topics:
+      - title: "Perceptrons"
+      - title: "Feedforward Neural Networks"
+      - title: "Forward & Backpropagation"
+      - title: "Loss Functions"
+      - title: "Optimizers"
+      - title: "CNNs & RNNs"
+      - title: "LSTMs & GRUs"
+      - title: "Attention Mechanisms"
+      - title: "Transformer Architecture"
+      - title: "Embeddings"
+      - title: "Transfer Learning"
+  - id: 5
+    title: "Deep Learning Frameworks"
+    summary: "PyTorch, TensorFlow & Keras Basics, Hugging Face Ecosystem, CUDA Fundamentals."
+    topics:
+      - title: "PyTorch"
+        children: ["Tensors", "Autograd", "nn.Module", "DataLoaders", "Custom Training Loops", "GPU Training", "Model Checkpointing"]
+      - title: "TensorFlow & Keras Basics"
+      - title: "Hugging Face Ecosystem"
+        children: ["Transformers", "Datasets", "Tokenizers", "Accelerate"]
+      - title: "CUDA Fundamentals"
+  - id: 6
+    title: "LLM Fundamentals"
+    summary: "What Are Large Language Models?, Transformer Architecture, Encoder & Decoder Models, GPT Architecture, BERT Architecture, Tokenization and more."
+    topics:
+      - title: "What Are Large Language Models?"
+      - title: "Transformer Architecture"
+      - title: "Encoder & Decoder Models"
+      - title: "GPT Architecture"
+      - title: "BERT Architecture"
+      - title: "Tokenization"
+      - title: "Vocabulary & Token IDs"
+      - title: "Context Windows"
+      - title: "Positional Encoding"
+      - title: "Self-Attention & Multi-Head Attention"
+      - title: "Pretraining & Post-Training"
+      - title: "Instruction Tuning"
+      - title: "RLHF & DPO"
+      - title: "Model Parameters"
+      - title: "Open-Source vs Proprietary Models"
+  - id: 7
+    title: "LLM APIs & Model Integration"
+    summary: "OpenAI API, Anthropic API, Google Gemini API, Open-Weight Models, API Authentication, Streaming Responses and more."
+    topics:
+      - title: "OpenAI API"
+      - title: "Anthropic API"
+      - title: "Google Gemini API"
+      - title: "Open-Weight Models"
+      - title: "API Authentication"
+      - title: "Streaming Responses"
+      - title: "Structured Outputs"
+      - title: "Function & Tool Calling"
+      - title: "Multimodal APIs"
+      - title: "Error Handling & Retries"
+      - title: "Rate Limits"
+      - title: "Token Usage & Cost Tracking"
+      - title: "Model Routing & Fallbacks"
+  - id: 8
+    title: "Prompt & Context Engineering"
+    summary: "System & User Instructions, Few-Shot Prompting, Chain-of-Thought Concepts, Structured Prompting, Prompt Templates, Context Window Management and more."
+    topics:
+      - title: "System & User Instructions"
+      - title: "Few-Shot Prompting"
+      - title: "Chain-of-Thought Concepts"
+      - title: "Structured Prompting"
+      - title: "Prompt Templates"
+      - title: "Context Window Management"
+      - title: "Context Compression"
+      - title: "Context Selection & Retrieval"
+      - title: "Prompt Versioning"
+      - title: "Prompt Injection Defense"
+      - title: "Context Engineering"
+      - title: "Prompt Evaluation"
+  - id: 9
+    title: "Embeddings & Vector Databases"
+    summary: "What Are Embeddings?, Dense & Sparse Embeddings, Embedding Models, Similarity Metrics, Cosine Similarity, Semantic Search and more."
+    topics:
+      - title: "What Are Embeddings?"
+      - title: "Dense & Sparse Embeddings"
+      - title: "Embedding Models"
+      - title: "Similarity Metrics"
+      - title: "Cosine Similarity"
+      - title: "Semantic Search"
+      - title: "Vector Indexing"
+      - title: "Approximate Nearest Neighbors"
+      - title: "Vector Databases"
+        children: ["Pinecone", "Qdrant", "Weaviate", "Milvus", "Chroma"]
+      - title: "Metadata Filtering"
+      - title: "Hybrid Search"
+  - id: 10
+    title: "Retrieval-Augmented Generation (RAG)"
+    summary: "RAG Architecture, Document Ingestion, Document Parsing, Text Chunking Strategies, Overlapping Chunks, Embedding Generation and more."
+    topics:
+      - title: "RAG Architecture"
+      - title: "Document Ingestion"
+      - title: "Document Parsing"
+      - title: "Text Chunking Strategies"
+      - title: "Overlapping Chunks"
+      - title: "Embedding Generation"
+      - title: "Vector Storage"
+      - title: "Query Transformation"
+      - title: "Retrieval Strategies"
+      - title: "Reranking"
+      - title: "Hybrid Retrieval"
+      - title: "Contextual Retrieval"
+      - title: "Parent-Child Retrieval"
+      - title: "Multi-Query Retrieval"
+      - title: "Graph RAG"
+      - title: "Agentic RAG"
+      - title: "RAG Evaluation"
+      - title: "Advanced RAG Optimization"
+  - id: 11
+    title: "AI Agents & Agentic Systems"
+    summary: "What Are AI Agents?, Agent Architecture, Reasoning & Planning, Tool Calling, Function Execution, Short-Term & Long-Term Memory and more."
+    topics:
+      - title: "What Are AI Agents?"
+      - title: "Agent Architecture"
+      - title: "Reasoning & Planning"
+      - title: "Tool Calling"
+      - title: "Function Execution"
+      - title: "Short-Term & Long-Term Memory"
+      - title: "Agent State Management"
+      - title: "Workflow Orchestration"
+      - title: "Single-Agent Systems"
+      - title: "Multi-Agent Systems"
+      - title: "Human-in-the-Loop"
+      - title: "Reflection & Self-Correction"
+      - title: "Planning & Execution Loops"
+      - title: "Agent Reliability"
+      - title: "Agent Evaluation"
+      - title: "Agent Security"
+  - id: 12
+    title: "AI Frameworks & Orchestration"
+    summary: "LangChain, LangGraph, LlamaIndex, Haystack, Semantic Kernel, Pydantic AI and more."
+    topics:
+      - title: "LangChain"
+      - title: "LangGraph"
+      - title: "LlamaIndex"
+      - title: "Haystack"
+      - title: "Semantic Kernel"
+      - title: "Pydantic AI"
+      - title: "DSPy"
+      - title: "CrewAI"
+      - title: "AutoGen"
+      - title: "Workflow Orchestration"
+      - title: "Framework Selection & Tradeoffs"
+  - id: 13
+    title: "Model Fine-Tuning & Adaptation"
+    summary: "Pretrained Models, Supervised Fine-Tuning (SFT), Parameter-Efficient Fine-Tuning, LoRA, QLoRA, PEFT and more."
+    topics:
+      - title: "Pretrained Models"
+      - title: "Supervised Fine-Tuning (SFT)"
+      - title: "Parameter-Efficient Fine-Tuning"
+      - title: "LoRA"
+      - title: "QLoRA"
+      - title: "PEFT"
+      - title: "Dataset Preparation"
+      - title: "Synthetic Data Generation"
+      - title: "Instruction Tuning"
+      - title: "DPO"
+      - title: "Fine-Tuning Evaluation"
+      - title: "When to Fine-Tune vs RAG"
+  - id: 14
+    title: "Multimodal AI Engineering"
+    summary: "Vision-Language Models, Image Understanding, OCR & Document Intelligence, Speech-to-Text, Text-to-Speech, Audio Understanding and more."
+    topics:
+      - title: "Vision-Language Models"
+      - title: "Image Understanding"
+      - title: "OCR & Document Intelligence"
+      - title: "Speech-to-Text"
+      - title: "Text-to-Speech"
+      - title: "Audio Understanding"
+      - title: "Video Understanding"
+      - title: "Multimodal Embeddings"
+      - title: "Image Generation Models"
+      - title: "Diffusion Models"
+      - title: "Multimodal RAG"
+  - id: 15
+    title: "AI Evaluation & Testing"
+    summary: "Why AI Evaluation Matters, Unit & Integration Testing, LLM-as-a-Judge, Golden Datasets, Evaluation Datasets, Model Accuracy and more."
+    topics:
+      - title: "Why AI Evaluation Matters"
+      - title: "Unit & Integration Testing"
+      - title: "LLM-as-a-Judge"
+      - title: "Golden Datasets"
+      - title: "Evaluation Datasets"
+      - title: "Model Accuracy"
+      - title: "Faithfulness & Groundedness"
+      - title: "Relevance & Context Precision"
+      - title: "Hallucination Detection"
+      - title: "RAG Evaluation"
+      - title: "Agent Evaluation"
+      - title: "Human Evaluation"
+      - title: "Regression Testing"
+      - title: "Online & Offline Evaluation"
+      - title: "Evals & Observability"
+  - id: 16
+    title: "AI Infrastructure & Inference Engineering"
+    summary: "LLM Inference Fundamentals, Prefill vs Decode, KV Cache Management, Continuous Batching, PagedAttention, Speculative Decoding and more."
+    topics:
+      - title: "LLM Inference Fundamentals"
+      - title: "Prefill vs Decode"
+      - title: "KV Cache Management"
+      - title: "Continuous Batching"
+      - title: "PagedAttention"
+      - title: "Speculative Decoding"
+      - title: "Quantization"
+      - title: "Model Pruning"
+      - title: "Knowledge Distillation"
+      - title: "Model Serving"
+      - title: "vLLM"
+      - title: "SGLang"
+      - title: "Ollama"
+      - title: "TensorRT-LLM"
+      - title: "GPU Memory Management"
+      - title: "Latency & Throughput Optimization"
+      - title: "Distributed Inference Basics"
+  - id: 17
+    title: "Backend Engineering for AI"
+    summary: "FastAPI, Flask, REST APIs, WebSockets & Streaming, Async Processing, Redis & Caching and more."
+    topics:
+      - title: "FastAPI"
+      - title: "Flask"
+      - title: "REST APIs"
+      - title: "WebSockets & Streaming"
+      - title: "Async Processing"
+      - title: "Redis & Caching"
+      - title: "PostgreSQL"
+      - title: "Background Jobs"
+      - title: "Message Queues"
+      - title: "Authentication & Authorization"
+      - title: "Rate Limiting"
+      - title: "API Security"
+      - title: "Microservices Basics"
+      - title: "AI Application Architecture"
+  - id: 18
+    title: "MLOps & LLMOps"
+    summary: "ML & LLM Lifecycle Management, Experiment Tracking, MLflow, Weights & Biases, Langfuse, LangSmith and more."
+    topics:
+      - title: "ML & LLM Lifecycle Management"
+      - title: "Experiment Tracking"
+      - title: "MLflow"
+      - title: "Weights & Biases"
+      - title: "Langfuse"
+      - title: "LangSmith"
+      - title: "Prompt Versioning"
+      - title: "Model Versioning"
+      - title: "Data Versioning (DVC)"
+      - title: "Tracing & Observability"
+      - title: "Cost Monitoring"
+      - title: "Model Monitoring"
+      - title: "CI/CD for AI Applications"
+      - title: "Automated Evaluation Pipelines"
+  - id: 19
+    title: "Cloud & DevOps"
+    summary: "AWS, Google Cloud & Vertex AI, Microsoft Azure AI, Docker, Kubernetes, GitHub Actions and more."
+    topics:
+      - title: "AWS"
+        children: ["S3", "EC2", "Lambda", "ECS & EKS", "SageMaker Basics"]
+      - title: "Google Cloud & Vertex AI"
+      - title: "Microsoft Azure AI"
+      - title: "Docker"
+      - title: "Kubernetes"
+      - title: "GitHub Actions"
+      - title: "CI/CD Pipelines"
+      - title: "Terraform"
+      - title: "GPU Cloud Infrastructure"
+      - title: "Deployment & Scaling"
+  - id: 20
+    title: "AI Security & Responsible AI"
+    summary: "Prompt Injection, Jailbreak Attacks, Data Leakage, Sensitive Data Protection, PII Detection & Redaction, Tool Execution Security and more."
+    topics:
+      - title: "Prompt Injection"
+      - title: "Jailbreak Attacks"
+      - title: "Data Leakage"
+      - title: "Sensitive Data Protection"
+      - title: "PII Detection & Redaction"
+      - title: "Tool Execution Security"
+      - title: "Sandboxed Execution"
+      - title: "Model Supply Chain Security"
+      - title: "Adversarial Attacks"
+      - title: "Bias & Fairness"
+      - title: "Explainability"
+      - title: "AI Governance"
+      - title: "Guardrails & Content Safety"
+  - id: 21
+    title: "AI System Design & Architecture"
+    summary: "Designing Scalable AI Applications, RAG System Design, Agent System Design, Model Routing Architecture, Multi-Tenant AI Systems, Caching Strategies and more."
+    topics:
+      - title: "Designing Scalable AI Applications"
+      - title: "RAG System Design"
+      - title: "Agent System Design"
+      - title: "Model Routing Architecture"
+      - title: "Multi-Tenant AI Systems"
+      - title: "Caching Strategies"
+      - title: "Database & Vector Storage Design"
+      - title: "Distributed Task Processing"
+      - title: "Fault Tolerance & Retries"
+      - title: "Cost Optimization"
+      - title: "Latency Optimization"
+      - title: "Horizontal Scaling"
+      - title: "Reliability & Availability"
+      - title: "AI Tradeoff Analysis"
+  - id: 22
+    title: "Build Real-World Projects"
+    summary: "AI-Powered Research Assistant, Document Intelligence Platform, Production-Ready RAG System, Multi-Agent Research System, AI Customer Support Agent, AI Coding Assistant and more."
+    topics:
+      - title: "AI-Powered Research Assistant"
+      - title: "Document Intelligence Platform"
+      - title: "Production-Ready RAG System"
+      - title: "Multi-Agent Research System"
+      - title: "AI Customer Support Agent"
+      - title: "AI Coding Assistant"
+      - title: "Multimodal AI Assistant"
+      - title: "AI Meeting Intelligence System"
+      - title: "Enterprise Knowledge Assistant"
+      - title: "AI Workflow Automation Platform"
+      - title: "Custom LLM Fine-Tuning Pipeline"
+      - title: "AI Model Evaluation Platform"
+      - title: "End-to-End Production AI SaaS"
+  - id: 23
+    title: "Career Preparation"
+    summary: "Build a Strong GitHub Portfolio, Create an AI Engineering Resume, Master Python & SQL Interviews, Learn ML & LLM Fundamentals, Practice AI System Design, Understand RAG & Agent Architectures and more."
+    topics:
+      - title: "Build a Strong GitHub Portfolio"
+      - title: "Create an AI Engineering Resume"
+      - title: "Master Python & SQL Interviews"
+      - title: "Learn ML & LLM Fundamentals"
+      - title: "Practice AI System Design"
+      - title: "Understand RAG & Agent Architectures"
+      - title: "Learn Inference Optimization"
+      - title: "Study Production AI Case Studies"
+      - title: "Contribute to Open Source"
+      - title: "Write Technical Articles"
+      - title: "Build in Public"
+      - title: "Apply for AI Engineer Roles"
+
+stage1:
+  id: 1
+  title: Programming Fundamentals
+  objective: >-
+    Go from understanding programming concepts academically to being a confident Python
+    developer with strong software-engineering fundamentals, able to independently design,
+    write, debug, test and maintain real-world applications.
+  passMark: 80
+  topics:
+    - id: t-python
+      exams:
+        - {module: m01, title: "Python Exam 1: Python Fundamentals", short: "Python 1"}
+        - {module: m02, title: "Python Exam 2: Functions & Program Structure", short: "Python 2"}
+        - {module: m03, title: "Python Exam 3: Object-Oriented Programming", short: "Python 3"}
+        - {module: m04, title: "Python Exam 4: Advanced Python Concepts", short: "Python 4"}
+        - {module: m05, title: "Python Exam 5: Concurrency & Asynchronous Python", short: "Python 5"}
+        - {module: m06, title: "Python Exam 6: Environments, Dependencies & Packaging", short: "Python 6"}
+      title: "Python"
+      children:
+        - id: t-python-variables
+          title: "Variables & Data Types"
+          lessons: [m01-l01, m01-l02, m01-l03, m01-l04, m01-l05, m01-l06, m01-l07, m01-l08, m01-l09, m01-l10, m01-l11, m01-l12, m01-l13, m01-l14, m01-l16]
+        - id: t-python-functions
+          title: "Functions & Modules"
+          lessons: [m02-l01, m02-l02, m02-l03, m02-l04, m02-l05, m02-l06, m02-l07, m02-l08, m02-l09, m02-l10, m02-l11, m02-l12, m02-l13, m02-l14, m02-l15, m02-l16, m02-l17]
+        - id: t-python-oop
+          title: "OOP & Exception Handling"
+          lessons: [m03-l01, m03-l02, m03-l03, m03-l04, m03-l05, m03-l06, m03-l07, m03-l08, m03-l09, m03-l10, m03-l11, m03-l12, m03-l13, m03-l14, m03-l15, m03-l16, m03-l17, m03-l18, m03-l19, m04-l08, m04-l09]
+        - id: t-python-comprehensions
+          title: "List & Dictionary Comprehensions"
+          lessons: [m01-l15]
+        - id: t-python-iterators
+          title: "Iterators & Generators"
+          lessons: [m04-l01, m04-l02, m04-l03]
+        - id: t-python-decorators
+          title: "Decorators & Context Managers"
+          lessons: [m04-l04, m04-l05, m04-l06, m04-l07]
+        - id: t-python-asyncio
+          title: "Asyncio & Concurrency"
+          lessons: [m05-l01, m05-l02, m05-l03, m05-l04, m05-l05, m05-l12, m05-l13, m05-l14, m05-l06, m05-l07, m05-l08, m05-l15, m05-l09, m05-l16, m05-l10, m05-l11]
+        - id: t-python-typing
+          title: "Type Hints & Pydantic"
+          lessons: [m04-l10, m04-l11, m04-l12, m04-l20, m04-l13]
+        - id: t-python-packaging
+          title: "Virtual Environments & Packaging"
+          lessons: [m06-l01, m06-l02, m06-l03, m06-l10, m06-l05, m06-l04, m06-l08, m06-l06, m06-l07, m06-l09]
+        - id: t-python-files
+          title: "Files, Logging, Debugging & Memory"
+          extra: true
+          lessons: [m04-l15, m04-l16, m04-l17, m04-l18]
+    - id: t-dsa
+      exams:
+        - {module: m07, title: "Data Structures & Algorithms Exam", short: "DSA"}
+      title: "Data Structures & Algorithms"
+      lessons: [m07-l01, m07-l02, m07-l03, m07-l04, m07-l05, m07-l06, m07-l07, m07-l08, m07-l09, m07-l10, m07-l11, m07-l12, m07-l13, m07-l14, m07-l15]
+    - id: t-git
+      exams:
+        - {module: m08, title: "Git & GitHub Exam", short: "Git"}
+      title: "Git & GitHub"
+      lessons: [m08-l01, m08-l02, m08-l03, m08-l04, m08-l05, m08-l06, m08-l07, m08-l08, m08-l09, m08-l10, m08-l11, m08-l12]
+    - id: t-linux
+      exams:
+        - {module: m09, title: "Linux & Command Line Exam", short: "Linux"}
+      title: "Linux & Command Line"
+      lessons: [m09-l01, m09-l02, m09-l03, m09-l04, m09-l05, m09-l06, m09-l07, m09-l08, m09-l12, m09-l09, m09-l10, m09-l11]
+    - id: t-http
+      title: "HTTP & Networking Fundamentals"
+      lessons: [m10-l01, m10-l02, m10-l03, m10-l04, m10-l05, m10-l06, m10-l07, m10-l16, m10-l17, m10-l18]
+    - id: t-rest
+      exams:
+        - {module: m10, title: "HTTP, Networking & REST APIs Exam", short: "HTTP & REST"}
+      title: "REST APIs"
+      lessons: [m10-l08, m10-l09, m10-l10, m10-l11, m10-l12, m10-l13, m10-l14, m10-l15, m10-l19]
+    - id: t-serialization
+      title: "JSON, YAML & Serialization"
+      lessons: [m04-l14, m04-l19, m04-l21]
+    - id: t-cleancode
+      exams:
+        - {module: m11, title: "Clean Code & Software Engineering Exam", short: "Clean Code"}
+      title: "Clean Code & Software Engineering Practices"
+      extra: true
+      lessons: [m11-l01, m11-l02, m11-l03, m11-l04, m11-l12, m11-l05, m11-l06, m11-l07, m11-l08, m11-l09, m11-l10, m11-l11, m11-l13]
+    - id: t-testing
+      exams:
+        - {module: m12, title: "Software Testing Exam", short: "Testing"}
+      title: "Software Testing with Python"
+      extra: true
+      lessons: [m12-l01, m12-l02, m12-l03, m12-l04, m12-l05, m12-l06, m12-l07, m12-l11, m12-l08, m12-l12, m12-l09, m12-l10, m12-l13]
+  parts:
+    - id: p1
+      title: "Part 1 · Python Programming"
+      modules: [m01, m02, m03, m04, m05, m06]
+    - id: p2
+      title: "Part 2 · Software Engineering Fundamentals"
+      modules: [m07, m08, m09, m10]
+    - id: p3
+      title: "Part 3 · Software Engineering Practices"
+      modules: [m11, m12]
+  modules:
+    - id: m01
+      num: 1
+      title: Python Fundamentals
+      outcome: Write small Python programs without relying on tutorials.
+      lessons:
+        - {id: m01-l01, title: "How Python Runs Your Code", covers: "Topics 1–2: how Python works; the interpreter and execution model"}
+        - {id: m01-l02, title: "Variables and Assignment", covers: "Topic 3"}
+        - {id: m01-l03, title: "Objects, References and Memory", covers: "Topic 4"}
+        - {id: m01-l04, title: "Primitive Types: int, float, bool, str", covers: "Topics 5–6"}
+        - {id: m01-l05, title: "Type Conversion and Type Checking", covers: "Topic 7"}
+        - {id: m01-l06, title: "Mutable vs Immutable Objects", covers: "Topic 8"}
+        - {id: m01-l07, title: "Operators and Expressions", covers: "Topic 9"}
+        - {id: m01-l08, title: "Conditional Statements", covers: "Topic 10"}
+        - {id: m01-l09, title: "Loops: for and while", covers: "Topic 11"}
+        - {id: m01-l10, title: "break, continue and pass", covers: "Topic 12"}
+        - {id: m01-l11, title: "String Manipulation and Formatting", covers: "Topic 13"}
+        - {id: m01-l12, title: "Lists and Tuples", covers: "Topic 14"}
+        - {id: m01-l13, title: "Dictionaries and Sets", covers: "Topic 15"}
+        - {id: m01-l14, title: "Indexing and Slicing", covers: "Topic 16"}
+        - {id: m01-l15, title: "List and Dictionary Comprehensions", covers: "Topic 17"}
+        - {id: m01-l16, title: "Unpacking and Iterable Operations", covers: "Topic 18"}
+    - id: m02
+      num: 2
+      title: Functions & Program Structure
+      outcome: Build a modular Python application.
+      lessons:
+        - {id: m02-l01, title: "Defining and Calling Functions"}
+        - {id: m02-l02, title: "Parameters, Arguments, Positional and Keyword Arguments"}
+        - {id: m02-l03, title: "Default Arguments"}
+        - {id: m02-l04, title: "*args and **kwargs"}
+        - {id: m02-l05, title: "Return Values"}
+        - {id: m02-l06, title: "Local and Global Scope"}
+        - {id: m02-l07, title: "The LEGB Rule"}
+        - {id: m02-l08, title: "First-Class Functions"}
+        - {id: m02-l09, title: "Lambda Functions"}
+        - {id: m02-l10, title: "Higher-Order Functions"}
+        - {id: m02-l11, title: "Closures"}
+        - {id: m02-l12, title: "Recursion"}
+        - {id: m02-l13, title: "Modules and Imports"}
+        - {id: m02-l14, title: "Packages and Package Structure"}
+        - {id: m02-l15, title: "The __name__ == \"__main__\" Pattern"}
+        - {id: m02-l16, title: "Exploring the Standard Library"}
+        - {id: m02-l17, title: "Organizing Code into Reusable Components"}
+    - id: m03
+      num: 3
+      title: Object-Oriented Programming
+      outcome: Build a small object-oriented application with multiple interacting classes.
+      lessons:
+        - {id: m03-l01, title: "What Problem Does OOP Solve?"}
+        - {id: m03-l02, title: "Classes and Objects"}
+        - {id: m03-l03, title: "Attributes and Methods"}
+        - {id: m03-l04, title: "Instance vs Class Attributes"}
+        - {id: m03-l05, title: "Constructors and __init__"}
+        - {id: m03-l06, title: "self and cls"}
+        - {id: m03-l07, title: "Encapsulation"}
+        - {id: m03-l08, title: "Inheritance"}
+        - {id: m03-l09, title: "Polymorphism"}
+        - {id: m03-l10, title: "Abstraction"}
+        - {id: m03-l11, title: "Composition vs Inheritance"}
+        - {id: m03-l12, title: "Method Overriding"}
+        - {id: m03-l13, title: "Class Methods and Static Methods"}
+        - {id: m03-l14, title: "Properties, Getters and Setters"}
+        - {id: m03-l15, title: "Dunder Methods"}
+        - {id: m03-l16, title: "Dataclasses"}
+        - {id: m03-l17, title: "Abstract Base Classes"}
+        - {id: m03-l18, title: "Object Relationships"}
+        - {id: m03-l19, title: "Introduction to SOLID"}
+    - id: m04
+      num: 4
+      title: Advanced Python Concepts
+      outcome: Write robust, typed, validated Python that reads and writes real data formats.
+      lessons:
+        - {id: m04-l01, title: "Iterables, Iterators and the Iterator Protocol"}
+        - {id: m04-l02, title: "Generators and yield"}
+        - {id: m04-l03, title: "Generator Expressions"}
+        - {id: m04-l04, title: "Decorators and the Closures Behind Them"}
+        - {id: m04-l05, title: "Writing Custom Decorators"}
+        - {id: m04-l06, title: "Context Managers and the with Statement"}
+        - {id: m04-l07, title: "Creating Custom Context Managers"}
+        - {id: m04-l08, title: "Exception Handling"}
+        - {id: m04-l09, title: "Custom Exceptions and Exception Propagation"}
+        - {id: m04-l10, title: "Type Hints"}
+        - {id: m04-l11, title: "Union, Optional and Generics"}
+        - {id: m04-l12, title: "Protocols and Structural Typing"}
+        - {id: m04-l20, title: "Static Type Checking with mypy and Pyright", covers: "Added in the Level 1 audit"}
+        - {id: m04-l13, title: "Pydantic Fundamentals: Validation and Serialization"}
+        - {id: m04-l14, title: "Serialization, Deserialization, JSON and JSONL"}
+        - {id: m04-l19, title: "YAML, CSV and XML: Data Interchange Formats", covers: "Added in the Level 1 audit (roadmap branch 7)"}
+        - {id: m04-l15, title: "File Handling and pathlib"}
+        - {id: m04-l21, title: "Persisting Data: SQL Fundamentals with sqlite3", covers: "Added in the Level 1 audit"}
+        - {id: m04-l16, title: "Logging"}
+        - {id: m04-l17, title: "Debugging"}
+        - {id: m04-l18, title: "Memory Management and Garbage Collection"}
+    - id: m05
+      num: 5
+      title: Concurrency & Asynchronous Python
+      outcome: Choose and apply the right concurrency model, especially for API-heavy AI apps.
+      lessons:
+        - {id: m05-l01, title: "Concurrency vs Parallelism"}
+        - {id: m05-l02, title: "Synchronous vs Asynchronous Execution"}
+        - {id: m05-l03, title: "Blocking vs Non-Blocking; I/O-Bound vs CPU-Bound"}
+        - {id: m05-l04, title: "Threads and Processes"}
+        - {id: m05-l05, title: "The GIL"}
+        - {id: m05-l12, title: "The threading Module and Thread Pools", covers: "Added in the Level 1 audit"}
+        - {id: m05-l13, title: "The multiprocessing Module and Process Pools", covers: "Added in the Level 1 audit"}
+        - {id: m05-l14, title: "Race Conditions and Thread Safety", covers: "Added in the Level 1 audit"}
+        - {id: m05-l06, title: "asyncio, Coroutines, async and await"}
+        - {id: m05-l07, title: "Event Loops"}
+        - {id: m05-l08, title: "Tasks, create_task and gather"}
+        - {id: m05-l15, title: "Async Context Managers, Iterators and Generators", covers: "Added in the Level 1 audit"}
+        - {id: m05-l09, title: "Async HTTP Requests with httpx"}
+        - {id: m05-l16, title: "Async Errors, Cancellation and Timeouts", covers: "Added in the Level 1 audit"}
+        - {id: m05-l10, title: "Common Async Mistakes"}
+        - {id: m05-l11, title: "Choosing Threading, Multiprocessing or asyncio"}
+    - id: m06
+      num: 6
+      title: Python Environments, Dependencies & Packaging
+      outcome: Create a properly structured Python project that can be installed and run independently.
+      lessons:
+        - {id: m06-l01, title: "Installing Python, Versions and Interpreter Paths"}
+        - {id: m06-l02, title: "Virtual Environments and venv"}
+        - {id: m06-l03, title: "pip, requirements.txt and Version Constraints"}
+        - {id: m06-l10, title: "The Python Import System", covers: "Added in the Level 1 audit"}
+        - {id: m06-l05, title: "Python Project and Package Structure"}
+        - {id: m06-l04, title: "pyproject.toml and Editable Installs"}
+        - {id: m06-l08, title: "Packaging and Distribution Fundamentals"}
+        - {id: m06-l06, title: "Environment Variables and .env Files"}
+        - {id: m06-l07, title: "Configuration Management"}
+        - {id: m06-l09, title: "Reproducible Environments, Dependency Conflicts and uv"}
+    - id: m07
+      num: 7
+      title: Data Structures & Algorithms
+      outcome: Choose the right data structure and algorithm for a practical engineering problem.
+      lessons:
+        - {id: m07-l01, title: "What Are Data Structures?"}
+        - {id: m07-l02, title: "Time and Space Complexity, Big O"}
+        - {id: m07-l03, title: "Arrays, Dynamic Arrays and Amortized Cost"}
+        - {id: m07-l04, title: "Linked Lists"}
+        - {id: m07-l05, title: "Stacks"}
+        - {id: m07-l06, title: "Queues and Deques"}
+        - {id: m07-l07, title: "Hash Tables, Dictionaries and Sets"}
+        - {id: m07-l08, title: "Trees and Tree Traversal"}
+        - {id: m07-l09, title: "Binary Search Trees"}
+        - {id: m07-l10, title: "Heaps and Priority Queues"}
+        - {id: m07-l11, title: "Graphs, BFS and DFS"}
+        - {id: m07-l12, title: "Linear Search and Binary Search"}
+        - {id: m07-l13, title: "Sorting Algorithms"}
+        - {id: m07-l14, title: "Recursion and Backtracking"}
+        - {id: m07-l15, title: "Choosing Appropriate Data Structures"}
+    - id: m08
+      num: 8
+      title: Git & GitHub
+      outcome: Create and manage a GitHub repository for a Python project using a professional workflow.
+      lessons:
+        - {id: m08-l01, title: "Version Control and What Git Solves"}
+        - {id: m08-l02, title: "Git vs GitHub, Repositories"}
+        - {id: m08-l03, title: "Working Directory, Staging Area and Repository"}
+        - {id: m08-l04, title: "init, add, commit, status, log and diff"}
+        - {id: m08-l05, title: "Branches"}
+        - {id: m08-l06, title: "Merging and Merge Conflicts"}
+        - {id: m08-l07, title: "Rebasing Fundamentals"}
+        - {id: m08-l08, title: "Remotes: clone, fetch, pull and push"}
+        - {id: m08-l09, title: "Pull Requests and Collaborative Workflows"}
+        - {id: m08-l10, title: ".gitignore and Commit Conventions"}
+        - {id: m08-l11, title: "Undoing Changes Safely: restore, revert and reset", covers: "Added in the Level 1 audit"}
+        - {id: m08-l12, title: "git stash and Solving Real Git Problems", covers: "Added in the Level 1 audit"}
+    - id: m09
+      num: 9
+      title: Operating Systems & Linux Fundamentals
+      outcome: Work comfortably and safely in a terminal.
+      lessons:
+        - {id: m09-l01, title: "Operating Systems and Linux Fundamentals"}
+        - {id: m09-l02, title: "Terminal, Shell and Command-Line Interfaces"}
+        - {id: m09-l03, title: "The Filesystem Hierarchy, Paths and Navigation"}
+        - {id: m09-l04, title: "Creating, Copying, Moving, Reading and Editing Files"}
+        - {id: m09-l05, title: "File Permissions, chmod and chown"}
+        - {id: m09-l06, title: "Processes and Process Management"}
+        - {id: m09-l07, title: "Environment Variables in the Shell"}
+        - {id: m09-l08, title: "Pipes and Input/Output Redirection"}
+        - {id: m09-l12, title: "Command-Line Utilities: grep, find and curl", covers: "Added in the Level 1 audit"}
+        - {id: m09-l09, title: "Running Python Scripts and Package Managers"}
+        - {id: m09-l10, title: "Basic Bash Scripting"}
+        - {id: m09-l11, title: "SSH Fundamentals"}
+    - id: m10
+      num: 10
+      title: HTTP, Networking & REST APIs
+      outcome: Build a Python program that talks to an external REST API, handles errors and processes the data.
+      lessons:
+        - {id: m10-l01, title: "What Happens When You Visit a Website?"}
+        - {id: m10-l02, title: "Client-Server Architecture and How the Internet Works"}
+        - {id: m10-l03, title: "IP Addresses, Public vs Private, and DNS"}
+        - {id: m10-l04, title: "Ports, TCP and UDP"}
+        - {id: m10-l05, title: "HTTP, HTTPS, TLS and the Request-Response Lifecycle"}
+        - {id: m10-l06, title: "HTTP Methods and Status Codes"}
+        - {id: m10-l07, title: "Headers, Bodies, Content Types and JSON"}
+        - {id: m10-l16, title: "Cookies and Sessions", covers: "Added in the Level 1 audit"}
+        - {id: m10-l17, title: "Latency, Timeouts, Connection Pooling and Proxies", covers: "Added in the Level 1 audit"}
+        - {id: m10-l18, title: "CORS Fundamentals", covers: "Added in the Level 1 audit"}
+        - {id: m10-l08, title: "What APIs Are and REST Architecture"}
+        - {id: m10-l09, title: "Endpoint Design, Path and Query Parameters"}
+        - {id: m10-l10, title: "Authentication vs Authorization, API Keys, Bearer Tokens"}
+        - {id: m10-l11, title: "JWT Fundamentals"}
+        - {id: m10-l12, title: "Rate Limiting, Pagination, Filtering and Sorting"}
+        - {id: m10-l13, title: "API Errors, Documentation, OpenAPI and Versioning"}
+        - {id: m10-l14, title: "Testing APIs with curl and Postman"}
+        - {id: m10-l15, title: "Consuming APIs with requests and httpx"}
+        - {id: m10-l19, title: "Resilient API Clients: Retries and Response Validation", covers: "Added in the Level 1 audit"}
+    - id: m11
+      num: 11
+      title: Clean Code & Software Engineering Practices
+      outcome: Turn working code into clean, maintainable, reviewable code.
+      lessons:
+        - {id: m11-l01, title: "Clean Code, Readability and Naming"}
+        - {id: m11-l02, title: "Separation of Concerns"}
+        - {id: m11-l03, title: "DRY, KISS and YAGNI"}
+        - {id: m11-l04, title: "SOLID in Practice: Single Responsibility and Open/Closed"}
+        - {id: m11-l12, title: "SOLID in Practice: Liskov, Interface Segregation and Dependency Inversion", covers: "Added in the Level 1 audit"}
+        - {id: m11-l05, title: "Code Organization and Modular Architecture"}
+        - {id: m11-l06, title: "Dependency Injection Fundamentals"}
+        - {id: m11-l07, title: "Error Handling Strategies"}
+        - {id: m11-l08, title: "Logging Best Practices"}
+        - {id: m11-l09, title: "Refactoring"}
+        - {id: m11-l10, title: "Code Reviews and Technical Debt"}
+        - {id: m11-l11, title: "Documentation and README Files"}
+        - {id: m11-l13, title: "Maintainable Code and Avoiding Overengineering", covers: "Added in the Level 1 audit"}
+    - id: m12
+      num: 12
+      title: Software Testing with Python
+      outcome: Write a complete, maintainable test suite for a Python application.
+      lessons:
+        - {id: m12-l01, title: "Why Testing Matters"}
+        - {id: m12-l02, title: "Unit, Integration and End-to-End Tests"}
+        - {id: m12-l03, title: "Test Cases and Assertions"}
+        - {id: m12-l04, title: "pytest: Discovery and Test Functions"}
+        - {id: m12-l05, title: "Fixtures and Fixture Scopes"}
+        - {id: m12-l06, title: "Parameterized Tests"}
+        - {id: m12-l07, title: "Mocking, Mock Objects and Test Doubles"}
+        - {id: m12-l11, title: "monkeypatch and Testing API Requests", covers: "Added in the Level 1 audit"}
+        - {id: m12-l08, title: "Testing Exceptions"}
+        - {id: m12-l12, title: "Testing Asynchronous Code", covers: "Added in the Level 1 audit"}
+        - {id: m12-l09, title: "Code Coverage and Regression Testing"}
+        - {id: m12-l10, title: "Test-Driven Development"}
+        - {id: m12-l13, title: "Edge Cases and Maintainable Test Suites", covers: "Added in the Level 1 audit"}
