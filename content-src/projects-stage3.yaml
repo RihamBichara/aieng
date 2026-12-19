@@ -1,0 +1,242 @@
+projects:
+- id: s03-p1
+  label: Project 1
+  title: Analysing a Real Dataset with NumPy and pandas
+  tagline: Load, reshape and analyse a public dataset with vectorised NumPy and pandas, and answer five concrete questions with tested code.
+  after:
+  - s03-m02
+  overview: |
+    You will pick a public tabular dataset of 100,000+ rows (for example a city's open data on
+    bike trips, taxi rides or 311 service requests, or a public e-commerce events sample) and
+    build a small, tested analysis package that answers five questions you define up front.
+
+    **Why this project:** before any model, an AI engineer has to load data efficiently, check
+    its types, reshape it and compute reliable summaries. Doing that with vectorised code, memory
+    awareness and tests is what separates a throwaway notebook from analysis people can trust.
+
+    :::info Concepts you will use
+    Module 1: arrays, dtypes, broadcasting, vectorisation and memory (Lessons 1–6). Module 2:
+    loading data, selection, missing values, text and datetimes, groupby, merges, reshaping and
+    performance (Lessons 1–8). Plus Stage 1 skills: packages, pytest, logging and Git.
+    :::
+
+    ### Suggested structure
+    ```text
+    dataset-analysis/
+    ├── analysis/
+    │   ├── load.py          # read with explicit dtypes, parse dates, downcast, categoricals
+    │   ├── questions.py     # one function per question, each returning a DataFrame or number
+    │   └── report.py        # build tables and charts for the README
+    ├── tests/               # small hand-made fixtures for every question function
+    ├── data/README.md       # where to download the data (don't commit large files)
+    └── README.md
+    ```
+
+    ### Questions
+    Write your five questions before coding, e.g. "Which hour of the week has the most trips?",
+    "How does median trip duration vary by month and station type?", "Which 10 stations have the
+    largest imbalance between departures and arrivals?" At least one question must need a merge,
+    one a pivot or reshape, and one a datetime resample or rolling window.
+  requirements:
+  - Load the data with explicit dtypes and date parsing; report memory usage before and after downcasting and categorical conversion.
+  - Implement each question as a pure function that takes DataFrames and returns its answer; no global state.
+  - Use vectorised operations throughout; any Python loop over rows needs a written justification.
+  - Handle missing values and invalid rows explicitly and report how many were affected.
+  - Test every question function on a small fixture whose answer you computed by hand.
+  - Produce a README with the questions, answers (tables or charts) and the caveats of the data.
+  milestones:
+  - id: m1
+    title: Data loading and profiling
+    detail: Download the data, write `load.py` with dtypes and date parsing, and print shape, dtypes, missing values and memory usage.
+  - id: m2
+    title: Cleaning rules
+    detail: Decide and document how to treat missing and invalid values (negative durations, impossible coordinates); count the rows affected.
+  - id: m3
+    title: Question functions with tests
+    detail: Implement the five functions with pytest fixtures; include at least one merge, one pivot and one time-based aggregation.
+  - id: m4
+    title: Performance pass
+    detail: Time the slowest function, vectorise or use categoricals to speed it up, and record before/after timings in the README.
+  - id: m5
+    title: Report
+    detail: Write the README with answers, charts and limitations.
+  acceptance:
+  - '`pytest` passes; every question function has a hand-checked fixture test.'
+  - Loading uses explicit dtypes and reports memory savings.
+  - The README answers all five questions with evidence and lists data caveats.
+  - No unexplained loops over rows.
+  review:
+  - Function names and docstrings say exactly what each answer means (units, time zones, filters).
+  - Cleaning decisions are documented with counts, not applied silently.
+  - The repository doesn't contain the raw dataset; the download is reproducible.
+
+- id: s03-p2
+  label: Project 2
+  title: Cleaning, Transformation and EDA Report
+  tagline: Turn a messy dataset into a clean, model-ready table with a reusable preprocessing pipeline and a written EDA report.
+  after:
+  - s03-m04
+  overview: |
+    You will take a deliberately messy dataset (for example a public job postings, product
+    reviews or real-estate listings dataset with free text, inconsistent categories, outliers and
+    missing values), build a reproducible cleaning and feature pipeline, and write an EDA report
+    that a teammate could use to decide how to model it.
+
+    **Why this project:** most model failures start in the data. A documented cleaning pipeline
+    plus an honest EDA report is the deliverable that makes later modelling decisions defensible.
+
+    :::info Concepts you will use
+    Module 3: data quality, missing values, outliers, deduplication, encoding, scaling, feature
+    engineering and scikit-learn pipelines (Lessons 1–8). Module 4: profiling, univariate and
+    bivariate analysis, visualisation and text EDA (Lessons 1–5).
+    :::
+  requirements:
+  - Profile the raw data (types, missing values, cardinality, duplicates) and save the profile as a table.
+  - Write cleaning functions for text normalisation, category harmonisation, deduplication, outliers and missing values, each with tests.
+  - Build a scikit-learn `Pipeline`/`ColumnTransformer` for encoding and scaling, fitted on a training split only, and save it with joblib.
+  - Produce an EDA report (notebook or Markdown) with univariate, bivariate and text analyses, each figure labelled and followed by a one-paragraph interpretation.
+  - Include a "data issues and decisions" section listing each problem found, its size and the decision taken.
+  - Make the whole pipeline runnable with one command from raw file to cleaned Parquet plus fitted transformer.
+  milestones:
+  - id: m1
+    title: Raw profile
+    detail: Profile every column and list the quality issues you see, with counts.
+  - id: m2
+    title: Cleaning functions
+    detail: Implement and test cleaning steps; record rows changed or removed by each step.
+  - id: m3
+    title: Feature pipeline
+    detail: Build the ColumnTransformer, split the data first, fit on train only, and check feature names and shapes.
+  - id: m4
+    title: EDA
+    detail: Univariate distributions, relationships with the target, text statistics (length, language, duplicates), each with interpretation.
+  - id: m5
+    title: Report and one-command run
+    detail: Write the report and a `make`/script entry point that rebuilds everything from the raw file.
+  acceptance:
+  - One command rebuilds the cleaned data and the fitted transformer from the raw file.
+  - Every cleaning step is tested and reports how many rows it affected.
+  - The transformer is fitted on training data only (verified by a test).
+  - The EDA report has labelled figures, interpretations and a decisions table.
+  review:
+  - Choices (imputation, outlier caps, encodings) are justified by the EDA, not by habit.
+  - The report states limitations and open questions honestly.
+  - Charts follow the guidance of Module 4, Lesson 4 (titles, units, readable scales).
+
+- id: s03-p3
+  label: Project 3
+  title: An Analytics Database in SQLite and PostgreSQL
+  tagline: Design a normalised schema, load data idempotently, and answer analytical questions with joins, CTEs, window functions and indexes.
+  after:
+  - s03-m05
+  overview: |
+    You will model a small business domain (for example an online course platform: users,
+    courses, enrolments, lessons, events and payments), generate or import realistic data, and
+    build an analytics layer of SQL queries, then run the same project on PostgreSQL.
+
+    **Why this project:** AI applications store conversations, documents, feedback and usage in
+    relational databases. Designing schemas, loading data safely and writing efficient analytical
+    SQL are daily skills, and Stage 10's vector search often runs inside PostgreSQL with pgvector.
+
+    :::info Concepts you will use
+    Module 5: relational modelling (Lesson 1), filtering and grouping (2), joins (3), subqueries
+    and CTEs (4), window functions (5), indexes and query plans (6), transactions, upserts and
+    integrity (7) and PostgreSQL (8).
+    :::
+  requirements:
+  - Design a schema of at least five tables with primary keys, foreign keys, NOT NULL, UNIQUE and CHECK constraints, and draw an entity-relationship diagram.
+  - Write an idempotent loader using transactions and upserts; rerunning it must not duplicate rows, and invalid rows must be rejected and reported.
+  - Write at least ten analytical queries, including a cohort or retention query, a running total, a top-N per group, a gaps-and-islands or sessionisation query and a funnel.
+  - Add indexes based on `EXPLAIN QUERY PLAN` (SQLite) and `EXPLAIN ANALYZE` (PostgreSQL), and record before/after plans and timings.
+  - Run the same schema and queries on PostgreSQL (local or Docker), noting every dialect difference you had to handle.
+  - Test the queries against a small fixture database with known answers.
+  milestones:
+  - id: m1
+    title: Schema and diagram
+    detail: Model the domain, write the DDL with constraints, and draw the diagram.
+  - id: m2
+    title: Idempotent loader
+    detail: Load generated or real data with transactions, upserts and a rejection report; prove reruns change nothing.
+  - id: m3
+    title: Analytical queries
+    detail: Write and test the ten queries; explain each in a sentence.
+  - id: m4
+    title: Performance
+    detail: Use query plans to add indexes; record plans and timings before and after.
+  - id: m5
+    title: PostgreSQL port
+    detail: Run everything on PostgreSQL, fix dialect differences, and document them.
+  acceptance:
+  - Constraints reject invalid data (tests insert bad rows and expect errors).
+  - Running the loader twice leaves identical table contents.
+  - All ten queries return the expected results on the fixture database.
+  - Query plans show indexes used where intended, with recorded timings.
+  - The project runs on both SQLite and PostgreSQL.
+  review:
+  - Queries are readable (CTEs with meaningful names, consistent formatting).
+  - Fan-out in joins is avoided or handled deliberately in aggregations.
+  - Parameters are always bound, never formatted into SQL strings.
+
+- id: s03-final
+  label: Final Project
+  title: An End-to-End Dataset Pipeline with a Data Card
+  tagline: Collect, validate, clean, deduplicate, split, store and publish a versioned, documented, ML-ready dataset.
+  after:
+  - s03-m07
+  overview: |
+    The capstone of Level 3. You will build a reproducible pipeline that collects text or tabular
+    data from a real source (an API, an open-data portal, or a site whose terms and robots.txt
+    allow it), turns it into a clean, validated, deduplicated and leak-free dataset, stores it in
+    Parquet and a database, and publishes a versioned release with a data card.
+
+    **Why this project:** fine-tuning (Stage 13), evaluation (Stage 15) and RAG (Stage 10) all
+    start with a dataset someone can trust and reproduce. This project is that dataset, built
+    the way production teams build them.
+
+    :::info Concepts you will use
+    Everything in Level 3: NumPy and pandas (Modules 1–2), cleaning and features (3), EDA (4),
+    SQL (5), formats (6), and pipelines, scraping, validation, splitting, text preparation and
+    documentation (Module 7).
+    :::
+
+    ### Example ideas
+    - A question-answer dataset built from a documentation site's public pages, for a support assistant.
+    - A dataset of public-sector job postings with normalised salaries and skills, for classification.
+    - A multilingual product-review dataset from an open API, deduplicated and PII-masked.
+  requirements:
+  - Write a source assessment covering APIs considered, terms of service, robots.txt, licence and personal data, before collecting anything.
+  - Collect raw data politely (identified client, rate limiting, retries with backoff, caching) into an immutable raw layer with fetch metadata.
+  - Implement idempotent, partitioned pipeline steps with atomic writes and run metadata (counts in/out/rejected per step, durations, code version).
+  - Validate records with Pydantic and datasets with column and table checks; quarantine failures with reasons.
+  - Clean, normalise, filter and deduplicate (exact and near-duplicate), with a filter report; mask personal data.
+  - Split without leakage (group- or time-based, with hash-based stable assignment) and include an automated leakage audit.
+  - Store the curated dataset as partitioned Parquet and load it into SQLite or PostgreSQL with constraints; include three analytical queries about the dataset.
+  - Publish a versioned release with a manifest of file hashes, a changelog and a data card whose statistics are generated by the pipeline.
+  milestones:
+  - id: m1
+    title: Source assessment and raw collection
+    detail: Document the source decision, then collect a first raw snapshot politely with metadata.
+  - id: m2
+    title: Pipeline skeleton
+    detail: Partitioned, idempotent steps with atomic writes, logging and run metadata; rerunning a day changes nothing.
+  - id: m3
+    title: Validation and cleaning
+    detail: Pydantic models, dataset checks with severities, cleaning and normalisation with a quarantine and reports.
+  - id: m4
+    title: Dedup, PII and splits
+    detail: Exact and MinHash near-duplicate removal, PII masking, leak-free stable splits and an audit that fails the run on leakage.
+  - id: m5
+    title: Storage and analysis
+    detail: Partitioned Parquet output, a database load with constraints, and three SQL queries describing the dataset.
+  - id: m6
+    title: Release and data card
+    detail: Manifest, version ID, semantic version, changelog and data card; tag the release.
+  acceptance:
+  - A single command rebuilds the release from the raw layer, and the version ID is identical across two rebuilds.
+  - The leakage audit and quality checks run automatically and pass for the release.
+  - The data card covers sources, collection, processing (with filter counts), composition, intended and out-of-scope uses, limitations, licence, personal data and maintenance.
+  - Tests cover the validation models, cleaning functions, dedup, splitting and the manifest.
+  review:
+  - Legal and ethical considerations are taken seriously and documented, not hand-waved.
+  - Every removal of data is counted and explained somewhere a reader can find it.
+  - The code is organised so a new source could be added without rewriting the pipeline.

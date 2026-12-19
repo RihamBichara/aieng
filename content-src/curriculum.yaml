@@ -938,3 +938,150 @@ stage2:
         - {id: s02-m05-l09, title: "Vanishing and Exploding Gradients"}
         - {id: s02-m05-l10, title: "A Two-Layer Network from Scratch"}
         - {id: s02-m05-l11, title: "Debugging and Diagnosing Training"}
+stage3:
+  id: 3
+  title: "Data Engineering & Processing"
+  objective: >-
+    Turn raw, messy data into trustworthy, documented, ML-ready datasets: work fluently with
+    NumPy and pandas, clean and transform data reproducibly, explore it with statistics and
+    plots, query and model it in SQL, read and write every common file format, and build
+    validated, idempotent pipelines that end in properly split training and evaluation data.
+  passMark: 80
+  finalSummary: "NumPy and pandas, cleaning and transformation, EDA, SQL, file formats, pipelines, scraping, validation and dataset preparation: concepts, code reading, debugging and integrative data challenges."
+  finalDescription: "The final exam combines everything in Stage 3: NumPy and pandas for data work, cleaning and feature transformation, exploratory analysis, SQL with joins, CTEs and window functions, JSON, JSONL, CSV, XML and Parquet, pipelines, scraping, validation and dataset preparation for ML and LLMs. It mixes concept questions, output prediction, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s03-t-numpy
+      title: "NumPy"
+      exams:
+        - {module: s03-m01, title: "NumPy Exam", short: "NumPy"}
+      lessons: [s03-m01-l01, s03-m01-l02, s03-m01-l03, s03-m01-l04, s03-m01-l05, s03-m01-l06]
+    - id: s03-t-pandas
+      title: "Pandas"
+      exams:
+        - {module: s03-m02, title: "Pandas Exam", short: "Pandas"}
+      lessons: [s03-m02-l01, s03-m02-l02, s03-m02-l03, s03-m02-l04, s03-m02-l05, s03-m02-l06, s03-m02-l07, s03-m02-l08]
+    - id: s03-t-cleaning
+      title: "Data Cleaning"
+      lessons: [s03-m03-l01, s03-m03-l02, s03-m03-l03, s03-m03-l04]
+    - id: s03-t-transform
+      title: "Data Transformation"
+      exams:
+        - {module: s03-m03, title: "Data Cleaning & Transformation Exam", short: "Cleaning & Transformation"}
+      lessons: [s03-m03-l05, s03-m03-l06, s03-m03-l07, s03-m03-l08]
+    - id: s03-t-eda
+      title: "Exploratory Data Analysis"
+      exams:
+        - {module: s03-m04, title: "Exploratory Data Analysis Exam", short: "EDA"}
+      lessons: [s03-m04-l01, s03-m04-l02, s03-m04-l03, s03-m04-l04, s03-m04-l05]
+    - id: s03-t-sql
+      title: "SQL & PostgreSQL"
+      exams:
+        - {module: s03-m05, title: "SQL & PostgreSQL Exam", short: "SQL"}
+      lessons: [s03-m05-l01, s03-m05-l02, s03-m05-l03, s03-m05-l04, s03-m05-l05, s03-m05-l06, s03-m05-l07, s03-m05-l08]
+    - id: s03-t-json
+      title: "JSON & JSONL"
+      lessons: [s03-m06-l01, s03-m06-l02]
+    - id: s03-t-files
+      title: "CSV, XML & Parquet"
+      exams:
+        - {module: s03-m06, title: "Data Formats Exam", short: "Formats"}
+      lessons: [s03-m06-l03, s03-m06-l04, s03-m06-l05]
+    - id: s03-t-pipelines
+      title: "Data Pipelines"
+      lessons: [s03-m07-l01, s03-m07-l02]
+    - id: s03-t-scraping
+      title: "Web Scraping"
+      lessons: [s03-m07-l03, s03-m07-l04]
+    - id: s03-t-validation
+      title: "Data Validation"
+      lessons: [s03-m07-l05, s03-m07-l06]
+    - id: s03-t-dataprep
+      title: "Dataset Preparation"
+      exams:
+        - {module: s03-m07, title: "Pipelines, Validation & Dataset Preparation Exam", short: "Pipelines & Datasets"}
+      lessons: [s03-m07-l07, s03-m07-l08, s03-m07-l09]
+  modules:
+    - id: s03-m01
+      num: 1
+      title: NumPy for Data
+      outcome: Store, slice, aggregate and save numeric data efficiently with NumPy, reasoning about dtypes, memory, views and vectorisation.
+      lessons:
+        - {id: s03-m01-l01, title: "Arrays as Data Containers: dtypes, Shape and Memory"}
+        - {id: s03-m01-l02, title: "Vectorisation and Universal Functions"}
+        - {id: s03-m01-l03, title: "Indexing, Boolean Masks, Views and Copies"}
+        - {id: s03-m01-l04, title: "Aggregations, Axes and Group-wise Operations"}
+        - {id: s03-m01-l05, title: "Missing Values, Dates and Structured Arrays"}
+        - {id: s03-m01-l06, title: "Big Arrays: Saving, Memory-Mapping and Chunking"}
+    - id: s03-m02
+      num: 2
+      title: Pandas
+      outcome: Load, select, combine, group, reshape and summarise tabular data with pandas, writing vectorised and memory-aware code.
+      lessons:
+        - {id: s03-m02-l01, title: "Series and DataFrames"}
+        - {id: s03-m02-l02, title: "Selecting Data: loc, iloc and Boolean Filters"}
+        - {id: s03-m02-l03, title: "Reading and Writing Data with pandas"}
+        - {id: s03-m02-l04, title: "Column Operations and the str and dt Accessors"}
+        - {id: s03-m02-l05, title: "GroupBy: Split, Apply, Combine"}
+        - {id: s03-m02-l06, title: "Merging, Joining and Concatenating"}
+        - {id: s03-m02-l07, title: "Reshaping: pivot, melt and crosstab"}
+        - {id: s03-m02-l08, title: "Time Series and pandas Performance"}
+    - id: s03-m03
+      num: 3
+      title: Data Cleaning & Transformation
+      outcome: Diagnose and fix missing, duplicated, inconsistent and invalid data, then turn it into model-ready features with reproducible, leak-free transformations.
+      lessons:
+        - {id: s03-m03-l01, title: "Missing Data: Detect, Understand, Impute"}
+        - {id: s03-m03-l02, title: "Duplicates, Inconsistent Categories and Text Normalisation"}
+        - {id: s03-m03-l03, title: "Outliers and Invalid Values"}
+        - {id: s03-m03-l04, title: "Fixing Types: Dates, Numbers and Units"}
+        - {id: s03-m03-l05, title: "Scaling and Normalising Numeric Features"}
+        - {id: s03-m03-l06, title: "Encoding Categorical Features"}
+        - {id: s03-m03-l07, title: "Feature Engineering"}
+        - {id: s03-m03-l08, title: "Reproducible Transformations with Pipelines"}
+    - id: s03-m04
+      num: 4
+      title: Exploratory Data Analysis
+      outcome: Profile a new dataset, analyse distributions and relationships, visualise findings honestly and write up what matters for modelling.
+      lessons:
+        - {id: s03-m04-l01, title: "The EDA Workflow and Data Profiling"}
+        - {id: s03-m04-l02, title: "Univariate Analysis"}
+        - {id: s03-m04-l03, title: "Relationships Between Variables"}
+        - {id: s03-m04-l04, title: "Visualising Data with matplotlib"}
+        - {id: s03-m04-l05, title: "EDA for Text and LLM Datasets"}
+    - id: s03-m05
+      num: 5
+      title: SQL & PostgreSQL
+      outcome: Model data relationally and write correct, efficient SQL with joins, CTEs, window functions, indexes and transactions, and know what PostgreSQL adds for AI applications.
+      lessons:
+        - {id: s03-m05-l01, title: "Relational Modelling and Schemas"}
+        - {id: s03-m05-l02, title: "Filtering, Aggregating and Grouping"}
+        - {id: s03-m05-l03, title: "Joins"}
+        - {id: s03-m05-l04, title: "Subqueries and CTEs"}
+        - {id: s03-m05-l05, title: "Window Functions"}
+        - {id: s03-m05-l06, title: "Indexes and Query Plans"}
+        - {id: s03-m05-l07, title: "Transactions, Upserts and Integrity"}
+        - {id: s03-m05-l08, title: "PostgreSQL for AI Engineers"}
+    - id: s03-m06
+      num: 6
+      title: Data Formats
+      outcome: Read, write, stream and convert JSON, JSONL, CSV, XML and Parquet correctly, and choose the right format for each job.
+      lessons:
+        - {id: s03-m06-l01, title: "JSON in Depth: Nesting, Schemas and Flattening"}
+        - {id: s03-m06-l02, title: "JSONL for Datasets and Streams"}
+        - {id: s03-m06-l03, title: "CSV Edge Cases: Dialects, Quoting and Encodings"}
+        - {id: s03-m06-l04, title: "Parsing XML"}
+        - {id: s03-m06-l05, title: "Columnar Storage and Parquet"}
+    - id: s03-m07
+      num: 7
+      title: Pipelines, Scraping, Validation & Dataset Preparation
+      outcome: Build idempotent pipelines that collect, validate and prepare data, ending in leak-free, deduplicated, documented datasets for ML and LLM work.
+      lessons:
+        - {id: s03-m07-l01, title: "Pipeline Design: ETL, ELT and Idempotency"}
+        - {id: s03-m07-l02, title: "Building Pipelines in Python"}
+        - {id: s03-m07-l03, title: "Parsing HTML with BeautifulSoup"}
+        - {id: s03-m07-l04, title: "Responsible Scraping"}
+        - {id: s03-m07-l05, title: "Validating Records with Pydantic"}
+        - {id: s03-m07-l06, title: "Validating DataFrames and Data Contracts"}
+        - {id: s03-m07-l07, title: "Splitting Datasets Without Leakage"}
+        - {id: s03-m07-l08, title: "Preparing Text Datasets for LLMs"}
+        - {id: s03-m07-l09, title: "Dataset Documentation and Versioning"}
