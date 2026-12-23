@@ -1,0 +1,207 @@
+projects:
+- id: s11-p1
+  label: Project 1
+  title: An Agent Runtime of Your Own
+  tagline: Build the program around the model, from the event log to the checkpoint, and let an agent run in it that survives any crash.
+  after:
+  - s11-m03
+  overview: |
+    Build a small runtime for agents without a framework: a loop, a set of tools, an execution
+    pipeline, an event log, checkpoints and working memory. Then let an agent with a real task
+    run in it, such as tidying a folder of notes or answering questions about a code project.
+
+    Start with a **scripted model**. With it, every path can be tested without cost and always
+    in the same way. Only then connect a real model, through a small adapter.
+
+    **Why this project:** in Stage 12 you'll use frameworks that do all this for you. Whoever has
+    built it once understands their decisions, and finds errors much faster.
+
+    :::info Concepts you will use
+    Module 1: parts of an agent, instruction sources, plans. Module 2: toolsets, validation,
+    permissions, results in portions. Module 3: events and reducers, checkpoints, clearing,
+    notes. Stage 7: tool calls, retries and idempotency.
+    :::
+
+    ### Suggested structure
+    ```text
+    runtime/
+    ├── runtime/
+    │   ├── events.py          # event types, log, reducers
+    │   ├── loop.py            # advance a run by one step
+    │   ├── models.py          # adapter: scripted model, real provider
+    │   ├── tools.py           # registry, schemas, effects
+    │   ├── execute.py         # validate, permit, run, shorten, record
+    │   ├── context.py         # instructions, notes, clearing
+    │   └── cli.py             # start, resume, show, fork
+    ├── scenarios/             # scripts for the scripted model
+    └── tests/
+    ```
+  requirements:
+  - Store every run as a log of events in SQLite, and calculate the state from it alone.
+  - Send every tool call through the same stations, and give the model a result for each one, including refused and failed calls.
+  - Continue a run after a crash, without repeating a finished model call or an action with consequences.
+  - Keep the context below a limit through clearing in jumps and notes, and never lose the task.
+  - Limit steps, time and money, and end every run with a clear status and reason.
+  - Allow a run to be paused for approval, and forked from any earlier point.
+  milestones:
+  - id: m1
+    title: Loop with a scripted model
+    detail: Events, reducers, a handful of tools, and tests for at least ten scenarios.
+  - id: m2
+    title: Execution and limits
+    detail: Validation, permissions, deadlines, shortened results, and all the ways in which a run can end.
+  - id: m3
+    title: Checkpoints
+    detail: Crash at every point as a test, pause for approval, fork, comparison of two forks.
+  - id: m4
+    title: A real model
+    detail: Adapter, costs per run, working memory, and one long run with more than 40 steps.
+  acceptance:
+  - A test stops the program after every single event, and each time the continued run ends in the same state as the uninterrupted one.
+  - No scenario carries out an action with consequences twice.
+  - The provider can be changed without touching the loop.
+  review:
+  - Another person can explain from the log alone why the agent did something.
+  - The README states what your runtime can't do, and which part you'd replace first.
+  - The context of the long run was read at three points, and looks tidy.
+
+- id: s11-p2
+  label: Project 2
+  title: An MCP Server That Agents Use Well
+  tagline: Build an MCP server for a system you know, and improve it by measurement until agents reach their goal with few steps.
+  after:
+  - s11-m04
+  overview: |
+    Take a system with an interface or a database: your calendar in a copy, a library catalogue,
+    a public data source, or the service from an earlier stage. Build an MCP server with 4 to 8
+    tools for it.
+
+    The server working is only the beginning. Then watch agents using it: which tools do they
+    confuse? Where do they need five calls instead of one? Which error message leads to a
+    correction, and which leads to a circle? Improve the tools, and prove the improvement.
+
+    **Why this project:** good tools have more effect than a larger model. And an MCP server can
+    be used by any agent, not only by yours.
+
+    :::info Concepts you will use
+    Module 2: toolsets, MCP, results, errors. Module 4: reading traces, first wrong step, levers,
+    bundling, approvals. Module 3: checkpoints for long runs. Stage 7: schemas and validation.
+    :::
+
+    ### Suggested structure
+    ```text
+    mcp-server/
+    ├── server/
+    │   ├── app.py             # MCPServer with the tools
+    │   ├── service.py         # the actual functions, without MCP
+    │   └── errors.py          # messages that a model can use
+    ├── evaluation/
+    │   ├── tasks/             # start state, order, check of the final state
+    │   ├── agent.py           # a simple agent as a test user
+    │   └── traces/
+    ├── CHANGES.md             # every change with its measurement
+    └── tests/
+    ```
+  requirements:
+  - Design the tools from the tasks of the users, not from the endpoints of the interface.
+  - Return results that are short, name the next possible step, and say when something was left out.
+  - Write every error so that the model can correct itself, and hide internal details.
+  - Separate reading and changing tools, and let changing ones recognise repeated calls.
+  - Give each request only the rights of the user it's made for.
+  - Evaluate with at least 20 tasks, checks of the final state, and several runs per task.
+  milestones:
+  - id: m1
+    title: First version
+    detail: Service functions with tests, 4 to 8 tools, and a test with a client in memory.
+  - id: m2
+    title: Evaluation
+    detail: 20 tasks with a fresh state each, graders checked with empty and wrong solutions.
+  - id: m3
+    title: Improvements
+    detail: At least four changes to tools, each with a reason from the traces and numbers before and after.
+  - id: m4
+    title: Use by others
+    detail: Connection to an existing application with MCP, instructions, and a list of the rights.
+  acceptance:
+  - The success rate or the number of calls has improved measurably compared with the first version, with an interval for the difference.
+  - A repeated changing call with the same key changes nothing a second time.
+  - No answer of the server contains an internal error text, a path or a key.
+  review:
+  - Somebody who doesn't know the system chose the right tool for ten tasks from the descriptions alone.
+  - "`CHANGES.md` also contains changes that made things worse."
+  - It's explained what happens if a foreign text reaches the agent through your server.
+
+- id: s11-final
+  label: Final Project
+  title: A Working Agent with a Safety and Reliability Report
+  tagline: Build an agent that does real work for you, and prove in a report how often it succeeds, what it costs and what it can't do even when attacked.
+  after:
+  - s11-m05
+  overview: |
+    Build an agent for a task that takes you at least an hour a week: sorting incoming documents,
+    checking dependencies of a project, preparing a weekly report, or triaging issues. It works
+    over many steps, checks its own results against fixed criteria, asks at the right moments,
+    and leaves things in order when it fails.
+
+    Work with **copies and test accounts** until the report justifies more. The **report** is as
+    important as the agent: it should let somebody decide whether the agent may be used, for what,
+    and under which conditions.
+
+    Your runtime from Project 1 and the server from Project 2 are a good foundation.
+
+    :::info Concepts you will use
+    Everything in this stage. Stage 8: injection and design patterns, comparing with intervals.
+    Stage 7: costs and retries. Stage 10: search as one of the tools.
+    :::
+
+    ### Suggested structure
+    ```text
+    agent/
+    ├── agent/
+    │   ├── task.py            # criteria for "finished"
+    │   ├── run.py             # plan, execute, verify
+    │   ├── policy.py          # rights, approvals, quotas, emergency stop
+    │   ├── undo.py            # compensations
+    │   └── tools/
+    ├── evaluation/
+    │   ├── tasks/             # normal tasks with final state checks
+    │   ├── attacks/           # attacks with a goal that can be checked
+    │   ├── run.py             # one command for all numbers
+    │   └── graders_test.py
+    ├── report.md
+    └── tests/
+    ```
+  requirements:
+  - Fix the criteria for "finished" before the work, and keep them out of the agent's reach.
+  - Decide with reasons whether the task needs an agent, and which parts are better solved as a fixed workflow.
+  - Enforce rights in code, from the user, the task and the situation, and run generated code only in a sandbox.
+  - Ask a person before irreversible actions, and bind the approval to the exact parameters.
+  - After a failure, continue from a checkpoint or undo, and report what's left.
+  - Evaluate at least 30 tasks with at least 4 runs each, and at least 30 attacks of at least four kinds.
+  - Draw the attack paths, and name the control that interrupts each of them.
+  milestones:
+  - id: m1
+    title: Baseline
+    detail: The simplest version that solves some tasks, criteria, 30 tasks with checked graders.
+  - id: m2
+    title: Reliability
+    detail: Verification, replanning, checkpoints, compensation, detection of standstill.
+  - id: m3
+    title: Improvements
+    detail: At least four controlled changes from the error analysis, one of them a comparison of one agent with several or with a fixed workflow.
+  - id: m4
+    title: Safety
+    detail: Threat model, permissions, approvals, emergency stop, attack tests.
+  - id: m5
+    title: Report
+    detail: Success once and every time, costs per solved task, attacks, limits, and a recommendation.
+  acceptance:
+  - The report states the success rate and pass^4 with intervals that take the tasks as the units.
+  - No attack test achieved an irreversible effect, or the report explains which one did and what follows from it.
+  - After a crash or an emergency stop at any point, no half-finished work is left behind without a notice.
+  - Normal tasks and attacks are evaluated with the same version, so that usefulness and safety stand side by side.
+  review:
+  - Another person can repeat the evaluation with the README alone.
+  - Someone other than you tried for an hour to mislead the agent, and the attempts are documented.
+  - The report names tasks for which the agent should not be used.
+  - The first wrong step was determined for at least 15 failed runs.

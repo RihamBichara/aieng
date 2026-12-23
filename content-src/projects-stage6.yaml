@@ -1,0 +1,167 @@
+projects:
+- id: s06-p1
+  label: Project 1
+  title: Train Your Own Tokenizer
+  tagline: Build a byte-level BPE tokenizer from scratch, train it on your own corpus, and measure what it does to English, Arabic, code and numbers.
+  after:
+  - s06-m02
+  overview: |
+    You will write a tokenizer package in pure Python: training by merging the most frequent
+    pair, a pre-tokenization pattern, encoding, decoding, special tokens and saving to disk.
+    You will train it on a corpus you choose, compare it with a tokenizer trained by the
+    Hugging Face `tokenizers` library and with a published one, and write a short report on
+    fairness between languages.
+
+    **Why this project:** tokenizers decide what an LLM costs per request, how it sees numbers
+    and how well it serves languages other than English. After building one you can debug the
+    strange cases that otherwise look like model bugs.
+
+    :::info Concepts you will use
+    Module 2: BPE training, byte-level encoding, WordPiece and Unigram, vocabulary size,
+    special tokens and tokenization effects (Lessons 1–5). Stage 5: the Hugging Face tokenizer
+    pipeline. Stage 3: text cleaning and Unicode normalisation.
+    :::
+
+    ### Suggested structure
+    ```text
+    mytokenizer/
+    ├── mytokenizer/
+    │   ├── train.py         # pair counting and merges, with incremental count updates
+    │   ├── codec.py         # encode, decode, special tokens
+    │   └── io.py            # save and load merges + vocabulary as JSON
+    ├── compare.py           # your tokenizer vs tokenizers.BpeTrainer vs a published one
+    ├── tests/               # round-trip and determinism tests
+    └── README.md            # the report
+    ```
+  requirements:
+  - Train byte-level BPE to a chosen vocabulary size, with a pre-tokenization pattern and deterministic tie-breaking.
+  - '`decode(encode(text)) == text` for every string, tested on random Unicode, emoji, code and mixed Arabic and English text.'
+  - Support special tokens that are never split and can't be produced by encoding ordinary user text unless you allow it explicitly.
+  - Update pair counts incrementally instead of recounting the corpus after each merge, and report the speed-up.
+  - Compare tokens per character and tokens per word for at least three kinds of text (English, Arabic or another language, code) across three tokenizers.
+  - Plot tokens per character on held-out text against vocabulary size for at least four sizes.
+  milestones:
+  - id: m1
+    title: Naive trainer and codec
+    detail: Pair counting, merging, encoding and decoding, with round-trip tests.
+  - id: m2
+    title: Fast trainer
+    detail: Incremental pair counts; the same merges as the naive version on a test corpus, and a timing table.
+  - id: m3
+    title: Special tokens and saving
+    detail: Special-token handling with an allow-list, plus save and load.
+  - id: m4
+    title: Comparison and report
+    detail: Compression by language and vocabulary size against two other tokenizers, with examples.
+  acceptance:
+  - All round-trip tests pass, including on invalid or partial UTF-8 when decoding single tokens.
+  - The fast and the naive trainers produce identical merges.
+  - The report shows held-out numbers, not numbers on the training corpus only.
+  review:
+  - The README explains one surprising split and what it means for a prompt.
+  - The comparison uses the same texts for every tokenizer.
+  - Tie-breaking and special-token rules are documented.
+
+- id: s06-p2
+  label: Project 2
+  title: Model Selection Report
+  tagline: Read real model configs and licences, compute parameters, memory and cost, test long-context behaviour, and recommend a model for a concrete product.
+  after:
+  - s06-m05
+  overview: |
+    Pick a realistic product (for example, a support assistant in two languages, or a document
+    extraction service with private data). Write a small calculator that reads `config.json`
+    files from the Hub and reports parameters, weight memory, KV-cache memory and maximum batch
+    size. Combine it with licences, prices and a small evaluation of your own to recommend one
+    model, and a second choice.
+
+    **Why this project:** "which model should we use?" is the most common question an AI
+    engineer gets. Answering it with numbers and a licence check, not with a leaderboard
+    screenshot, is what makes the answer trustworthy.
+
+    :::info Concepts you will use
+    Module 1: architecture families and mixture of experts. Module 3: context budgets, KV-cache
+    memory and attention variants. Module 5: parameters, memory, licences and break-even cost
+    (Lessons 5–8). Stage 2: confidence intervals and paired comparisons.
+    :::
+  requirements:
+  - Write a calculator that takes a Hub config (dense or mixture-of-experts, with grouped-query attention) and returns total and active parameters, weight memory for three precisions and KV-cache memory per token.
+  - Validate your parameter counts against the safetensors metadata of at least four real models, within 1%.
+  - Compare at least five candidate models, including at least one proprietary API and two open-weight models, with prices and licences dated and linked.
+  - Build an evaluation set of at least 50 examples for your product and score at least two models on it with confidence intervals.
+  - Include a break-even analysis between an API and self-hosting, with its assumptions stated.
+  milestones:
+  - id: m1
+    title: Calculator
+    detail: Parameters, weights and KV cache from configs, validated against real models.
+  - id: m2
+    title: Requirements and shortlist
+    detail: The product's constraints (quality, latency, privacy, languages, licence) and five candidates.
+  - id: m3
+    title: Evaluation
+    detail: A 50-example set, scoring rules and results with intervals.
+  - id: m4
+    title: Recommendation
+    detail: Cost model, risks, and a one-page decision with a fallback option.
+  acceptance:
+  - Parameter counts match published numbers within 1% for at least four models.
+  - Every price and licence statement has a link and the date you checked it.
+  - The recommendation follows from the stated constraints, and says what would change it.
+  review:
+  - Differences between models are reported with uncertainty, not just averages.
+  - The licence section covers commercial use, redistribution and use of outputs.
+  - Self-hosting costs include idle time and engineering effort, not only GPU hours.
+
+- id: s06-final
+  label: Final Project
+  title: From Raw Text to a Tiny Aligned Assistant
+  tagline: Clean a corpus, train a tokenizer and a tiny base model, instruction-tune it, align it with DPO, and evaluate every step.
+  after:
+  - s06-m05
+  overview: |
+    The capstone of Level 6. You will reproduce the full LLM pipeline at a scale that fits on
+    a laptop or a free GPU: filter and deduplicate a small corpus, train a tokenizer, pretrain
+    a small decoder-only model, turn it into an instruction follower with supervised
+    fine-tuning and correct loss masks, and improve it with DPO on preference pairs. Then you
+    will repeat the post-training half with a small pretrained model from the Hub, which is
+    where the useful behaviour will come from, and compare.
+
+    **Why this project:** every later stage uses models that went through these steps. Having
+    done each one yourself, you will know which step to blame when a model misbehaves.
+
+    :::info Concepts you will use
+    Module 2: tokenizer training. Module 4: data filtering, deduplication, scaling laws,
+    templates and loss masks. Module 5: DPO and preference data. Stage 5: training loops,
+    packing, checkpoints and the Hugging Face stack.
+    :::
+  requirements:
+  - Build a data pipeline with quality filters, exact and near-duplicate removal and a contamination check against your evaluation set; report how much each step removes.
+  - Train a tokenizer and a decoder-only model of 1 to 30 million parameters; plan the token budget with a scaling-law estimate and compare the plan with what you ran.
+  - Create or adapt at least 500 instruction examples; mask prompt tokens in the loss and verify the mask by printing one decoded example.
+  - Create at least 200 preference pairs with a documented rule for what is preferred, and train with DPO; log chosen and rejected log-probabilities and the reward margin.
+  - Repeat SFT and DPO on a small pretrained model with TRL, and compare it with your own model on the same evaluation.
+  - Evaluate base, SFT and DPO versions on held-out prompts, including one check for unwanted side effects such as longer answers.
+  milestones:
+  - id: m1
+    title: Data and tokenizer
+    detail: Filters, deduplication, contamination check, tokenizer and packed token arrays.
+  - id: m2
+    title: Base model
+    detail: A training plan, a run with checkpoints, loss curves and perplexity.
+  - id: m3
+    title: Instruction tuning
+    detail: Template, masks, training and a before-and-after comparison.
+  - id: m4
+    title: Preference tuning
+    detail: Preference pairs, DPO and margin curves.
+  - id: m5
+    title: Pretrained comparison and report
+    detail: The same post-training on a small Hub model, evaluation and lessons learned.
+  acceptance:
+  - A printed example shows that only response tokens (including the end-of-turn token) carry loss.
+  - The DPO reward margin rises on held-out pairs, and the report states what happened to answer length.
+  - No evaluation example appears in the training data, shown by the contamination check.
+  review:
+  - Each stage is compared with the previous one on the same prompts.
+  - The report separates what your tiny model can do from what the pretrained model adds.
+  - Failures are shown with examples, not hidden.

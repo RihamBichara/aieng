@@ -1,0 +1,208 @@
+projects:
+- id: s09-p1
+  label: Project 1
+  title: An Embedding Model Bake-Off
+  tagline: Build a small test set from your own documents, and let three embedding models and BM25 compete on it.
+  after:
+  - s09-m02
+  overview: |
+    Take a document collection you know well: the manual of a device, the pages of a wiki, the
+    rules of a club, or a public documentation. Write questions with rated answers for it, and
+    find out which embedding model is best **for these data**, and at what cost.
+
+    Compare at least two open-weight models that run on your own computer. A hosted model is
+    optional. BM25 takes part as well: a new model that can't beat it isn't worth its price.
+
+    **Why this project:** public rankings answer a different question from yours. The ability to
+    build a small, honest test in one afternoon is worth more than knowing the current number one.
+
+    :::info Concepts you will use
+    Module 1: prefixes, limits, batches, cache keys. Module 2: metrics, thresholds, exact search,
+    evaluation. Stage 8: BM25 and paired comparisons.
+    :::
+
+    ### Suggested structure
+    ```text
+    bakeoff/
+    ├── data/
+    │   ├── documents.jsonl    # id, text, source
+    │   └── questions.jsonl    # question, kind, {id: grade}
+    ├── bakeoff/
+    │   ├── models.py          # one interface: embed(texts, kind)
+    │   ├── cache.py           # key: model, settings, text
+    │   ├── search.py          # exact search and BM25
+    │   └── metrics.py         # recall@k, MRR, nDCG, bootstrap
+    ├── report.md
+    └── tests/
+    ```
+  requirements:
+  - Collect at least 200 text sections, and write at least 60 questions with graded relevant sections. A third of the questions must avoid the words of the document.
+  - Hide all models behind one interface that takes care of prefixes, normalisation and the maximum length, and reports texts that are too long.
+  - Cache every vector under a key that contains the model, its settings and the text.
+  - Use exact search only, so that no index influences the result.
+  - Report recall@5 and nDCG@10 per model, separately by kind of question, with a paired 95% interval for the difference from the best baseline.
+  - Measure embedding time, memory per 100,000 sections, and costs where there are any.
+  milestones:
+  - id: m1
+    title: Documents and questions
+    detail: Sections with stable ids, 60 graded questions, a second look at the ratings after a day.
+  - id: m2
+    title: Models behind one interface
+    detail: Prefixes, batches, cache, and a test that finds a wrong prefix or a cut-off text.
+  - id: m3
+    title: Comparison
+    detail: Metrics per kind of question, intervals, time and memory.
+  - id: m4
+    title: Recommendation
+    detail: One page with a decision, its reasons and what would change it.
+  acceptance:
+  - A second run embeds nothing, and gives exactly the same numbers.
+  - The report names at least five questions on which the winner fails, with the reason.
+  - No conclusion is drawn from a difference whose interval contains 0.
+  review:
+  - The questions sound like real users, not like sentences copied from the documents.
+  - All models get the same sections and the same questions.
+  - The recommendation considers quality, speed, memory and data protection.
+
+- id: s09-p2
+  label: Project 2
+  title: Your Own Vector Index
+  tagline: Turn IVF, compression and a navigable graph into a small library, and measure it against exact search and FAISS.
+  after:
+  - s09-m03
+  overview: |
+    Write a small library in Python and NumPy with four indexes behind one interface: exact, IVF,
+    IVF with compressed vectors and rescoring, and a navigable graph. Then measure them with at
+    least 100,000 vectors, either real ones from Project 1 or a public data set.
+
+    Your code won't be as fast as FAISS, and it doesn't have to be. What counts are the **number
+    of comparisons**, recall and memory. These you can compare fairly.
+
+    **Why this project:** whoever has built an index once can read the settings of every vector
+    database, and knows which one to turn when recall is too low.
+
+    :::info Concepts you will use
+    Module 3: recall, cells, int8, product quantisation, graphs, tuning. Module 2: exact search.
+    Stage 1: tests and packages. Stage 2: k-means.
+    :::
+
+    ### Suggested structure
+    ```text
+    tinyindex/
+    ├── tinyindex/
+    │   ├── base.py            # add, remove, search, stats
+    │   ├── flat.py
+    │   ├── ivf.py             # cells, optionally int8 or PQ codes, rescoring
+    │   ├── graph.py           # layers, beam search, diverse neighbours
+    │   └── storage.py         # save and load with a checksum
+    ├── bench/
+    │   ├── run.py             # recall, comparisons, memory, time
+    │   └── plots.py
+    └── tests/
+    ```
+  requirements:
+  - All indexes share one interface with add, remove, search and stats, and return ids and distances in the same format.
+  - Search reports the number of vectors compared, so that indexes can be compared independently of the programming language.
+  - Removed vectors never appear in results, and the space is reclaimed by a rebuild.
+  - Saving and loading gives identical results, and a damaged file is recognised.
+  - Draw one curve per index (recall@10 against comparisons), and mark the setting you would choose for recall 0.95.
+  - Compare IVF and the graph with FAISS at the same settings, and explain differences in recall.
+  milestones:
+  - id: m1
+    title: Exact search and measuring tools
+    detail: The reference, the interface, and recall with ties handled correctly.
+  - id: m2
+    title: IVF and compression
+    detail: Cells, codes, rescoring, and a check for unequal cells.
+  - id: m3
+    title: The graph
+    detail: Construction with diverse neighbours, layers, search with ef, deletes.
+  - id: m4
+    title: Benchmark
+    detail: Curves, memory, comparison with FAISS, and tuned settings confirmed on fresh questions.
+  acceptance:
+  - With all cells visited, IVF without compression returns the same as exact search in every test.
+  - For recall@10 of at least 0.95, both the graph and IVF compare fewer than 10% of the vectors.
+  - Tests with random adds and removes compare every index with a simple list, and find no removed or duplicate id.
+  review:
+  - Tuning and final measurement use different questions.
+  - The README explains one surprising result, instead of hiding it.
+  - The code is readable without comments that repeat it.
+
+- id: s09-final
+  label: Final Project
+  title: A Search Service with Filters and Hybrid Ranking
+  tagline: Build a search service for several tenants, with access rights, hybrid ranking, a way to change models, and an evaluation that decides about releases.
+  after:
+  - s09-m05
+  overview: |
+    Build a service that several companies could use to search their documents. It accepts
+    documents, embeds them in the background, stores them in a real vector database, and answers
+    questions with word search and vector search. Nobody may ever see a document that isn't
+    meant for them, and a new embedding model can be introduced without downtime.
+
+    Choose the database yourself, and give reasons: pgvector, Qdrant, Weaviate, Milvus or Chroma
+    in server mode can all run locally in a container. Use invented tenants and public or
+    self-written documents.
+
+    This service is the foundation for Stage 10, where a language model will answer questions
+    with its results.
+
+    :::info Concepts you will use
+    Everything in this stage: embedding pipeline and cache (Module 1), evaluation (Module 2),
+    index settings (Module 3), consistency, tenants and aliases (Module 4), filters, rights and
+    fusion (Module 5). Stage 7: FastAPI, queues, retries.
+    :::
+
+    ### Suggested structure
+    ```text
+    search-service/
+    ├── service/
+    │   ├── api.py             # /documents, /search, /health
+    │   ├── auth.py            # login → tenant and groups, builds the filter
+    │   ├── store.py           # thin interface, one file per database
+    │   ├── ingest.py          # outbox, batches, cache, leftovers
+    │   ├── hybrid.py          # two searches, fusion, explanation
+    │   └── migrate.py         # second collection, backfill, switch, back
+    ├── evaluation/
+    │   ├── cases.jsonl        # user, question, graded documents
+    │   └── gate.py            # leaks, nDCG, interval, decision
+    ├── tests/
+    ├── compose.yaml
+    └── README.md
+    ```
+  requirements:
+  - Separate tenants with the means of the chosen database, and enforce groups with a filter that only the server builds.
+  - Replace documents without leftovers, and delete them so that they are neither in the index nor in caches.
+  - Combine word search and vector search with a method you can justify with measurements, and explain for each hit where its place comes from.
+  - Change the embedding model with a second collection, a backfill, a check and a switch, and return to the old one in a drill.
+  - Report honestly when the search isn't complete, for example if the embedding service is down and only the word search answers.
+  - Decide about every change with a gate that blocks leaks, and compares quality with a paired interval.
+  - Record per question how many hits remained after the filter, and the latency of each step.
+  milestones:
+  - id: m1
+    title: Decision and data
+    detail: Database chosen with musts and a small measurement, two tenants, three groups, 60 test cases.
+  - id: m2
+    title: Ingest
+    detail: Outbox, batches, cache, replacing and deleting, with crashes simulated in tests.
+  - id: m3
+    title: Search
+    detail: Filter from the login, both searches, fusion, explanation, behaviour when a part fails.
+  - id: m4
+    title: Change of model
+    detail: Second collection, backfill during writes, comparison, switch and drill for the way back.
+  - id: m5
+    title: Gate and report
+    detail: Leak tests, quality, latency under load, and a short report with open risks.
+  acceptance:
+  - A test with random users and documents finds no forbidden document in thousands of questions, also directly after a change of rights.
+  - After a simulated crash at any point of the ingest, database and index agree again without manual work.
+  - During the change of model, no question fails, and no change by a user is lost.
+  - Recall@10 of the index is at least 0.95 compared with exact search, measured with the real filters.
+  - The gate stops a deliberately worsened version.
+  review:
+  - Another person can start the service and repeat the evaluation with the README alone.
+  - The choice of database is justified with requirements and own numbers, not with popularity.
+  - Tenant and groups can't be influenced by any input of the user.
+  - The report names what the service can't do yet.

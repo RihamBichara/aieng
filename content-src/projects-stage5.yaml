@@ -1,0 +1,182 @@
+projects:
+- id: s05-p1
+  label: Project 1
+  title: A Micro-Framework and Its PyTorch Twin
+  tagline: Grow your Stage 4 tape into a small tensor autograd framework, then port the same model to PyTorch and prove both give the same numbers.
+  after:
+  - s05-m02
+  overview: |
+    You will write `minitorch`, a NumPy-only framework with a `Tensor` class that records
+    operations and runs reverse-mode autograd (with broadcasting), an `nn.Module` base class
+    with parameter registration and `state_dict`, a `Dataset`/`DataLoader` pair and an
+    optimiser with parameter groups. Then you will write the **same** model and training loop
+    in PyTorch, load identical initial weights into both, and show that losses and gradients
+    match step for step.
+
+    **Why this project:** after it, `loss.backward()`, `model.parameters()`, `DataLoader` and
+    `optimizer.step()` are no longer magic. You will also have practised the parity testing that
+    engineers use when they port models between frameworks (NumPy → PyTorch, PyTorch → Keras,
+    research code → production).
+
+    :::info Concepts you will use
+    Module 1: tensors, strides, broadcasting, scalar and tensor autograd, `no_grad`, `detach`,
+    custom functions (Lessons 1–5). Module 2: modules, parameters, buffers, `state_dict`,
+    datasets, samplers, collate functions, optimisers, schedulers and training loops
+    (Lessons 1–7). Stage 4: layer backward rules and gradient checking.
+    :::
+
+    ### Suggested structure
+    ```text
+    minitorch/
+    ├── minitorch/
+    │   ├── tensor.py        # Tensor, ops, backward with unbroadcast, no_grad
+    │   ├── nn.py            # Module, Parameter, Linear, ReLU, Sequential, CrossEntropyLoss
+    │   ├── data.py          # Dataset, TensorDataset, DataLoader (shuffle with a seed, collate_fn)
+    │   └── optim.py         # SGD (momentum), AdamW with param_groups, a cosine scheduler
+    ├── torch_twin.py        # the same model and loop in PyTorch
+    ├── tests/               # gradient checks + parity tests against torch
+    └── README.md
+    ```
+  requirements:
+  - Implement a `Tensor` with add, mul, matmul, sum, mean, exp, log, relu and reshape, each with a backward rule that handles broadcasting.
+  - Gradient-check every op with finite differences in pytest (float64, relative error below 1e-6).
+  - Implement `Module` with automatic registration of parameters and submodules, `named_parameters()`, `state_dict()`/`load_state_dict()` and `train()`/`eval()`.
+  - Implement `DataLoader` with batching, seeded shuffling, `drop_last` and a custom `collate_fn`.
+  - Implement SGD with momentum and AdamW with parameter groups (no weight decay on biases and norms) and a warmup-plus-cosine schedule.
+  - Write the same MLP and loop in PyTorch; copy initial weights across and show that the first 20 losses agree to 1e-6 in float64.
+  milestones:
+  - id: m1
+    title: Tensor and autograd
+    detail: The Tensor class with broadcasting-aware backward rules and finite-difference tests for every op.
+  - id: m2
+    title: Modules and data
+    detail: Module, Parameter, Linear, Sequential, state_dict, Dataset and DataLoader, with tests.
+  - id: m3
+    title: Optimisers and the loop
+    detail: SGD, AdamW with parameter groups, a scheduler, and a training loop that overfits a tiny batch.
+  - id: m4
+    title: The PyTorch twin
+    detail: The same model in PyTorch, weight transfer between the two, and a parity test on losses and gradients.
+  acceptance:
+  - '`pytest` passes, including gradient checks for every op and a parity test against PyTorch.'
+  - Both frameworks reach the same validation accuracy on a small dataset (for example scikit-learn digits) from the same initial weights and data order.
+  - '`load_state_dict(state_dict())` round-trips exactly, and loading a PyTorch `state_dict` into `minitorch` works by name.'
+  review:
+  - The README explains one bug the parity test caught and how you found it.
+  - Broadcasting in the backward pass is handled in one helper, not repeated in every op.
+  - Names of parameters match PyTorch's naming (`layers.0.weight`, …) so state dicts transfer cleanly.
+
+- id: s05-p2
+  label: Project 2
+  title: Fine-Tune a Hugging Face Model on Your Own Data
+  tagline: Take a dataset from the Hub or your Stage 3 work through Datasets, a tokenizer and the Trainer, and ship a fine-tuned model with an honest evaluation report.
+  after:
+  - s05-m04
+  overview: |
+    Choose a text-classification or token-classification task (for example sentiment, topic,
+    intent or named entities) with a dataset you can share. Load it with Hugging Face Datasets,
+    clean and split it without leakage, tokenize it with `map(batched=True)`, fine-tune a small
+    pretrained encoder (for example a DistilBERT- or MiniLM-sized model) with the `Trainer`,
+    compare it with a simple baseline, and publish the model and a model card locally or on
+    the Hub.
+
+    **Why this project:** this is the most common "first real" deep-learning task in industry.
+    Doing it carefully (fixed revisions, leak-free splits, label alignment, metrics on a held-out
+    test set) teaches the habits that make later fine-tuning work (Stage 13) trustworthy.
+
+    :::info Concepts you will use
+    Module 4: the Hub, configs and Auto classes, model heads and masks, the Trainer and data
+    collators, Datasets (map, filter, splits, caching, formats) and tokenizers (special tokens,
+    padding, truncation, offsets and label alignment) (Lessons 1–7). Module 3: mixed precision
+    and checkpointing. Stage 3: data cleaning, leak-free splits and data cards.
+    :::
+  requirements:
+  - Pin the model and dataset revisions (commit hashes) and record them in the README.
+  - Build train/validation/test splits with no duplicated or near-duplicated texts across splits, and report the class balance.
+  - Tokenize with `map(batched=True)` and dynamic padding through a data collator; for token classification, align labels with `word_ids()` and `-100`.
+  - Fine-tune with the `Trainer` (or a custom loop) using mixed precision if your hardware supports it, evaluation every epoch and the best checkpoint kept.
+  - Compare against a TF-IDF + logistic-regression baseline on the same test set with the same metric.
+  - Write a model card with intended use, data, metrics with confidence intervals, and limitations.
+  milestones:
+  - id: m1
+    title: Data
+    detail: Load, clean, deduplicate and split the dataset; write a short data card.
+  - id: m2
+    title: Tokenization
+    detail: Tokenize with batched map, check truncation rates and label alignment, and save the processed dataset.
+  - id: m3
+    title: Training
+    detail: Fine-tune with evaluation and checkpointing; plot training and validation curves.
+  - id: m4
+    title: Evaluation and release
+    detail: Baseline comparison, error analysis on 30 misclassified examples, model card and saved model.
+  acceptance:
+  - The fine-tuned model beats the baseline on the held-out test set, or the README explains convincingly why not.
+  - Reloading the saved model and tokenizer from disk reproduces the reported test metric.
+  - Fewer than 5% of training texts are truncated, or the README explains the chosen `max_length`.
+  review:
+  - Hyperparameters, seeds and revisions are recorded so a classmate could reproduce the run.
+  - The error analysis groups mistakes into patterns rather than listing them.
+  - The model card is honest about what the model should not be used for.
+
+- id: s05-final
+  label: Final Project
+  title: Your Tiny LM in PyTorch, Trained Properly
+  tagline: Port the Stage 4 tiny transformer to PyTorch, train it with mixed precision, checkpoints and Accelerate, then fine-tune a small Hugging Face model and compare.
+  after:
+  - s05-m05
+  overview: |
+    The capstone of Level 5. You will rewrite your Stage 4 decoder-only transformer (or a
+    fresh one) as PyTorch modules, verify it against your NumPy version on a tiny config, and
+    train it locally on a GPU (or CPU, at a smaller size) on a public-domain corpus. The
+    training script must support mixed precision, gradient accumulation, clipping, a
+    warmup-plus-cosine schedule, checkpoints that resume **exactly**, and Accelerate so the same
+    script runs on CPU, one GPU or several.
+
+    In the second part you will fine-tune a small pretrained causal LM from the Hub on the same
+    corpus with the Hugging Face stack (Datasets, a tokenizer, `group_texts` blocks and the
+    Trainer or your Accelerate loop) and compare validation perplexity, samples, training time
+    and cost per token with your from-scratch model.
+
+    **Why this project:** it joins everything in this stage into the workflow you will use for
+    the rest of the course: write a model, feed it efficiently, train it fast and safely, and
+    know when a pretrained model is the better starting point.
+
+    :::info Concepts you will use
+    Module 1–2: tensors, autograd, modules, data loading and training loops. Module 3: devices,
+    memory budgets, mixed precision, throughput, checkpointing and exact resumption. Module 4:
+    Hugging Face models, generation, Datasets, tokenizers and the Trainer. Module 5: Accelerate,
+    data-parallel training and GPU performance. Stage 4: the transformer itself.
+    :::
+  requirements:
+  - Implement the model as `nn.Module`s and show on a tiny config that its forward pass matches your NumPy implementation (or a reference) to 1e-5 in float32.
+  - Write one training script with Accelerate supporting mixed precision (bf16 or fp16 with a scaler), gradient accumulation, global-norm clipping and warmup + cosine.
+  - Save checkpoints containing model, optimiser, scheduler, scaler, RNG states, step and data position; show that stopping at step N and resuming gives the same losses as an uninterrupted run.
+  - Log tokens per second, peak GPU memory and an estimated MFU; explain one change that improved throughput (for example batch size, `torch.compile`, data loading or sequence packing).
+  - Fine-tune a small pretrained causal LM on the same data with the Hugging Face stack and compare validation perplexity (on the same tokenizer) and samples.
+  - Write a README with a results table, curves and a cost estimate per million training tokens on your hardware.
+  milestones:
+  - id: m1
+    title: Port and parity
+    detail: The PyTorch model, a parity test against the NumPy version, and shape and causal-mask tests.
+  - id: m2
+    title: Training script
+    detail: Data pipeline, Accelerate loop, mixed precision, schedule, clipping and logging; overfit one batch first.
+  - id: m3
+    title: Checkpoints and resumption
+    detail: Full-state checkpoints with atomic writes and a resume test that reproduces an uninterrupted run.
+  - id: m4
+    title: Performance
+    detail: Measure throughput and memory, try at least two optimisations, and report their effect.
+  - id: m5
+    title: Pretrained comparison and report
+    detail: Fine-tune a Hub model on the same corpus and compare perplexity, samples, time and cost.
+  acceptance:
+  - The resume test passes - losses after resuming match the uninterrupted run (exactly on CPU, or within a stated tolerance on GPU).
+  - Validation loss falls well below ln(vocab size) and the samples visibly imitate the corpus.
+  - The same script runs unchanged on CPU and on a GPU (or the README shows both runs).
+  - Perplexities are compared only between models that share a tokenizer, or the README converts to bits per character.
+  review:
+  - Configuration lives in one place (a dataclass or YAML), and every run logs it.
+  - The throughput discussion uses measurements, not guesses.
+  - The README says honestly when the pretrained model is the better choice, and why.

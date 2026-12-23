@@ -1,0 +1,182 @@
+projects:
+- id: s04-p1
+  label: Project 1
+  title: A Neural Network Library from Scratch in NumPy
+  tagline: Build a small, tested deep-learning library with layers, losses, optimisers and gradient checks, and train it on a real dataset.
+  after:
+  - s04-m02
+  overview: |
+    You will write `tinynn`, a NumPy-only library in the style of the modules you built in
+    Lessons 1.3–2.9: layers with `forward` and `backward`, losses, optimisers, schedules, dropout
+    and normalisation, plus a training loop with early stopping. You will then use it to train a
+    classifier on a real dataset (for example MNIST or Fashion-MNIST downloaded as NumPy arrays,
+    or a tabular dataset from your Stage 3 work).
+
+    **Why this project:** frameworks such as PyTorch (Stage 5) do all of this for you. Writing it
+    once yourself is the fastest way to understand what `loss.backward()` and `optimizer.step()`
+    do, and to debug training runs that go wrong later.
+
+    :::info Concepts you will use
+    Module 1: perceptrons, modular layers, initialisation, computational graphs, backpropagation
+    and gradient checking (Lessons 1–7). Module 2: losses, optimisers, schedules, clipping,
+    dropout, batch and layer normalisation, early stopping (Lessons 1–9). Plus Stage 1 packaging
+    and pytest, Stage 2 maths, Stage 3 data loading.
+    :::
+
+    ### Suggested structure
+    ```text
+    tinynn/
+    ├── tinynn/
+    │   ├── layers.py        # Linear, ReLU, Tanh, Dropout, BatchNorm1d, LayerNorm, Sequential
+    │   ├── losses.py        # MSE, softmax cross-entropy, BCE with logits
+    │   ├── optim.py         # SGD (momentum), Adam, AdamW, schedules, clip_grad_norm
+    │   ├── train.py         # fit() with mini-batches, validation, early stopping, history
+    │   └── gradcheck.py     # finite-difference checks for any layer
+    ├── tests/               # one gradient-check test per layer and loss
+    ├── examples/train_mnist.py
+    └── README.md
+    ```
+  requirements:
+  - Implement at least Linear, ReLU, Tanh, Dropout, BatchNorm1d, LayerNorm and Sequential, each with forward and backward.
+  - Implement numerically stable softmax cross-entropy and BCE-with-logits losses.
+  - Implement SGD with momentum, Adam and AdamW, a warmup-plus-cosine schedule and global-norm gradient clipping.
+  - Gradient-check every layer and loss in pytest with relative error below 1e-6 (float64).
+  - Train a model on a real dataset with a held-out validation set, early stopping and a saved best checkpoint (`np.savez`).
+  - Plot training and validation curves and explain in the README what each regulariser did to them.
+  milestones:
+  - id: m1
+    title: Layers and gradient checks
+    detail: Linear and activations with forward/backward, a generic gradient checker, and tests that pass.
+  - id: m2
+    title: Losses and the training loop
+    detail: Stable losses, mini-batch training, validation metrics and a history dict; overfit a tiny batch to prove the loop works.
+  - id: m3
+    title: Optimisers and schedules
+    detail: SGD with momentum, Adam, AdamW, warmup + cosine and clipping; compare them on the same model and seed.
+  - id: m4
+    title: Regularisation and normalisation
+    detail: Dropout, BatchNorm1d (train/eval modes), LayerNorm and early stopping; show their effect on the curves.
+  - id: m5
+    title: Real dataset and report
+    detail: Train on the dataset, save the best checkpoint, reload it, and write the README with curves and an ablation table.
+  acceptance:
+  - '`pytest` passes, including a gradient check for every layer and loss.'
+  - The model overfits a batch of 32 examples to near-zero loss in a few hundred steps.
+  - The trained model beats a logistic-regression baseline on the validation set, with numbers in the README.
+  - Reloading the saved checkpoint reproduces the reported validation accuracy exactly.
+  review:
+  - Each layer's backward pass is readable and its shapes are documented.
+  - The ablation (with/without dropout, normalisation, AdamW) uses the same seed and data split so comparisons are fair.
+  - The README explains at least one bug found by the gradient checker.
+
+- id: s04-p2
+  label: Project 2
+  title: Image and Sequence Models from Scratch
+  tagline: Implement a small CNN and an LSTM in NumPy, verify them against finite differences, and compare them with simple baselines.
+  after:
+  - s04-m03
+  overview: |
+    Extend `tinynn` (Project 1) with `Conv2d` (im2col), `MaxPool2d`, `Flatten`, a residual block,
+    `RNN`, `LSTM` and `GRU` layers. Train a CNN on a small image dataset (for example 8×8 digits
+    from scikit-learn, or a 10,000-image subset of Fashion-MNIST) and an LSTM or GRU on a
+    sequence task (character-level next-character prediction on a public-domain text, or a
+    synthetic task such as adding two numbers given as digit sequences).
+
+    **Why this project:** convolution and recurrence are the two classic ways to build in
+    assumptions about data (locality and order). Implementing their backward passes makes
+    receptive fields, weight sharing and vanishing gradients concrete.
+
+    :::info Concepts you will use
+    Module 3: convolution shapes, im2col, convolution and pooling backward, residual connections
+    and receptive fields, RNNs, BPTT and clipping, LSTMs and GRUs (Lessons 1–8). Module 2:
+    optimisers, schedules and normalisation.
+    :::
+  requirements:
+  - Implement Conv2d with stride and padding via im2col, MaxPool2d, Flatten and a residual block, all with backward passes.
+  - Implement RNN, LSTM and GRU layers over a whole sequence with backpropagation through time.
+  - Gradient-check every new layer on small inputs in pytest.
+  - Train the CNN and compare it with an MLP that has a similar number of parameters; report accuracy and parameter counts.
+  - Train the RNN, LSTM and GRU on the same sequence task and compare loss curves and gradient norms over time steps.
+  - Use gradient clipping and record how often it activates.
+  milestones:
+  - id: m1
+    title: Convolution and pooling
+    detail: Conv2d forward/backward with im2col, MaxPool2d, gradient checks, and output-shape tests for several strides and paddings.
+  - id: m2
+    title: Train a CNN
+    detail: Train a small CNN with a residual block; compare with an MLP baseline of similar size.
+  - id: m3
+    title: Recurrent layers
+    detail: RNN, LSTM and GRU with BPTT and gradient checks; truncated BPTT for long sequences.
+  - id: m4
+    title: Sequence experiment and report
+    detail: Train all three recurrent models on one task, plot loss and per-timestep gradient norms, and write up the findings.
+  acceptance:
+  - All gradient checks pass with relative error below 1e-5.
+  - The CNN beats the parameter-matched MLP on the image task, or the README explains convincingly why not.
+  - The LSTM or GRU clearly beats the plain RNN on the long-range version of the sequence task.
+  review:
+  - Shapes are asserted at layer boundaries and documented in docstrings.
+  - Plots of gradient norms over time steps support the vanishing-gradient discussion.
+  - Training time and memory are reported, with an explanation of where im2col costs memory.
+
+- id: s04-final
+  label: Final Project
+  title: A Tiny Transformer Language Model, Built and Explained
+  tagline: Implement a decoder-only transformer in NumPy, train it on a small corpus, sample from it, and compare transfer from a pretrained model.
+  after:
+  - s04-m05
+  overview: |
+    The capstone of Level 4. You will build a character-level (or small-BPE) decoder-only
+    transformer from scratch in NumPy: token and positional embeddings, multi-head causal
+    self-attention, pre-norm residual blocks with an MLP, weight tying and a softmax output.
+    You will train it on a small public-domain corpus, sample text with temperature and top-k,
+    and write an explainer that walks a reader through one forward pass with real shapes.
+
+    In the last part you will run a **transfer-learning** comparison locally with a pretrained
+    model of your choice (for example a small sentence-embedding model used as a frozen feature
+    extractor, versus fine-tuning, on a small text-classification dataset), using a framework
+    (PyTorch and Hugging Face are introduced in Stage 5; you may do this part after Stage 5).
+
+    **Why this project:** every LLM you will use in later stages is a scaled-up version of
+    this model. Understanding its forward pass, its training objective and how it samples text
+    makes prompting, fine-tuning and inference optimisation far less mysterious.
+
+    :::info Concepts you will use
+    Module 4: attention, masking, multi-head attention, positional encodings, the transformer
+    block, decoder-only training and sampling (Lessons 1–8). Module 5: embeddings, weight tying,
+    transfer learning and fine-tuning strategies (Lessons 1–6). Modules 1–2 for backprop,
+    AdamW, warmup + cosine schedules, clipping and layer normalisation.
+    :::
+  requirements:
+  - Implement the transformer forward and backward passes in NumPy (or forward in NumPy with backward checked against finite differences on a tiny config).
+  - Use causal multi-head attention, positional encodings (sinusoidal, learned or RoPE), pre-norm residual blocks, and weight tying between the embedding and output layers.
+  - Train with AdamW, warmup + cosine decay and gradient clipping; log train and validation loss and perplexity.
+  - Implement greedy, temperature and top-k sampling and show samples at several temperatures.
+  - Write an explainer (README or notebook) tracing one forward pass with tensor shapes at every step and an attention-map plot.
+  - Run a transfer-learning comparison (frozen features + linear head vs full or partial fine-tuning) with a fixed split and report accuracy, training time and trainable-parameter counts.
+  milestones:
+  - id: m1
+    title: Data and tokenizer
+    detail: Choose a corpus, build a character (or small BPE) tokenizer, encode it to an int array and split train/validation by position.
+  - id: m2
+    title: Forward pass with shape tests
+    detail: Embeddings, attention, blocks and output head; tests for shapes, causal masking (future tokens must not change past outputs) and initial loss ≈ ln(vocab).
+  - id: m3
+    title: Training
+    detail: Backward pass (or gradient-checked implementation), AdamW, schedule and clipping; overfit a tiny batch, then train properly.
+  - id: m4
+    title: Sampling and explainer
+    detail: Sampling strategies, attention-map plots and the forward-pass walkthrough.
+  - id: m5
+    title: Transfer-learning comparison
+    detail: Frozen-feature vs fine-tuned pretrained model on a small labelled dataset, with a results table and discussion.
+  acceptance:
+  - A causal-mask test proves that changing token t+1 never changes the outputs at positions ≤ t.
+  - Validation loss falls well below the ln(vocab) starting point, and the samples visibly imitate the corpus.
+  - The explainer's shapes match the code (checked by assertions in the code).
+  - The transfer comparison reports both strategies on the same split with trainable-parameter counts.
+  review:
+  - Design choices (positional encoding, norm placement, model size) are justified against your local compute budget.
+  - Failure cases of the samples are discussed honestly.
+  - The code is small and readable enough that a classmate could follow one forward pass.

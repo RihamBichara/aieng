@@ -1,0 +1,202 @@
+projects:
+- id: s10-p1
+  label: Project 1
+  title: Documents to Chunks
+  tagline: Build an ingestion pipeline that turns a mixed folder of files into clean, traceable chunks, and keeps them up to date.
+  after:
+  - s10-m02
+  overview: |
+    Take a folder with at least 50 real files of different kinds: PDFs with columns and tables,
+    web pages, Markdown and Word files. Public manuals, laws or reports are well suited. Build a
+    pipeline that extracts the text, cuts it into chunks, and stores them so that every chunk
+    can be traced back to its place in the original.
+
+    Then change, rename and delete files, and show that the collection follows.
+
+    **Why this project:** most wrong answers of RAG systems begin here, with a table that fell
+    apart or an old version that nobody removed. No model repairs that afterwards.
+
+    :::info Concepts you will use
+    Module 1: synchronisation, reading order, tables, quality checks. Module 2: chunk size,
+    structure, overlap, chunk records. Stage 3: idempotent pipelines and near-duplicates.
+    :::
+
+    ### Suggested structure
+    ```text
+    ingest/
+    ├── ingest/
+    │   ├── sources.py         # list files with hash and time
+    │   ├── plan.py            # new, changed, moved, deleted
+    │   ├── parse/             # one file per format, one common result
+    │   ├── quality.py         # checks per page, quarantine
+    │   ├── chunk.py           # structure first, then size
+    │   └── store.py           # records, versions, removal
+    ├── reports/
+    └── tests/
+    ```
+  requirements:
+  - Bring all formats into one common form, with headings, paragraphs, lists and tables, and the page or position of each part.
+  - Remove repeated headers and footers, and keep the reading order of pages with several columns.
+  - Store tables so that each row can be understood on its own.
+  - Give every chunk a stable id, its heading path, its position in the source, and the version of the pipeline.
+  - Process only what has changed, and remove everything that belongs to deleted files.
+  - Put pages with suspicious text into quarantine, and report them instead of indexing them silently.
+  milestones:
+  - id: m1
+    title: Plan and sources
+    detail: A list with hashes, and a tested plan for new, changed, moved and deleted files.
+  - id: m2
+    title: Parsing
+    detail: One common form, columns, tables, and a visual comparison for 20 pages.
+  - id: m3
+    title: Chunks
+    detail: Cutting by structure, size limits, positions that can be verified automatically.
+  - id: m4
+    title: Operation
+    detail: Repeated runs, a crash in the middle, and a report about quality.
+  acceptance:
+  - A second run without changes writes nothing.
+  - For every chunk, a test finds its original text at the stored position.
+  - After deleting a file, no chunk of it remains, not even after a crash during the run.
+  review:
+  - Somebody looked at 20 random chunks next to the original pages, and wrote down the errors.
+  - The report names files that the pipeline can't process, and why.
+  - Chunk size and overlap have reasons, not just default values.
+
+- id: s10-p2
+  label: Project 2
+  title: A Retrieval Laboratory
+  tagline: Compare retrieval methods on the same documents and questions, and find out which ones earn their cost.
+  after:
+  - s10-m04
+  overview: |
+    Build a laboratory in which retrieval methods are building blocks: vectors, words, fusion,
+    reranking, contextual chunks, parent sections, several questions, and a small graph. Every
+    combination is described by a configuration, and is measured with the same questions.
+
+    Use the documents from Project 1 and at least 80 questions with marked evidence. Open-weight
+    models on your own computer are enough for embeddings and reranking.
+
+    **Why this project:** every blog post recommends a different trick. With a laboratory, you
+    can answer within an hour whether a trick helps with **your** documents.
+
+    :::info Concepts you will use
+    Module 3: question rewriting, choice of hits, reranking, hybrid retrieval. Module 4:
+    contextual, parent-child, multi-query and graph retrieval. Stage 9: fusion and evaluation.
+    :::
+
+    ### Suggested structure
+    ```text
+    ragbench/
+    ├── ragbench/
+    │   ├── pipeline.py        # building blocks behind one interface
+    │   ├── blocks/            # dense, words, fuse, rerank, expand, graph
+    │   ├── models.py          # embeddings, reranker, with cache
+    │   └── measure.py         # recall of evidence, nDCG, time, cost
+    ├── configs/               # one file per variant
+    ├── questions.jsonl        # question, kind, evidence as positions
+    └── report.md
+    ```
+  requirements:
+  - Mark evidence as positions in the document, so that different ways of cutting can be compared fairly.
+  - Compare at least six variants, and change only one thing from one variant to the next.
+  - Limit all variants to the same number of tokens for the model, not to the same number of chunks.
+  - Report quality per kind of question, including questions about several documents and exact identifiers.
+  - Measure time and cost per question, for indexing as well as for searching.
+  - Use a paired interval for every claim that one variant is better than another.
+  milestones:
+  - id: m1
+    title: Questions with evidence
+    detail: 80 questions of at least four kinds, with positions, checked by a second look.
+  - id: m2
+    title: Basic variants
+    detail: Vectors, words, fusion and reranking, with a cache for all model results.
+  - id: m3
+    title: Advanced variants
+    detail: At least three of contextual chunks, parent sections, several questions and graph.
+  - id: m4
+    title: Report
+    detail: A table with quality, time and cost, and a recommendation with limits.
+  acceptance:
+  - Every number in the report can be reproduced with one command from a configuration.
+  - The recommended variant is better than plain vector search, with an interval that doesn't contain 0, or the report says that none is.
+  - At least one method is rejected with reasons.
+  review:
+  - Tuning and final measurement use different questions.
+  - Ten failures of the best variant were read and explained individually.
+  - The report says for which kinds of question the recommendation doesn't hold.
+
+- id: s10-final
+  label: Final Project
+  title: A RAG System with an Evaluation Report
+  tagline: Build a system that answers questions from documents with checked sources, refuses when it should, and comes with a report that proves both.
+  after:
+  - s10-m05
+  overview: |
+    Build a complete RAG system for a field you know: the rules of a club, the documentation of
+    a project, public laws, or the manuals of your devices. It answers with citations that the
+    program has checked, says honestly when the documents contain no answer, respects access
+    rights, and stays up to date when documents change.
+
+    The **evaluation report** is as important as the system. A reader should understand after two
+    pages how good the answers are, where they fail, what a question costs, and which change
+    would help most.
+
+    The search service from Stage 9 and the pipeline from Project 1 are a good foundation.
+
+    :::info Concepts you will use
+    Everything in this stage. Stage 7: streaming, retries, costs. Stage 8: prompts, defences
+    against injected instructions, graders. Stage 9: storage, access rights, hybrid search.
+    :::
+
+    ### Suggested structure
+    ```text
+    rag-system/
+    ├── rag/
+    │   ├── ingest/            # from Project 1
+    │   ├── retrieve.py        # rewrite, search, fuse, rerank, select
+    │   ├── answer.py          # prompt, citations, refusal
+    │   ├── check.py           # quotes, numbers, claims
+    │   ├── trace.py           # every step of a question
+    │   └── api.py
+    ├── evaluation/
+    │   ├── cases.jsonl        # question, evidence, reference, kind
+    │   ├── run.py             # one command for all numbers
+    │   └── judge.py           # with a check against human ratings
+    ├── report.md
+    └── tests/
+    ```
+  requirements:
+  - Give a source for every claim, and verify in code that quoted passages really occur in the source.
+  - Refuse when the evidence isn't sufficient, and measure both wrong answers and unnecessary refusals.
+  - Rewrite follow-up questions in a conversation, and show the rewritten question in the trace.
+  - Apply access rights in the search, in all caches and in citations.
+  - Treat document text as data, and test at least ten documents with hidden instructions.
+  - Evaluate retrieval and answers separately, and assign every wrong answer to the step that caused it.
+  - Compare the judge with at least 50 human ratings before its numbers appear in the report.
+  milestones:
+  - id: m1
+    title: Baseline
+    detail: The simplest complete path from question to answer, and 100 test cases of at least five kinds.
+  - id: m2
+    title: Evaluation
+    detail: Evidence recall, faithfulness, correctness, refusals, checked judge, one command.
+  - id: m3
+    title: Improvements
+    detail: At least four controlled experiments, each with a hypothesis from the error analysis.
+  - id: m4
+    title: Robustness
+    detail: Rights, injected instructions, failures of a service, changed and deleted documents.
+  - id: m5
+    title: Report
+    detail: Quality with intervals, costs, times, open problems and a recommendation.
+  acceptance:
+  - No answer contains a quotation that doesn't occur in the cited source.
+  - In the test set, unanswerable questions are refused in at least 80% of cases, and answerable ones wrongly refused in at most 10%, or the report explains why this wasn't reached.
+  - After a document has been deleted, neither an answer nor a cache contains its text.
+  - The final numbers come from questions that were never used for tuning.
+  review:
+  - Another person can repeat the evaluation with the README alone.
+  - The error analysis is based on read answers, not only on averages.
+  - Every added component has a measurement that justifies it.
+  - The report also mentions experiments that brought nothing.

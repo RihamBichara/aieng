@@ -1,6 +1,6 @@
 # AI Engineering Academy
 
-A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals**, **Stage 2: Mathematics & ML Foundations** and **Stage 3: Data Engineering & Processing** have full content; each stage unlocks when the previous one is complete, and later stages show their topic outline until their lessons are written.
+A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals**, **Stage 2: Mathematics & ML Foundations**, **Stage 3: Data Engineering & Processing**, **Stage 4: Deep Learning & Neural Networks**, **Stage 5: Deep Learning Frameworks**, **Stage 6: LLM Fundamentals**, **Stage 7: LLM APIs & Model Integration**, **Stage 8: Prompt & Context Engineering**, **Stage 9: Embeddings & Vector Databases** and **Stage 10: Retrieval-Augmented Generation (RAG)** have full content. All stages with content are open in any order (completion still follows the rules below), and later stages show their topic outline until their lessons are written.
 
 ## Open it
 
@@ -8,7 +8,7 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 
 - **Runnable code:** every Python example with a **▶ Run** button, and every exercise, runs in your browser using [Pyodide](https://pyodide.org) (real CPython compiled to WebAssembly). Pyodide is downloaded from `cdn.jsdelivr.net` the first time you press Run, so that needs an internet connection. Everything else works offline.
 - **If your browser blocks local files** (rare), serve the folder instead:
-  `python3 -m http.server 8000` in this folder, then open <http://localhost:8000>. A local server is also the most reliable way to run Stages 2 and 3, whose bundles are larger and whose examples load NumPy, SciPy, pandas, scikit-learn, matplotlib (and, in Stage 3, pydantic, BeautifulSoup, lxml and fastparquet) into Pyodide (the first Run of a session takes a little longer while those packages download).
+  `python3 -m http.server 8000` in this folder, then open <http://localhost:8000>. A local server is also the most reliable way to run Stages 2–4, whose bundles are larger and whose examples load NumPy, SciPy, pandas, scikit-learn, matplotlib (and, in Stage 3, pydantic, BeautifulSoup, lxml and fastparquet) into Pyodide (the first Run of a session takes a little longer while those packages download).
 - **What can't run in the browser:** real network requests, threads/processes, subprocesses and pytest itself. Lessons show those examples with their real output, and exercises use fakes (fake HTTP clients and transports, plain-assert test runners). You run the real thing locally in the projects.
 
 ## How progress works
@@ -18,19 +18,25 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 | Lesson complete | Knowledge check passed with **≥ 80%** *and* all practice exercises completed (auto-checked exercises tick themselves when their tests pass) |
 | Module complete | All lessons complete *and* the module exam passed (≥ 80%) |
 | Stage 1 complete | All 12 modules + the Stage 1 final exam + all 11 projects signed off against their acceptance criteria |
-| Stage 2 unlocks | When Stage 1 is complete |
 | Stage 2 complete | All 5 modules + the Stage 2 final exam + all 5 projects signed off |
 | Stage 3 complete | All 7 modules + the Stage 3 final exam + all 4 projects signed off |
-| Stage N + 1 unlocks | When Stage N is complete |
+| Stage 4 complete | All 5 modules + the Stage 4 final exam + all 3 projects signed off |
+| Stage 5 complete | All 5 modules + the Stage 5 final exam + all 3 projects signed off |
+| Stage 6 complete | All 5 modules + the Stage 6 final exam + all 3 projects signed off |
+| Stage 7 complete | All 5 modules + the Stage 7 final exam + all 3 projects signed off |
+| Stage 8 complete | All 5 modules + the Stage 8 final exam + all 3 projects signed off |
+| Stage 9 complete | All 5 modules + the Stage 9 final exam + all 3 projects signed off |
+| Stage 10 complete | All 5 modules + the Stage 10 final exam + all 3 projects signed off |
+| Unlocking | Every stage with content, and its final exam, is open from the start (`ALL_STAGES_OPEN` in `app/app.js`; set it to `false` for sequential unlocking, where Stage N + 1 opens when Stage N is complete) |
 
 - Quiz attempts, best scores, every incorrect answer, exercise completion, exam results (with weak concepts) and project milestones are **saved automatically** in your browser's local storage. Your exercise code is saved too.
 - **Revision Center**: open mistakes grouped by lesson, a "practise my mistakes" quiz that clears them when answered correctly, weak-concept detection, and quick access to completed lessons.
-- **Preview locked stages:** *Settings & Backup → Preview locked stages* lets you open any stage that has content before it unlocks. Progress made while previewing is kept, and the stage unlocks for real once the previous stage is complete. The setting is stored separately (`aiea.preview`) and never changes your progress data.
+- **All stages open:** you can study any stage with content, and take its final exam, in any order. Completion and the progress counters still follow the rules above. (With `ALL_STAGES_OPEN = false`, *Settings & Backup → Preview locked stages* comes back; it is stored separately as `aiea.preview` and never changes your progress data.)
 - **Back up your progress** in *Settings & Backup → Export*. Local storage is per browser: clearing browser data or switching browsers or computers needs an export and import.
 
 ## Current content: Level 1 complete
 
-- Learning engine: dashboard, roadmap with stage locking, stage, module and lesson pages, interactive widgets (execution stepper, interactive diagrams, slicing playground, predict-the-output), in-browser Python, quizzes with retries and mistake tracking, module exams with weak-concept reports, Revision Center, projects with milestone, acceptance and review tracking, export/import, light and dark themes, mobile layout.
+- Learning engine: dashboard, roadmap (all stages with content open), stage, module and lesson pages, interactive widgets (execution stepper, interactive diagrams, slicing playground, predict-the-output), in-browser Python, quizzes with retries and mistake tracking, module exams with weak-concept reports, Revision Center, projects with milestone, acceptance and review tracking, export/import, light and dark themes, mobile layout.
 - **All 12 modules of Level 1: 183 lessons.** Every lesson has the 11-part structure (objectives, prerequisites, concept, internal mechanics, visual, code walkthrough, real-world applications, comparison, common mistakes, three exercises from basic to challenge, and a knowledge check), and every module has an exam with auto-checked coding challenges.
 
   | Module | Lessons |
@@ -86,6 +92,142 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 - **4 projects**: analysing a real dataset with NumPy and pandas, a cleaning and EDA report, an analytics database in SQLite and PostgreSQL, and an end-to-end dataset pipeline with a data card.
 - The audit with coverage matrix and verification numbers is in [`docs/STAGE-3-AUDIT.md`](docs/STAGE-3-AUDIT.md); the plan is in [`docs/STAGE-3-PLAN.md`](docs/STAGE-3-PLAN.md); the handover for Stages 4–23 is [`docs/HANDOVER-Stages-4-to-23.md`](docs/HANDOVER-Stages-4-to-23.md).
 
+## Current content: Level 4 complete
+
+- **All 5 modules of Level 4: 38 lessons**, same 11-part structure, building modern neural networks from the inside in NumPy: every layer has a hand-written backward pass that is checked against finite differences, and every training demo runs in the browser.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Neural Network Foundations (perceptrons, MLPs, modular layers, width and depth, computational graphs, backpropagation, gradient checking, the training loop) | 7 |
+  | 2 Training Deep Networks (losses, imbalance and label smoothing, contrastive losses, SGD and momentum, Adam/AdamW, schedules and clipping, dropout and early stopping, batch norm, layer norm and RMSNorm) | 9 |
+  | 3 CNNs, RNNs, LSTMs & GRUs (convolution shapes, im2col, conv backward and pooling, ResNets, RNNs, BPTT and vanishing gradients, LSTMs, GRUs, bidirectional and seq2seq models) | 8 |
+  | 4 Attention & Transformers (attention, scaled dot-product attention and masks, multi-head and grouped-query attention, causal attention and the KV cache, positional encodings incl. RoPE and ALiBi, the Transformer block, encoder/decoder families, training and sampling a tiny language model) | 8 |
+  | 5 Embeddings & Transfer Learning (embedding layers, skip-gram with negative sampling, embedding geometry and sentence embeddings, feature extraction vs fine-tuning, fine-tuning without forgetting, adapters and LoRA) | 6 |
+
+- Five module exams and the **Stage 4 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a neural-network library from scratch, image and sequence models from scratch, and a tiny Transformer language model built and explained.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-4-AUDIT.md`](docs/STAGE-4-AUDIT.md); the plan is in [`docs/STAGE-4-PLAN.md`](docs/STAGE-4-PLAN.md); the handover for Stages 5–23 is [`docs/HANDOVER-Stages-5-to-23.md`](docs/HANDOVER-Stages-5-to-23.md).
+
+## Current content: Level 5 complete
+
+- **All 5 modules of Level 5: 31 lessons**, same 11-part structure, turning the Stage 4 NumPy knowledge into fluency with PyTorch, Keras, Hugging Face and the GPU. Real framework code is shown as reading material (`norun`); every runnable example and exercise re-implements the mechanism behind an API (an autograd engine, `nn.Module`, `DataLoader`, a loss scaler, safetensors, generation, collators, WordPiece, all-reduce, a CUDA grid, tiled matmul) so it runs in the browser.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Tensors & Autograd (NumPy to tensors and dtypes, shapes/strides/views/broadcasting, a scalar autograd engine, tensor autograd with broadcasting, no_grad/detach/hooks/custom Functions) | 5 |
+  | 2 Modules, Data & Training Loops (nn.Module internals, layers/initialisation/state_dict, Datasets and DataLoaders, padding/bucketing/workers, optimisers and schedulers, the custom training loop, debugging training) | 7 |
+  | 3 GPU Training, Checkpointing & Keras (devices and memory budgets, mixed precision and loss scaling, throughput/MFU/torch.compile, full-state checkpoints and safetensors, reproducibility and exact resumption, Keras 3 models, Keras training and tf.data) | 7 |
+  | 4 Hugging Face Transformers, Datasets & Tokenizers (the Hub and Auto classes, heads/masks/generation, the Trainer and collators, Datasets, preparing data, the tokenizer pipeline, offsets/labels/long documents) | 7 |
+  | 5 Accelerate, Distributed Training & CUDA (Accelerate, DDP/all-reduce/ZeRO/FSDP, threads/blocks/kernels, bandwidth/roofline/tiling, streams/allocator/OOMs/fusion) | 5 |
+
+- Five module exams and the **Stage 5 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a micro-framework and its PyTorch twin, fine-tuning a Hugging Face model on your own data, and the Stage 4 tiny LM ported to PyTorch and trained properly (mixed precision, exact resumption, Accelerate) with a pretrained comparison. These run locally (PyTorch and a GPU are optional but help).
+- No new browser packages: everything runnable uses NumPy and the standard library.
+- `tools/check_predicts.py` accepts an optional `FRAMEWORK_PYTHON=/path/to/python` (an environment with torch and transformers) to verify framework predict questions; without it they're listed as needing a human look.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-5-AUDIT.md`](docs/STAGE-5-AUDIT.md); the plan is in [`docs/STAGE-5-PLAN.md`](docs/STAGE-5-PLAN.md); the handover for Stages 6–23 is [`docs/HANDOVER-Stages-6-to-23.md`](docs/HANDOVER-Stages-6-to-23.md).
+
+## Current content: Level 6 complete
+
+- **All 5 modules of Level 6: 31 lessons**, same 11-part structure, explaining large language models from the inside. Library code (`transformers`, `tokenizers`, `trl`) is reading material (`norun`); every runnable example and exercise builds the mechanism in NumPy or plain Python (BPE training, GPT-2 and BERT blocks, rotary scaling, scaling-law planning, chat masks, reward models, PPO, DPO, GRPO, parameter and cost calculators).
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Language Models & Transformer Architectures (what a language model computes, in-context learning and hallucination, the modern block, mixture of experts, encoder and decoder families, GPT, BERT) | 7 |
+  | 2 Tokenization & Vocabulary (training BPE, byte-level BPE, WordPiece and Unigram, vocabularies and special tokens, effects on numbers, languages and code) | 5 |
+  | 3 Context Windows, Positions & Attention (budgets and costs, long-context tests, RoPE, extending the context, attention variants, induction heads and attention sinks) | 6 |
+  | 4 Pretraining & Instruction Tuning (data, scaling laws, from base model to assistant, chat data and masks, measuring the effect) | 5 |
+  | 5 RLHF, DPO, Parameters & Model Choice (reward models, policy gradients and PPO, DPO, GRPO and reward hacking, counting parameters, memory and speed, licences, choosing a model) | 8 |
+
+- Five module exams and the **Stage 6 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: your own tokenizer, a model selection report, and a tiny assistant from raw text to DPO. These run locally.
+- No new browser packages: everything runnable uses NumPy and the standard library.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-6-AUDIT.md`](docs/STAGE-6-AUDIT.md); the plan is in [`docs/STAGE-6-PLAN.md`](docs/STAGE-6-PLAN.md).
+
+## Current content: Level 7 complete
+
+- **All 5 modules of Level 7: 31 lessons**, same 11-part structure, building software on top of language models. SDK code (`openai`, `anthropic`, `google-genai`, `fastapi`) is reading material (`norun`); every runnable example and exercise uses fake providers in plain Python, so no key, no account and no money is needed.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Model Providers & Their APIs (anatomy of a call, OpenAI, Anthropic, Gemini, open-weight servers, one client for all) | 6 |
+  | 2 Authentication & Streaming (keys and secrets, proxies and short-lived tokens, server-sent events, assembling a stream, cancellation, just-enough FastAPI) | 6 |
+  | 3 Structured Outputs, Tools & Multimodal (JSON Schema, constrained decoding, validation and confidence, tools, the tool loop, approval, images, documents and audio) | 8 |
+  | 4 Errors, Retries & Rate Limits (classifying errors, backoff and deadlines, idempotency, how limits work, client-side scheduling) | 5 |
+  | 5 Cost, Routing & Fallbacks (token usage, prompt caching, budgets and batches, circuit breakers, routing, a tested gateway) | 6 |
+
+- Five module exams and the **Stage 7 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a streaming chat service, document extraction with checks, and your own LLM gateway. These run locally.
+- Model names, prices and limits are dated December 2026. Check the providers' pages before you rely on them.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-7-AUDIT.md`](docs/STAGE-7-AUDIT.md); the plan is in [`docs/STAGE-7-PLAN.md`](docs/STAGE-7-PLAN.md); the handover for Stages 8–23 is [`docs/HANDOVER-Stages-8-to-23.md`](docs/HANDOVER-Stages-8-to-23.md).
+
+## Current content: Level 8 complete
+
+- **All 5 modules of Level 8: 29 lessons**, same 11-part structure, deciding what a model gets to read and proving that the decision was good. No model runs in the browser: you build the engineering around it (renderers, budget planners, search, registries, graders, statistics). Where a model is needed, a small simulated one with stated rules is used.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Instructions, Examples & Reasoning (roles and priority, clear instructions, few-shot formats and selection, room to think, votes and chains) | 6 |
+  | 2 Structured Prompts & Templates (tags and escaping, output contracts, rendering, composition, tests) | 5 |
+  | 3 Managing the Context Window (budgets, long conversations, clearing, compaction, BM25, packing, just-in-time context) | 7 |
+  | 4 Prompt Versions & Injection Defense (registry, releases, attack paths, marking and screening, privileges and data flow) | 5 |
+  | 5 Context Engineering & Prompt Evaluation (assembly, memory, test sets, graders, statistics, improving without overfitting) | 6 |
+
+- Five module exams and the **Stage 8 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a prompt library with tests, an assistant that doesn't forget, and a prompt release pipeline. These run locally.
+- Provider features are dated December 2026. Check the providers' pages before you rely on them.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-8-AUDIT.md`](docs/STAGE-8-AUDIT.md); the plan is in [`docs/STAGE-8-PLAN.md`](docs/STAGE-8-PLAN.md); the handover for Stages 9–23 is [`docs/HANDOVER-Stages-9-to-23.md`](docs/HANDOVER-Stages-9-to-23.md).
+
+## Current content: Level 9 complete
+
+- **All 5 modules of Level 9: 28 lessons**, same 11-part structure, from the first vector to a search service with access rights. No embedding model and no database runs in the browser: you build the mechanisms in NumPy and Python (indexes, compression, graphs, segments, filters, fusion), with simulated vectors where needed. Code for the real libraries is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Embeddings & Embedding Models (what vectors capture, dense and sparse, pairs and prefixes, choosing a model, batches and versions) | 5 |
+  | 2 Similarity & Semantic Search (metrics, thresholds, hubs, exact search, evaluation) | 5 |
+  | 3 Vector Indexes & Nearest Neighbors (recall against speed, IVF, int8 and bits, product quantisation, LSH, HNSW, tuning) | 7 |
+  | 4 Vector Databases (logs and segments, Pinecone, Qdrant, Weaviate, Milvus, Chroma, choosing one including pgvector) | 7 |
+  | 5 Metadata Filtering & Hybrid Search (filter strategies, access rights, rank fusion, score fusion) | 4 |
+
+- Five module exams and the **Stage 9 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: an embedding model bake-off, your own vector index, and a search service with filters and hybrid ranking. These run locally.
+- Product defaults and limits are dated December 2026. Check the providers' pages before you rely on them.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-9-AUDIT.md`](docs/STAGE-9-AUDIT.md); the plan is in [`docs/STAGE-9-PLAN.md`](docs/STAGE-9-PLAN.md); the handover for Stages 10–23 is [`docs/HANDOVER-Stages-10-to-23.md`](docs/HANDOVER-Stages-10-to-23.md).
+
+## Current content: Level 10 complete
+
+- **All 5 modules of Level 10: 28 lessons**, same 11-part structure, from a folder of documents to answers with checked sources and an evaluation report. No language model, embedding model or reranker runs in the browser: you build the mechanisms in Python and NumPy, with rules or simulations in place of a model where needed. Code for the real libraries is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Documents & Answers (when RAG helps, sources and honest refusals, keeping a collection up to date, page layout, tables) | 5 |
+  | 2 Chunks & Storage (sizes, structure and meaning, overlap, what to embed, records and versions) | 5 |
+  | 3 Questions & Retrieval (follow-ups, decomposition, choosing hits, cross-encoder and language-model reranking, hybrid retrieval) | 6 |
+  | 4 Advanced Retrieval (contextual, parent-child, multi-query, Graph RAG, agentic and corrective RAG) | 7 |
+  | 5 Evaluation & Optimization (evidence, faithful answers, test sets, time and cost, controlled improvement) | 5 |
+
+- Five module exams and the **Stage 10 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: documents to chunks, a retrieval laboratory, and a RAG system with an evaluation report. These run locally.
+- Product facts and published figures are dated December 2026. Check the providers' pages before you rely on them.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-10-AUDIT.md`](docs/STAGE-10-AUDIT.md); the plan is in [`docs/STAGE-10-PLAN.md`](docs/STAGE-10-PLAN.md); the handover for Stages 11–23 is [`docs/HANDOVER-Stages-11-to-23.md`](docs/HANDOVER-Stages-11-to-23.md).
+
+## Current content: Level 11 complete
+
+- **All 5 modules of Level 11: 26 lessons**, same 11-part structure, from a single tool loop to agents that plan, survive crashes, work with others and with people, and can be measured and defended. No language model runs in the browser: scripts and rules take its place, and the lessons say so. The loop, the state, the scheduler and the permissions around it are real. Code for the real libraries (Anthropic SDK, MCP) is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Agents & Planning (when an agent is worth it, its parts, instructions, ReAct, plans) | 5 |
+  | 2 Tools & Execution (toolsets, MCP, the execution pipeline, code and sandboxes) | 4 |
+  | 3 Memory, State & Workflows (working and long-term memory, events and reducers, checkpoints, patterns, graphs) | 6 |
+  | 4 Agents, Teams & People (improving one agent, lead and helpers, handoffs, approvals, self-correction) | 5 |
+  | 5 Reliable, Measured, Secure (long runs, compensation, outcomes and paths, repeated runs, threats, permissions) | 6 |
+
+- Five module exams and the **Stage 11 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: an agent runtime, an MCP server, and a working agent with a safety and reliability report. These run locally.
+- Product facts and published figures are dated December 2026. Check the providers' pages before you rely on them.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-11-AUDIT.md`](docs/STAGE-11-AUDIT.md); the plan is in [`docs/STAGE-11-PLAN.md`](docs/STAGE-11-PLAN.md); the handover for Stages 12–23 is [`docs/HANDOVER-Stages-12-to-23.md`](docs/HANDOVER-Stages-12-to-23.md).
+
 ## Folder layout
 
 ```
@@ -97,12 +239,36 @@ content-src/            the lesson sources: edit these
   projects.yaml         Stage 1 projects (stage defaults to 1)
   projects-stage2.yaml  Stage 2 projects (projects-stageN.yaml for later stages)
   projects-stage3.yaml  Stage 3 projects
+  projects-stage4.yaml  Stage 4 projects
+  projects-stage5.yaml  Stage 5 projects
+  projects-stage6.yaml  Stage 6 projects
+  projects-stage7.yaml  Stage 7 projects
+  projects-stage8.yaml  Stage 8 projects
+  projects-stage9.yaml  Stage 9 projects
+  projects-stage10.yaml Stage 10 projects
+  projects-stage11.yaml Stage 11 projects
   stage1/m01/*.md       one file per lesson, plus exam.md (m01 … m12)
   stage1/final-exam.md  the Stage 1 final exam
   stage2/s02-m01/*.md   Stage 2 lessons (s02-m01 … s02-m05), each module with exam.md
   stage2/final-exam.md  the Stage 2 final exam (id stage2-final)
   stage3/s03-m01/*.md   Stage 3 lessons (s03-m01 … s03-m07), each module with exam.md
   stage3/final-exam.md  the Stage 3 final exam (id stage3-final)
+  stage4/s04-m01/*.md   Stage 4 lessons (s04-m01 … s04-m05), each module with exam.md
+  stage4/final-exam.md  the Stage 4 final exam (id stage4-final)
+  stage5/s05-m01/*.md   Stage 5 lessons (s05-m01 … s05-m05), each module with exam.md
+  stage5/final-exam.md  the Stage 5 final exam (id stage5-final)
+  stage6/s06-m01/*.md   Stage 6 lessons (s06-m01 … s06-m05), each module with exam.md
+  stage6/final-exam.md  the Stage 6 final exam (id stage6-final)
+  stage7/s07-m01/*.md   Stage 7 lessons (s07-m01 … s07-m05), each module with exam.md
+  stage7/final-exam.md  the Stage 7 final exam (id stage7-final)
+  stage8/s08-m01/*.md   Stage 8 lessons (s08-m01 … s08-m05), each module with exam.md
+  stage8/final-exam.md  the Stage 8 final exam (id stage8-final)
+  stage9/s09-m01/*.md   Stage 9 lessons (s09-m01 … s09-m05), each module with exam.md
+  stage9/final-exam.md  the Stage 9 final exam (id stage9-final)
+  stage10/s10-m01/*.md  Stage 10 lessons (s10-m01 … s10-m05), each module with exam.md
+  stage10/final-exam.md the Stage 10 final exam (id stage10-final)
+  stage11/s11-m01/*.md  Stage 11 lessons (s11-m01 … s11-m05), each module with exam.md
+  stage11/final-exam.md the Stage 11 final exam (id stage11-final)
 docs/                   audits, plans, coverage matrices and the handover
 tools/build.py          compiles content-src → data (data/curriculum.js, data/stageN/*.js)
 tools/verify_content.py runs every code example and checks every exercise (solution passes, bare starter fails)

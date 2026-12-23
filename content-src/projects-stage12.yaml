@@ -1,0 +1,198 @@
+projects:
+- id: s12-p1
+  label: Project 1
+  title: One Application, Three Ways
+  tagline: Build the same small application with your own code and with two frameworks, and compare them with numbers instead of opinions.
+  after:
+  - s12-m03
+  overview: |
+    Take an application you know well: questions about a document collection (Stage 10), or an agent
+    with five tools (Stage 11). Build it three times: once with your own code, and once each with
+    two frameworks from this stage. Choose two that differ clearly, for example LangGraph and
+    Pydantic AI, or LlamaIndex and Haystack.
+
+    All three versions pass the **same tests** and answer the **same questions**. Only then can you
+    compare what they cost: lines of code, requests to the model, tokens, time, and hours of your
+    own work.
+
+    **Why this project:** most opinions on frameworks come from first impressions. After this
+    project you have your own, with evidence.
+
+    :::info Concepts you will use
+    Modules 1 to 3: the central idea of each framework. Stage 7: fakes and recordings.
+    Stage 8: test sets and paired comparisons. Stage 11: your runtime from `s11-p1` is a good
+    first version.
+    :::
+
+    ### Suggested structure
+    ```text
+    three-ways/
+    ├── app/
+    │   ├── port.py            # the interface all versions fulfil
+    │   ├── own/
+    │   ├── first_framework/
+    │   └── second_framework/
+    ├── contract/              # one set of tests for all versions
+    ├── evaluation/
+    │   ├── questions.jsonl
+    │   └── compare.py         # one command for all numbers
+    ├── recorder.py            # counts requests and tokens on the way to the model
+    └── COMPARISON.md
+    ```
+  requirements:
+  - Define one interface that contains no type from any framework, and let all three versions fulfil it.
+  - Run the same contract tests against all versions, including error cases, limits and an unavailable model.
+  - Record every request to the model outside the frameworks, so that hidden calls and hidden prompts are visible.
+  - Compare quality on at least 40 questions, with paired differences and intervals.
+  - Pin all versions exactly, and note the date.
+  milestones:
+  - id: m1
+    title: Interface and own version
+    detail: The port, contract tests with a scripted model, and the version without a framework.
+  - id: m2
+    title: First framework
+    detail: All contract tests pass; the recorder shows what is really sent.
+  - id: m3
+    title: Second framework
+    detail: The same tests, unchanged, and a list of everything that had to be worked around.
+  - id: m4
+    title: Comparison
+    detail: Quality, requests, tokens, time, code and effort in one table, and a recommendation.
+  acceptance:
+  - The contract tests are identical for all three versions, and all pass.
+  - For one question, the complete text sent to the model is documented for each version.
+  - Switching the version is one setting, and nothing outside `app/` imports a framework.
+  review:
+  - The comparison names at least two points in which the version you didn't expect was better.
+  - Another person can follow the recommendation from the numbers alone.
+  - It's stated for which kind of application the recommendation would be different.
+
+- id: s12-p2
+  label: Project 2
+  title: A Workflow That Survives Everything
+  tagline: Build a workflow that runs every night, waits for people, survives crashes and code changes, and never does anything twice.
+  after:
+  - s12-m05
+  overview: |
+    Build a workflow that prepares something every night: a summary of new documents, a quality
+    report, or a check of supplier prices. It loads the data of **one interval**, processes the
+    parts at the same time, asks a language model, waits for an approval if something looks odd,
+    and publishes the result.
+
+    Use a scheduler (Airflow, Dagster or Prefect), a durable engine (Temporal or similar), or
+    LangGraph with a persistent checkpointer. All of them run locally and free of charge.
+
+    **Why this project:** a demo runs once, on good data, while you watch. A real workflow runs 300
+    times, and on some nights everything goes wrong.
+
+    :::info Concepts you will use
+    Module 5: intervals, backfills, trigger rules, replay, versions. Module 1: threads and
+    interrupts. Stage 11: compensation. Stage 7: idempotency and budgets.
+    :::
+
+    ### Suggested structure
+    ```text
+    nightly/
+    ├── workflow/
+    │   ├── definition.py      # order, branches, waiting: no side effects
+    │   ├── steps.py           # everything that touches the outside world
+    │   └── approvals.py
+    ├── tests/
+    │   ├── test_replay.py     # old histories against new code
+    │   └── test_crash.py      # stop after every step
+    ├── RUNBOOK.md             # what to do when it fails at night
+    └── Makefile
+    ```
+  requirements:
+  - Let every run work on a named interval, never on "now", and write its result so that repeating it replaces it.
+  - Keep a budget per run, and one place that decides on repeating requests to the model.
+  - Wait for approvals without a running process, with a deadline and a defined answer when it passes.
+  - Let a failed part be repeated alone, without repeating the finished ones.
+  - Test new code against stored histories of old runs before it's released.
+  milestones:
+  - id: m1
+    title: One night
+    detail: A run for a fixed interval with a scripted model, repeatable without duplicates.
+  - id: m2
+    title: Many nights
+    detail: Schedule, backfill over 30 intervals with limited parallelism, a failed part repeated alone.
+  - id: m3
+    title: Waiting and crashing
+    detail: Approval with a deadline, and a stop after every single step as a test.
+  - id: m4
+    title: Change while running
+    detail: A new version is released while old runs are waiting, and a runbook for the night.
+  acceptance:
+  - Running the same interval three times gives the same result as running it once.
+  - After a stop at any point, the continued run ends like an uninterrupted one, without a repeated action outside.
+  - A waiting run from the old version finishes correctly after the release of the new one.
+  review:
+  - Someone else resolved a prepared failure with the runbook alone.
+  - The cost of a backfill was estimated before it was started, and compared afterwards.
+  - It's explained which guarantees come from the engine, and which from your own code.
+
+- id: s12-final
+  label: Final Project
+  title: A Framework Decision That Holds
+  tagline: Choose the framework for a real product, build its riskiest part, and prove that you could leave it again.
+  after:
+  - s12-m05
+  overview: |
+    Imagine a team that will work on a product with language models for two years. Which framework
+    should it use, if any? Answer this for a concrete product: your own idea, or the assistant from
+    the earlier stages.
+
+    You deliver three things: a **decision document**, a **working slice** of the product that
+    contains the most difficult requirement, and a **proof of exit**: one component moved out of the
+    framework, while all tests still pass.
+
+    :::info Concepts you will use
+    Everything in this stage. Stage 11: state, approvals, evaluation with repeated runs.
+    Stage 10: retrieval. Stage 8: comparisons with intervals.
+    :::
+
+    ### Suggested structure
+    ```text
+    decision/
+    ├── DECISION.md            # context, options, evidence, decision, exit
+    ├── product/
+    │   ├── core/              # rules of the product, without a framework
+    │   ├── ports/
+    │   └── adapters/          # the only place with framework imports
+    ├── spikes/                # small trials, one question each
+    ├── contract/
+    └── evaluation/
+    ```
+  requirements:
+  - Collect the requirements first, separate those that must be met from the wishes, and fix the weights before looking at candidates.
+  - Try out the most difficult requirement with at least two candidates, in at most one day each.
+  - Inspect the complete requests of each candidate, and list hidden prompts, calls, retries and telemetry.
+  - Check state of maintenance, licence, dependencies and update history, with dates and sources.
+  - Build the slice with the framework only in adapters, and enforce this with a test.
+  - Replace one component with your own code or another framework, and document the effort.
+  milestones:
+  - id: m1
+    title: Requirements and candidates
+    detail: Requirements with weights, at least four options including "no framework", first exclusions.
+  - id: m2
+    title: Trials
+    detail: One small trial per open question, with a result in numbers.
+  - id: m3
+    title: Slice
+    detail: The riskiest path from input to answer, with tests, budgets, and errors that are handled.
+  - id: m4
+    title: Exit
+    detail: One component replaced, effort measured, contract tests unchanged.
+  - id: m5
+    title: Decision
+    detail: The document, including the conditions under which it should be made again.
+  acceptance:
+  - A test fails as soon as a file outside `adapters/` imports the framework.
+  - The slice passes its evaluation in repeated runs, with intervals.
+  - After the exchange of the component, the same contract tests pass without changes.
+  - The decision holds if the weights are varied moderately, or the document says where it changes.
+  review:
+  - Someone who prefers another framework finds their arguments represented fairly.
+  - The document states what would have been different without a framework.
+  - All facts about versions and maintenance have a date and a source.
+  - The person reviewing could explain the most important hidden behaviour of the chosen framework.

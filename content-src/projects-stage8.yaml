@@ -1,0 +1,171 @@
+projects:
+- id: s08-p1
+  label: Project 1
+  title: A Prompt Library with Tests
+  tagline: Turn three real prompts into typed templates with output contracts, versions and a test suite that runs without a model.
+  after:
+  - s08-m02
+  overview: |
+    Choose three tasks you would really use, for example sorting support messages, extracting
+    dates from notes and rewriting text for a given audience. Build a small Python package that
+    renders their prompts from templates, parses the answers strictly and tests everything that
+    can be tested without calling a model.
+
+    Then run the three prompts against one model of your choice (hosted, or an open-weight model
+    on your own computer) with 15 inputs each, and compare a zero-shot version with a few-shot
+    version.
+
+    **Why this project:** in most teams prompts start as strings scattered through the code. The
+    first step to quality is putting them in one place where they can be read, reviewed and tested.
+
+    :::info Concepts you will use
+    Module 1: roles, instructions, examples, reasoning. Module 2: tags, escaping, output
+    contracts, templates and snapshot tests. Stage 7: a provider-neutral client. Stage 1: pytest.
+    :::
+
+    ### Suggested structure
+    ```text
+    promptlib/
+    ├── prompts/
+    │   ├── triage.yaml        # template, variables, examples, settings
+    │   ├── extract_dates.yaml
+    │   └── rewrite.yaml
+    ├── promptlib/
+    │   ├── render.py          # typed variables, escaping, sections
+    │   ├── contracts.py       # parsers for the outputs
+    │   └── client.py          # fake and real model behind one interface
+    ├── tests/
+    └── README.md
+    ```
+  requirements:
+  - Store each prompt outside the Python code, with its declared variables, examples and model settings.
+  - Refuse to render when a variable is missing, unknown or of the wrong type.
+  - Escape all variable text, so that no input can close a tag of the template.
+  - Give each prompt an output contract with a strict parser that distinguishes "no answer possible" from "invalid answer".
+  - Test rendering with snapshots and with hostile inputs (tags, braces, very long text, empty text).
+  - Compare zero-shot and few-shot versions on the same 15 inputs per task, with the results in a table.
+  milestones:
+  - id: m1
+    title: Templates and renderer
+    detail: Three prompt files, typed variables, escaping and error messages.
+  - id: m2
+    title: Contracts and tests
+    detail: Parsers, snapshot tests and hostile inputs, all without a model.
+  - id: m3
+    title: Real answers
+    detail: One model, 45 recorded answers and a comparison of both versions.
+  acceptance:
+  - The test suite runs offline and fails if any prompt file changes without an updated snapshot.
+  - A variable containing every tag of the template leaves the structure of the rendered prompt unchanged.
+  - No invalid answer is passed on as if it were valid.
+  review:
+  - Each instruction in the prompts can be linked to a requirement or to an observed failure.
+  - Examples are varied, follow one format and don't repeat test inputs.
+  - The README shows at least three failures and what was changed because of them.
+
+- id: s08-p2
+  label: Project 2
+  title: An Assistant That Doesn't Forget
+  tagline: Build a context manager for long conversations, compare three compression strategies, and measure what each of them loses.
+  after:
+  - s08-m03
+  overview: |
+    Write a context manager that sits between a chat interface and a model. It knows the token
+    budget, decides which messages, documents and tool results go into each request, and
+    compresses the rest.
+
+    Create at least five long conversations (30 turns or more) in which important facts are
+    mentioned early and needed late. Because you planted the facts, you can measure exactly how
+    many survive each strategy.
+
+    **Why this project:** long-running assistants and agents fail quietly. They don't crash, they
+    forget. Few developers measure it.
+
+    :::info Concepts you will use
+    Module 3: budgets, histories, clearing, compaction, BM25, packing, fetching on demand.
+    Stage 6: context limits and needle tests. Stage 7: token usage and prompt caching.
+    :::
+  requirements:
+  - Compute the budget from the window, the reserved output and the fixed parts, and never send a request that exceeds it.
+  - Implement at least three strategies, for example keep the last turns, clear old tool results, and a structured summary with recent turns.
+  - Never separate a tool call from its result, and never start the history with an assistant message.
+  - Select passages from at least 30 documents with your own ranking function, within the same budget.
+  - Report for each strategy the share of planted facts that can still be answered, the input tokens in total, and the share of tokens read from a cache.
+  - Log for each request what was included, what was left out and why.
+  milestones:
+  - id: m1
+    title: Budget and history
+    detail: Token counting, protected parts and a valid sliding window.
+  - id: m2
+    title: Compression
+    detail: Clearing and summaries, with planted facts as the measuring instrument.
+  - id: m3
+    title: Selection
+    detail: Ranking, packing and source labels for documents.
+  - id: m4
+    title: Comparison
+    detail: A table of recall, tokens and cache share for all strategies.
+  acceptance:
+  - A property test with random conversations finds no request over budget and no broken tool pair.
+  - The report names at least two facts that each strategy lost, and explains why.
+  - The full comparison can be repeated from recorded responses.
+  review:
+  - Corrections by the user replace the old fact in the summary instead of standing next to it.
+  - The recommendation depends on numbers from the comparison.
+  - The inclusion log is good enough to explain one surprising answer.
+
+- id: s08-final
+  label: Final Project
+  title: A Prompt Release Pipeline
+  tagline: Take one LLM feature from a first draft to a release with a versioned prompt, a test set, trustworthy graders, an injection test suite and a statistical gate.
+  after:
+  - s08-m05
+  overview: |
+    The capstone of Level 8. Choose one feature that reads text from outside, such as answering
+    questions about e-mails or summarising web pages. Build the whole process around its prompt:
+    versions, evaluation, comparison, release and rollback.
+
+    You will improve the prompt in at least four rounds. Only changes that pass the gate are
+    released. In the end you measure the final version once on a test set that you never looked at
+    before.
+
+    **Why this project:** writing a good prompt once is easy to admire and hard to repeat. A
+    process that shows which change helped, and stops the ones that don't, is what makes you
+    useful in a team.
+
+    :::info Concepts you will use
+    All five modules. Stage 2: confidence intervals and hypothesis tests. Stage 7: structured
+    outputs, tools with approval, cost tracking.
+    :::
+  requirements:
+  - Describe success in measurable criteria before writing the first prompt, including one criterion for cost or latency.
+  - Build a test set of at least 80 cases from realistic inputs, divided into development and held-out parts, with groups kept together.
+  - Use code-based graders wherever possible, and validate any model-based judge against at least 40 labels of your own.
+  - Store prompt, examples, model name and settings as one immutable version with an identifier derived from the content.
+  - Compare versions on the same cases with a paired test and an interval, and define the release rule before looking at results.
+  - Write at least 20 injection tests that check actions and data flow, not only the wording of answers.
+  - Show a rollback that needs no code deployment.
+  milestones:
+  - id: m1
+    title: Criteria and test set
+    detail: Success criteria, cases, labels and the split.
+  - id: m2
+    title: Versions and graders
+    detail: Registry, code graders, a judge with measured agreement.
+  - id: m3
+    title: Four rounds
+    detail: Error analysis, one change per round, gate decision and log.
+  - id: m4
+    title: Attack and defend
+    detail: Injection suite, privilege limits and results before and after.
+  - id: m5
+    title: Final measurement
+    detail: One run on held-out cases, and a release report.
+  acceptance:
+  - Every reported result names the prompt version, model, test-set version and date.
+  - The gate rejects a deliberately worse prompt and a deliberately tiny, insignificant improvement.
+  - With the model replaced by a fake that obeys every injected instruction, no forbidden action is executed.
+  review:
+  - The held-out result is reported even if it's worse than the development result, with an explanation.
+  - At least one rejected change is documented with its numbers.
+  - The report separates what the prompt prevents from what the architecture prevents.

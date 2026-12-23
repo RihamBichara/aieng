@@ -155,9 +155,12 @@
     const unitsDone = lessonsDone + ms.filter((s) => s.examPassed).length + (hasFinal && finalPassed ? 1 : 0) + projDone;
     return { lessonsTotal, lessonsDone, modulesComplete, modulesTotal: modules.length, finalPassed, hasFinal, projDone, projTotal: projects.length, complete, pct: units ? Math.round((unitsDone / units) * 100) : 0 };
   }
-  /* ---- unlocking: stage N opens when stage N-1 is complete (or when "Preview locked stages" is on) */
+  /* ---- unlocking. ALL_STAGES_OPEN = true: every implemented stage and its final exam is open in any order.
+     Completion (and the progress counters) still follow the rules: all lessons, module exams, the final exam and projects.
+     Set it to false to go back to sequential unlocking (stage N opens when stage N-1 is complete, or with "Preview locked stages"). */
+  const ALL_STAGES_OPEN = true;
   function previewOn() { try { return localStorage.getItem(PREVIEW_KEY) === '1'; } catch (e) { return false; } }
-  function earnedUnlock(n) { return n === 1 || (!!ST[n - 1] && stageStats(n - 1).complete); }
+  function earnedUnlock(n) { return n === 1 || (ALL_STAGES_OPEN ? !!ST[n] : (!!ST[n - 1] && stageStats(n - 1).complete)); }
   function stageUnlocked(n) { return !!ST[n] && (earnedUnlock(n) || previewOn()); }
   function currentStage() {
     // the learner's stage: the first implemented stage that is unlocked by progress and not yet complete
@@ -345,7 +348,7 @@
       ${link('#/settings', '⚙️ Settings & Backup', view === 'settings')}
     </div>`;
     if (!stageUnlocked(n)) {
-      html += `<div class="nav-group"><div class="nav-label">${n} · ${esc(st.S.title)}</div><div class="small muted" style="padding:4px 12px">🔒 Locked until Stage ${n - 1} is complete. Turn on “Preview locked stages” in Settings to look inside.</div></div>`;
+      html += `<div class="nav-group"><div class="nav-label">${n} · ${esc(st.S.title)}</div><div class="small muted" style="padding:4px 12px">${ALL_STAGES_OPEN ? '⏳ Lessons for this stage are being written.' : `🔒 Locked until Stage ${n - 1} is complete. Turn on “Preview locked stages” in Settings to look inside.`}</div></div>`;
       sb.innerHTML = html;
       return;
     }
@@ -414,13 +417,13 @@
       const cur = k === curN;
       const done = !!ST[k] && ss.complete;
       const earned = !!ST[k] && earnedUnlock(k);
-      const locked = !earned && !done;
+      const locked = !earned && !done && !(ALL_STAGES_OPEN && !ST[k]);   // with all stages open, only "Lessons coming" marks unwritten stages
       const peek = locked && stageUnlocked(k);
       return `<li class="${done ? 'rm-done' : cur ? 'rm-current' : locked ? 'rm-locked' : ''}"><span class="rm-node">${done ? '✓' : locked ? '🔒' : k}</span>
         <div class="rm-body"><div class="rm-title">Stage ${k}: ${esc(rs.title)} ${done ? '<span class="badge ok">Complete</span>' : cur ? '<span class="badge accent">Current stage</span>' : locked ? `<span class="badge">${peek ? 'Locked · preview on' : 'Locked'}</span>` : ''}${ST[k] ? '' : ' <span class="badge">Lessons coming</span>'}</div>
         <div class="rm-sum">${esc(rs.summary)}</div>
         ${(cur || done || (earned && ST[k])) ? `<div style="margin-top:8px;max-width:360px">${bar(ss.pct, done)}</div><div class="small muted" style="margin-top:4px"><a href="#/stage/${k}">Open Stage ${k} →</a></div>` : ''}
-        ${locked && k === curN + 1 ? `<div class="small muted" style="margin-top:4px">Unlocks when Stage ${curN} requirements are met: all lessons and module exams, the final exam and all projects.</div>` : ''}
+        ${locked && k === curN + 1 && !ALL_STAGES_OPEN ? `<div class="small muted" style="margin-top:4px">Unlocks when Stage ${curN} requirements are met: all lessons and module exams, the final exam and all projects.</div>` : ''}
         ${!(cur || done || (earned && ST[k])) ? `<div class="small" style="margin-top:4px"><a href="#/stage/${k}">See what this stage covers →</a></div>` : ''}
         </div></li>`;
     }).join('')}</ol>`;
@@ -448,7 +451,7 @@
       <div style="margin:10px 0 14px">${bar(ss.pct, ss.complete)}</div>
       <div class="small muted" style="margin-bottom:6px">Completion requirements (a passing exam score alone is not mastery):</div>
       ${reqs.map(([met, t]) => `<div class="req ${met ? 'met' : ''}"><span class="ic">${met ? '✓' : ''}</span>${esc(t)}</div>`).join('')}
-      ${ss.complete ? `<p><b>Stage ${n} is complete.${ST[n + 1] ? ` Stage ${n + 1} is now unlocked.` : ''}</b></p>` : ''}</div>`;
+      ${ss.complete ? `<p><b>Stage ${n} is complete.${ST[n + 1] && !ALL_STAGES_OPEN ? ` Stage ${n + 1} is now unlocked.` : ''}</b></p>` : ''}</div>`;
     if (topics.length) {
       topics.forEach((t, i) => {
         const kids = t.children && t.children.length ? t.children : [t];
@@ -463,7 +466,7 @@
     }
     if (projects.length) html += `<div class="part-title">${topics.length || modules.length ? 'Cumulative Projects' : 'Projects'}</div><div class="grid grid-2">${projects.map(projectCard).join('')}</div>`;
     if (ss.hasFinal) html += `<div class="part-title">Stage assessment</div>
-      <a class="card mod-card" href="${n === 1 ? '#/final-exam' : '#/final-exam/' + n}"><div class="mc-top"><span class="eyebrow" style="margin:0">Final</span>${ss.finalPassed ? '<span class="badge ok">Passed</span>' : '<span class="badge">Locked until all module exams are passed</span>'}</div><div class="mc-title">${esc(finalTitle(n))}</div><div class="small muted">${esc(S.finalSummary || (n === 1 ? 'Python, data structures and algorithms, Git, the command line, HTTP and APIs, software design, and practical coding.' : 'Everything in this stage: concepts, code reading, debugging and integrative coding challenges.'))}</div></a>`;
+      <a class="card mod-card" href="${n === 1 ? '#/final-exam' : '#/final-exam/' + n}"><div class="mc-top"><span class="eyebrow" style="margin:0">Final</span>${ss.finalPassed ? '<span class="badge ok">Passed</span>' : ALL_STAGES_OPEN ? (S.finalExamReady ? '<span class="badge">Open</span>' : '<span class="badge">Coming soon</span>') : '<span class="badge">Locked until all module exams are passed</span>'}</div><div class="mc-title">${esc(finalTitle(n))}</div><div class="small muted">${esc(S.finalSummary || (n === 1 ? 'Python, data structures and algorithms, Git, the command line, HTTP and APIs, software design, and practical coding.' : 'Everything in this stage: concepts, code reading, debugging and integrative coding challenges.'))}</div></a>`;
     render(html, true);
   }
   const finalTitle = (n) => `Stage ${n} Comprehensive Examination`;
@@ -921,11 +924,11 @@
     const allDone = ss.modulesComplete === st.modules.length;
     const crumbs = `<a href="#/">Dashboard</a> / <a href="#/stage/${n}">Stage ${n}</a> / Final exam`;
     // with "Preview locked stages" on, the final exam opens even before the module exams are passed (for checking content)
-    if (!S.finalExamReady || !(allDone || previewOn())) {
+    if (!S.finalExamReady || !(allDone || previewOn() || ALL_STAGES_OPEN)) {
       const desc = S.finalDescription || (n === 1 ? 'The final exam combines everything in Stage 1: conceptual questions, Python code interpretation, debugging tasks, data structures and algorithms problems, Git and command-line exercises, HTTP and API scenarios, software design questions and practical coding assignments.' : `The final exam combines everything in Stage ${n}: conceptual questions, code reading, debugging tasks and integrative coding challenges.`);
       render(`<div class="crumbs">${crumbs}</div><div class="eyebrow">Stage assessment</div><h1>${esc(finalTitle(n))}</h1>
         <p>${esc(desc)}</p>
-        <div class="lock-note">🔒 ${allDone ? 'The final exam is being written and will be published with the last content batch.' : `Locked until every lesson is complete and all ${st.modules.length} module exams are passed (${ss.modulesComplete}/${st.modules.length} done).`}</div>
+        <div class="lock-note">🔒 ${allDone || ALL_STAGES_OPEN ? 'The final exam is being written and will be published with the last content batch.' : `Locked until every lesson is complete and all ${st.modules.length} module exams are passed (${ss.modulesComplete}/${st.modules.length} done).`}</div>
         <p class="muted small">Passing the exam is necessary but not sufficient: the projects must also be completed and reviewed against their acceptance criteria before Stage ${n} counts as complete.</p>`);
       return;
     }
@@ -1069,8 +1072,8 @@
       <div class="card"><h3 style="margin-top:0">Your progress</h3><p class="muted">Progress is saved automatically in this browser (local storage). It survives restarts, but clearing browser data or switching browsers or computers will not carry it over. Export a backup now and then.</p>
       <div class="btn-row"><button class="btn primary" data-a="export">⬇ Export progress (.json)</button><label class="btn">⬆ Import progress<input type="file" accept="application/json,.json" hidden data-a="import"></label><button class="btn" data-a="reset" style="color:var(--bad)">Reset all progress</button></div>
       <p class="small muted">Started ${fmtDate(P.created)}. Includes quiz attempts, exercise completion, mistakes, exam results and project milestones. Your exercise code is stored separately and is included in the export.</p></div>
-      <div class="card"><h3 style="margin-top:0">Preview locked stages</h3><p class="muted">Opens every implemented stage even before the previous one is complete, so you can look at upcoming content. Unlocking for real still follows the completion rules, and the stage progress counters are not affected.</p>
-      <label class="done-toggle"><input type="checkbox" data-a="preview" ${previewOn() ? 'checked' : ''}> Preview locked stages</label></div>
+      ${ALL_STAGES_OPEN ? `<div class="card"><h3 style="margin-top:0">All stages are open</h3><p class="muted">Every stage whose lessons are published, and its final exam, can be opened in any order. A stage still counts as complete only when all its lessons and module exams, its final exam and all its projects are done, and the progress counters work exactly as before.</p></div>` : `<div class="card"><h3 style="margin-top:0">Preview locked stages</h3><p class="muted">Opens every implemented stage even before the previous one is complete, so you can look at upcoming content. Unlocking for real still follows the completion rules, and the stage progress counters are not affected.</p>
+      <label class="done-toggle"><input type="checkbox" data-a="preview" ${previewOn() ? 'checked' : ''}> Preview locked stages</label></div>`}
       <div class="card"><h3 style="margin-top:0">Running Python</h3><p class="muted">Runnable examples and exercises execute in your browser with Pyodide (CPython compiled to WebAssembly), loaded on first use from cdn.jsdelivr.net. This needs an internet connection the first time. Everything else in the academy works offline.</p>
       <div class="btn-row"><button class="btn" data-a="warm">Load Python now</button><span class="small muted" id="warmStatus"></span></div></div>`);
     main.addEventListener('change', (e) => {
@@ -1148,10 +1151,12 @@
       tree = `<h2>What this stage covers</h2><div class="card"><ol class="topic-tree">${st.topics.map((t) => `<li><b>${esc(t.title)}</b>${(t.children || []).length ? `<ul>${t.children.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol></div>`;
     }
     const prev = st.id - 1;
-    const note = impl
+    const note = ALL_STAGES_OPEN
+      ? '⏳ Lessons for this stage are being written.'
+      : impl
       ? `🔒 Locked. Complete Stage ${prev} first: all lessons and module exams, the final exam and all projects.`
       : `🔒 Locked. Complete Stage ${prev} first. Lessons for this stage are being written.`;
-    render(`<div class="crumbs"><a href="#/">Dashboard</a> / Stage ${st.id}</div><h1>Stage ${st.id}: ${esc(st.title)}</h1><p class="muted">${esc(impl ? impl.S.objective || st.summary : st.summary)}</p><div class="lock-note">${note}</div>${impl ? '<p class="small muted">To look inside before then, turn on <a href="#/settings">Settings → Preview locked stages</a>.</p>' : ''}${tree}`);
+    render(`<div class="crumbs"><a href="#/">Dashboard</a> / Stage ${st.id}</div><h1>Stage ${st.id}: ${esc(st.title)}</h1><p class="muted">${esc(impl ? impl.S.objective || st.summary : st.summary)}</p><div class="lock-note">${note}</div>${impl && !ALL_STAGES_OPEN ? '<p class="small muted">To look inside before then, turn on <a href="#/settings">Settings → Preview locked stages</a>.</p>' : ''}${tree}`);
   }
   // main re-render replaces listeners attached to main; reset by cloning node when route changes
   window.addEventListener('hashchange', () => {

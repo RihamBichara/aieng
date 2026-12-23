@@ -1,0 +1,168 @@
+projects:
+- id: s07-p1
+  label: Project 1
+  title: A Streaming Chat Service
+  tagline: Put a FastAPI proxy between a small web page and a model provider, stream the answers, and keep the key on the server.
+  after:
+  - s07-m02
+  overview: |
+    You will build the smallest honest version of a chat product: a web page that talks to your
+    server, and a server that talks to a model. The provider's key never leaves the server, answers
+    appear while they are written, and the user can stop them.
+
+    Develop against a **fake provider** first, a small local server that streams recorded events.
+    Then switch to a real provider or to an open-weight model on your own computer by changing
+    configuration only.
+
+    **Why this project:** nearly every AI product contains this proxy. The details you will meet
+    here (split characters, disconnects, errors in the middle of an answer) are the ones that
+    separate a demo from a service.
+
+    :::info Concepts you will use
+    Module 1: request formats, histories and a provider-neutral client. Module 2: keys, signed
+    tokens, server-sent events, accumulators, cancellation and FastAPI. Stage 1: HTTP, CORS, testing.
+    :::
+
+    ### Suggested structure
+    ```text
+    chatservice/
+    ├── app/
+    │   ├── main.py          # FastAPI routes
+    │   ├── auth.py          # signed session tokens, per-user limits
+    │   ├── providers.py     # adapters behind one interface
+    │   └── sse.py           # parser and formatter
+    ├── fake_provider/       # local server that streams recorded events
+    ├── web/index.html       # a minimal page: input, output, stop button
+    ├── tests/
+    └── README.md
+    ```
+  requirements:
+  - The browser only ever receives a short-lived token of your own; the provider key is read from the environment on the server.
+  - Stream answers as server-sent events, with your own small event format (text, done with usage, error).
+  - Support at least two back ends behind one interface; one of them is the fake provider.
+  - Keep conversation history on the server, and store the complete assistant message, not the pieces.
+  - Stopping in the browser cancels the request to the provider; partial answers are stored and marked as incomplete.
+  - Log model, token counts, time to first token and total time for each request, without message contents or keys.
+  milestones:
+  - id: m1
+    title: Fake provider and parser
+    detail: A local server that streams events in awkward chunks, and a parser with tests.
+  - id: m2
+    title: Service without streaming
+    detail: FastAPI route, validation, history and token check.
+  - id: m3
+    title: Streaming and stopping
+    detail: Event stream to the page, a stop button, and errors after the first token.
+  - id: m4
+    title: A real model
+    detail: One hosted provider or a local open-weight model, chosen by configuration.
+  acceptance:
+  - A search of the page source, the network tab and the logs finds no provider key.
+  - Tests cut the provider's stream at every byte position and the resulting text never changes.
+  - Closing the page during an answer ends the provider request within one second, shown in the fake provider's log.
+  review:
+  - Errors before and after the first token are handled differently, and the README says how.
+  - The user-visible error messages don't reveal provider details.
+  - The README reports time to first token for both back ends.
+
+- id: s07-p2
+  label: Project 2
+  title: Document Extraction with Checks
+  tagline: Turn invoices, receipts or forms into validated records, measure accuracy field by field, and send doubtful cases to a person.
+  after:
+  - s07-m03
+  overview: |
+    Choose one kind of document that you may use freely (synthetic invoices that you generate
+    yourself work very well, and you know the right answers). Extract the fields with structured
+    outputs, look up missing information with a tool, check the result with rules that a schema
+    can't express, and decide which records need a human look.
+
+    **Why this project:** extraction is one of the most common paid uses of LLMs. The model call is
+    a small part. Most of the value is in the schema, the checks and the measurement.
+
+    :::info Concepts you will use
+    Module 3: JSON Schema, structured outputs, validation and repair, tool loops, image tokens,
+    PDFs. Stage 3: Pydantic, data contracts. Stage 2: confidence intervals.
+    :::
+  requirements:
+  - Define the target record as Pydantic models, with explicit "not found" values instead of guesses.
+  - Process at least 40 documents, at least 10 of them as images or scanned PDFs.
+  - Check business rules after schema validation (sums, dates, currency, known suppliers) and make at most one repair attempt that contains the exact errors.
+  - Offer the model at least one read-only tool, for example a supplier lookup, inside a loop with a limit on steps.
+  - Report accuracy per field with confidence intervals, and separately the share of records accepted without review and their error rate.
+  - Estimate image tokens before sending and compare the estimate with the reported usage.
+  milestones:
+  - id: m1
+    title: Documents and ground truth
+    detail: A generator or collection, with a labelled file of correct answers.
+  - id: m2
+    title: Extraction
+    detail: Schema, prompt, structured output and a first accuracy table.
+  - id: m3
+    title: Checks, repair and tool
+    detail: Business rules, one repair attempt, supplier lookup.
+  - id: m4
+    title: Review queue and report
+    detail: Acceptance rule, error analysis and cost per document.
+  acceptance:
+  - No record enters the accepted set with a failed business rule.
+  - The accuracy table separates wrong values from missing values.
+  - The run can be repeated from recorded responses without calling a model.
+  review:
+  - At least five errors are shown with the document section and an explanation.
+  - The report compares two image sizes by accuracy and cost.
+  - Personal data in the documents is synthetic or removed.
+
+- id: s07-final
+  label: Final Project
+  title: Your Own LLM Gateway
+  tagline: One endpoint for several models, with retries, rate limits, budgets, caching, routing, fallbacks and a report that shows what each part is worth.
+  after:
+  - s07-m05
+  overview: |
+    The capstone of Level 7. You will build a gateway: a service that accepts one request format
+    and sends each request to a suitable model. It retries what is worth retrying, respects limits,
+    stops at a budget, falls back when a provider fails, and records what everything costs.
+
+    You will prove that it works by breaking things on purpose. A fault-injecting fake provider
+    returns rate limits, overloads, slow answers, cut streams and invalid JSON at rates you choose.
+
+    **Why this project:** teams that use more than one model end up with a gateway, bought or
+    built. After building one, you can judge the ready-made ones and debug them.
+
+    :::info Concepts you will use
+    All five modules. Stage 6: model choice, cost per solved task and cascades. Stage 1: testing
+    asynchronous code. Stage 2: comparing proportions.
+    :::
+  requirements:
+  - Accept one normalised request format, with streaming, tools and structured output, and support at least three back ends, one of them an open-weight model.
+  - Classify errors; retry with backoff, jitter and the server's wait time inside one overall deadline; never retry billing or validation errors.
+  - Enforce request and token limits per back end, and a daily budget per user with reservations before each call.
+  - Fall back to another model with a circuit breaker, only for errors where another model can help and only before the first token has been sent.
+  - Route by at least two rules or a small classifier, and compare it with "always the large model" and "always the small model" on at least 100 labelled requests.
+  - Record usage in one format for all back ends, including cached and reasoning tokens, and produce a daily cost report by user, feature and model.
+  - Run the whole test suite without network access.
+  milestones:
+  - id: m1
+    title: Core and adapters
+    detail: Request format, adapters, usage normalisation and recorded-response tests.
+  - id: m2
+    title: Reliability
+    detail: Error classes, retries, deadlines, limiters and a fault-injecting fake.
+  - id: m3
+    title: Money
+    detail: Price table with dates, budgets, prompt-cache accounting and reports.
+  - id: m4
+    title: Routing and fallbacks
+    detail: Circuit breaker, routing policy and comparison with two baselines.
+  - id: m5
+    title: Failure report
+    detail: Success rate, latency and cost with and without each protection, under injected faults.
+  acceptance:
+  - With 20% injected transient errors, at least 99% of requests succeed within the deadline, and the report states how many extra calls that took.
+  - Parallel requests can never push a user over the budget by more than one request's reservation error.
+  - Killing the main back end switches traffic to the fallback, and restoring it switches traffic back without a restart.
+  review:
+  - Each protection has a test that fails when the protection is removed.
+  - The routing comparison reports quality with intervals next to cost, not cost alone.
+  - Logs contain no keys and no message contents by default.

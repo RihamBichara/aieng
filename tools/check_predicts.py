@@ -11,7 +11,9 @@ literal output (e.g. "an error") are reported as SKIP for a human to check.
 """
 import contextlib
 import io
+import os
 import re
+import subprocess
 import sys
 import warnings
 from pathlib import Path
@@ -46,6 +48,12 @@ def rounding_ok(out, expected):
         if abs(float(x) - float(y)) > tol:
             return False
     return True
+
+
+# Stage 5+ predicts may use real frameworks. They can't run in the project venv (Python 3.9, no torch);
+# set FRAMEWORK_PYTHON to an interpreter that has them, otherwise they're reported as FRAMEWORK skips.
+FRAMEWORKS = {"torch", "tensorflow", "keras", "transformers", "datasets", "tokenizers", "accelerate", "safetensors"}
+FRAMEWORK_PYTHON = os.environ.get("FRAMEWORK_PYTHON")
 
 
 def run(code):
@@ -90,6 +98,24 @@ def main(args):
                 total += 1
                 try:
                     out = run(code)
+                except ModuleNotFoundError as e:
+                    if e.name not in FRAMEWORKS:
+                        print(f"ERROR {f.name} {kind} {name}: ModuleNotFoundError: {e}")
+                        bad += 1
+                        continue
+                    if not FRAMEWORK_PYTHON:
+                        print(f"FRAMEWORK {f.name} {kind} {name}: needs {e.name}; set FRAMEWORK_PYTHON to check it")
+                        skipped += 1
+                        continue
+                    p = subprocess.run([FRAMEWORK_PYTHON, "-W", "ignore", "-c", PRELUDE + code],
+                                       capture_output=True, text=True, timeout=120)
+                    if p.returncode != 0:
+                        if "error" in expected.lower():
+                            continue
+                        print(f"ERROR {f.name} {kind} {name} (framework): {p.stderr.strip().splitlines()[-1] if p.stderr.strip() else p.returncode}")
+                        bad += 1
+                        continue
+                    out = p.stdout
                 except Exception as e:  # noqa: BLE001
                     if "error" in expected.lower():
                         continue

@@ -1085,3 +1085,1242 @@ stage3:
         - {id: s03-m07-l07, title: "Splitting Datasets Without Leakage"}
         - {id: s03-m07-l08, title: "Preparing Text Datasets for LLMs"}
         - {id: s03-m07-l09, title: "Dataset Documentation and Versioning"}
+
+stage4:
+  id: 4
+  title: "Deep Learning & Neural Networks"
+  objective: >-
+    Understand modern neural networks from the inside: build perceptrons and modular multi-layer
+    networks with hand-written backpropagation, choose losses, optimisers, schedules and
+    regularisers for deep models, implement convolutional and recurrent networks (including LSTMs
+    and GRUs), build attention and a complete transformer block in NumPy, and use embeddings and
+    transfer learning the way AI engineers do with pretrained models.
+  passMark: 80
+  finalSummary: "Perceptrons and MLPs, backpropagation, deep-learning losses, optimisers, normalisation and regularisation, CNNs, RNNs, LSTMs and GRUs, attention, transformers, embeddings and transfer learning: concepts, shape reasoning, debugging and integrative NumPy challenges."
+  finalDescription: "The final exam combines everything in Stage 4: perceptrons, modular feedforward networks and backpropagation, losses and optimisers for deep models, dropout and normalisation layers, convolutional and recurrent networks, LSTMs and GRUs, attention, the transformer architecture, embeddings and transfer learning. It mixes concept questions, output and shape prediction, debugging tasks and four integrative NumPy coding challenges."
+  topics:
+    - id: s04-t-perceptrons
+      title: "Perceptrons"
+      lessons: [s04-m01-l01, s04-m01-l02]
+    - id: s04-t-ffn
+      title: "Feedforward Neural Networks"
+      lessons: [s04-m01-l03, s04-m01-l04]
+    - id: s04-t-backprop
+      title: "Forward & Backpropagation"
+      exams:
+        - {module: s04-m01, title: "Neural Network Foundations Exam", short: "NN Foundations"}
+      lessons: [s04-m01-l05, s04-m01-l06, s04-m01-l07]
+    - id: s04-t-losses
+      title: "Loss Functions"
+      lessons: [s04-m02-l01, s04-m02-l02, s04-m02-l03]
+    - id: s04-t-optimizers
+      title: "Optimizers"
+      lessons: [s04-m02-l04, s04-m02-l05, s04-m02-l06]
+    - id: s04-t-regularisation
+      title: "Regularisation & Normalisation"
+      extra: true
+      exams:
+        - {module: s04-m02, title: "Losses, Optimizers & Regularisation Exam", short: "Training Deep Nets"}
+      lessons: [s04-m02-l07, s04-m02-l08, s04-m02-l09]
+    - id: s04-t-cnn-rnn
+      title: "CNNs & RNNs"
+      lessons: [s04-m03-l01, s04-m03-l02, s04-m03-l03, s04-m03-l04, s04-m03-l05, s04-m03-l06]
+    - id: s04-t-lstm-gru
+      title: "LSTMs & GRUs"
+      exams:
+        - {module: s04-m03, title: "CNNs, RNNs, LSTMs & GRUs Exam", short: "CNNs & RNNs"}
+      lessons: [s04-m03-l07, s04-m03-l08]
+    - id: s04-t-attention
+      title: "Attention Mechanisms"
+      lessons: [s04-m04-l01, s04-m04-l02, s04-m04-l03, s04-m04-l04]
+    - id: s04-t-transformer
+      title: "Transformer Architecture"
+      exams:
+        - {module: s04-m04, title: "Attention & Transformers Exam", short: "Transformers"}
+      lessons: [s04-m04-l05, s04-m04-l06, s04-m04-l07, s04-m04-l08]
+    - id: s04-t-embeddings
+      title: "Embeddings"
+      lessons: [s04-m05-l01, s04-m05-l02, s04-m05-l03]
+    - id: s04-t-transfer
+      title: "Transfer Learning"
+      exams:
+        - {module: s04-m05, title: "Embeddings & Transfer Learning Exam", short: "Embeddings & Transfer"}
+      lessons: [s04-m05-l04, s04-m05-l05, s04-m05-l06]
+  modules:
+    - id: s04-m01
+      num: 1
+      title: Neural Network Foundations
+      outcome: Build perceptrons and modular multi-layer networks from scratch, reason about their shapes and capacity, and derive, implement and gradient-check backpropagation through any layer.
+      lessons:
+        - {id: s04-m01-l01, title: "The Perceptron and Its Learning Rule"}
+        - {id: s04-m01-l02, title: "From Perceptrons to Multi-Layer Networks"}
+        - {id: s04-m01-l03, title: "Building a Modular Feedforward Network"}
+        - {id: s04-m01-l04, title: "Designing Feedforward Networks: Width, Depth and Parameters"}
+        - {id: s04-m01-l05, title: "Computational Graphs and Reverse-Mode Differentiation"}
+        - {id: s04-m01-l06, title: "Backpropagation Through Common Operations and Gradient Checking"}
+        - {id: s04-m01-l07, title: "The Training Loop End to End"}
+    - id: s04-m02
+      num: 2
+      title: Losses, Optimizers & Regularisation
+      outcome: Choose and implement numerically stable losses for deep models, train with momentum, Adam and AdamW under learning-rate schedules, and control overfitting with dropout, normalisation layers, weight decay, augmentation and early stopping.
+      lessons:
+        - {id: s04-m02-l01, title: "Loss Functions for Deep Learning"}
+        - {id: s04-m02-l02, title: "Imbalance, Label Smoothing and Multi-Label Losses"}
+        - {id: s04-m02-l03, title: "Contrastive and Ranking Losses"}
+        - {id: s04-m02-l04, title: "SGD, Momentum and Nesterov"}
+        - {id: s04-m02-l05, title: "Adaptive Optimizers: AdaGrad, RMSProp, Adam and AdamW"}
+        - {id: s04-m02-l06, title: "Learning-Rate Schedules and Gradient Clipping"}
+        - {id: s04-m02-l07, title: "Dropout, Early Stopping and Data Augmentation"}
+        - {id: s04-m02-l08, title: "Batch Normalisation"}
+        - {id: s04-m02-l09, title: "Layer Normalisation and RMSNorm"}
+    - id: s04-m03
+      num: 3
+      title: CNNs, RNNs, LSTMs & GRUs
+      outcome: Implement convolution, pooling and recurrent layers in NumPy with their backward passes, explain receptive fields, residual connections and backpropagation through time, and use LSTMs and GRUs for sequence tasks.
+      lessons:
+        - {id: s04-m03-l01, title: "Convolution: Kernels, Padding, Stride and Shapes"}
+        - {id: s04-m03-l02, title: "Convolutional Layers in NumPy with im2col"}
+        - {id: s04-m03-l03, title: "Convolution Backward and Pooling"}
+        - {id: s04-m03-l04, title: "CNN Architectures, Receptive Fields and Residual Connections"}
+        - {id: s04-m03-l05, title: "Recurrent Neural Networks"}
+        - {id: s04-m03-l06, title: "Backpropagation Through Time and Vanishing Gradients"}
+        - {id: s04-m03-l07, title: "Long Short-Term Memory (LSTM)"}
+        - {id: s04-m03-l08, title: "GRUs, Bidirectional RNNs and Sequence-to-Sequence"}
+    - id: s04-m04
+      num: 4
+      title: Attention & Transformers
+      outcome: Derive and implement scaled dot-product, masked and multi-head attention, positional encodings and the full transformer block in NumPy, and explain how decoder-only language models are trained and sample text.
+      lessons:
+        - {id: s04-m04-l01, title: "From the Seq2Seq Bottleneck to Attention"}
+        - {id: s04-m04-l02, title: "Scaled Dot-Product Attention and Masking"}
+        - {id: s04-m04-l03, title: "Self-Attention and Multi-Head Attention"}
+        - {id: s04-m04-l04, title: "Causal Attention, Its Gradient and Its Cost"}
+        - {id: s04-m04-l05, title: "Positional Encodings: Sinusoidal, Learned and RoPE"}
+        - {id: s04-m04-l06, title: "The Transformer Block"}
+        - {id: s04-m04-l07, title: "Encoders, Decoders and a Full Transformer Forward Pass"}
+        - {id: s04-m04-l08, title: "Training and Sampling from a Tiny Language Model"}
+    - id: s04-m05
+      num: 5
+      title: Embeddings & Transfer Learning
+      outcome: Implement embedding layers and learn word embeddings with negative sampling, reason about embedding geometry and pooling, and adapt pretrained models by feature extraction, fine-tuning and adapters without destroying what they know.
+      lessons:
+        - {id: s04-m05-l01, title: "Embedding Layers: Lookup Tables You Can Train"}
+        - {id: s04-m05-l02, title: "Learning Word Embeddings: Skip-Gram with Negative Sampling"}
+        - {id: s04-m05-l03, title: "Embedding Geometry, Pooling and Sentence Embeddings"}
+        - {id: s04-m05-l04, title: "Transfer Learning: Feature Extraction vs Fine-Tuning"}
+        - {id: s04-m05-l05, title: "Fine-Tuning Well: Freezing, Learning Rates and Forgetting"}
+        - {id: s04-m05-l06, title: "Pretrained Models, Adapters and Choosing a Strategy"}
+
+stage5:
+  id: 5
+  title: "Deep Learning Frameworks"
+  objective: >-
+    Move from hand-written NumPy networks to the tools AI engineers use every day: understand PyTorch
+    tensors and autograd well enough to build a small autograd engine yourself, write modules, data
+    pipelines and custom training loops, train on GPUs with mixed precision and resumable checkpoints,
+    read and write Keras code, use the Hugging Face Transformers, Datasets, Tokenizers and Accelerate
+    libraries, and reason about how CUDA kernels, memory bandwidth and distributed training shape the
+    speed and cost of every model you run.
+  passMark: 80
+  finalSummary: "PyTorch tensors, autograd, nn.Module, DataLoaders and training loops; GPU training, mixed precision, checkpointing and reproducibility; TensorFlow and Keras; Hugging Face Transformers, Datasets, Tokenizers and Accelerate; distributed training and CUDA fundamentals: concepts, code reading, debugging and integrative challenges."
+  finalDescription: "The final exam combines everything in Stage 5: tensors, strides and broadcasting, autograd engines, modules and state dicts, datasets and data loaders, optimisers, schedulers and training loops, devices, mixed precision and loss scaling, checkpointing and exact resumption, Keras models and training, the Hugging Face Hub, models, generation, Trainer, Datasets and Tokenizers, Accelerate and data-parallel training, and the GPU execution and memory model. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s05-t-pytorch
+      title: "PyTorch"
+      children:
+        - id: s05-t-tensors
+          title: "Tensors"
+          lessons: [s05-m01-l01, s05-m01-l02]
+        - id: s05-t-autograd
+          title: "Autograd"
+          exams:
+            - {module: s05-m01, title: "Tensors & Autograd Exam", short: "Tensors & Autograd"}
+          lessons: [s05-m01-l03, s05-m01-l04, s05-m01-l05]
+        - id: s05-t-module
+          title: "nn.Module"
+          lessons: [s05-m02-l01, s05-m02-l02]
+        - id: s05-t-dataloaders
+          title: "DataLoaders"
+          lessons: [s05-m02-l03, s05-m02-l04]
+        - id: s05-t-loops
+          title: "Custom Training Loops"
+          exams:
+            - {module: s05-m02, title: "Modules, Data & Training Loops Exam", short: "Modules & Loops"}
+          lessons: [s05-m02-l05, s05-m02-l06, s05-m02-l07]
+        - id: s05-t-gpu
+          title: "GPU Training"
+          lessons: [s05-m03-l01, s05-m03-l02, s05-m03-l03]
+        - id: s05-t-checkpointing
+          title: "Model Checkpointing"
+          lessons: [s05-m03-l04, s05-m03-l05]
+    - id: s05-t-keras
+      title: "TensorFlow & Keras Basics"
+      exams:
+        - {module: s05-m03, title: "GPU Training, Checkpointing & Keras Exam", short: "GPU, Checkpoints & Keras"}
+      lessons: [s05-m03-l06, s05-m03-l07]
+    - id: s05-t-hf
+      title: "Hugging Face Ecosystem"
+      children:
+        - id: s05-t-transformers
+          title: "Transformers"
+          lessons: [s05-m04-l01, s05-m04-l02, s05-m04-l03]
+        - id: s05-t-datasets
+          title: "Datasets"
+          lessons: [s05-m04-l04, s05-m04-l05]
+        - id: s05-t-tokenizers
+          title: "Tokenizers"
+          exams:
+            - {module: s05-m04, title: "Hugging Face Transformers, Datasets & Tokenizers Exam", short: "Hugging Face"}
+          lessons: [s05-m04-l06, s05-m04-l07]
+        - id: s05-t-accelerate
+          title: "Accelerate"
+          lessons: [s05-m05-l01, s05-m05-l02]
+    - id: s05-t-cuda
+      title: "CUDA Fundamentals"
+      exams:
+        - {module: s05-m05, title: "Accelerate, Distributed Training & CUDA Exam", short: "Distributed & CUDA"}
+      lessons: [s05-m05-l03, s05-m05-l04, s05-m05-l05]
+  modules:
+    - id: s05-m01
+      num: 1
+      title: Tensors & Autograd
+      outcome: Map NumPy arrays to PyTorch tensors, reason about shapes, strides, views and broadcasting, and build a working reverse-mode autograd engine for scalars and tensors that behaves like torch.autograd.
+      lessons:
+        - {id: s05-m01-l01, title: "From NumPy Arrays to PyTorch Tensors"}
+        - {id: s05-m01-l02, title: "Shapes, Views, Strides and Broadcasting"}
+        - {id: s05-m01-l03, title: "Building an Autograd Engine for Scalars"}
+        - {id: s05-m01-l04, title: "Tensor Autograd: Broadcasting, Matmul and Reductions"}
+        - {id: s05-m01-l05, title: "Controlling Autograd: no_grad, detach, Hooks and Custom Functions"}
+    - id: s05-m02
+      num: 2
+      title: Modules, Data & Training Loops
+      outcome: Build models from nn.Module, manage parameters, buffers and state dicts, feed them with Datasets, samplers and DataLoaders, and write, instrument and debug custom training and evaluation loops with optimisers and schedulers.
+      lessons:
+        - {id: s05-m02-l01, title: "nn.Module from the Inside"}
+        - {id: s05-m02-l02, title: "Layers, Initialisation and the state_dict"}
+        - {id: s05-m02-l03, title: "Datasets, Samplers and DataLoaders"}
+        - {id: s05-m02-l04, title: "Batching Real Data: Padding, Bucketing and Workers"}
+        - {id: s05-m02-l05, title: "Optimizers and Schedulers in PyTorch"}
+        - {id: s05-m02-l06, title: "Writing a Custom Training Loop"}
+        - {id: s05-m02-l07, title: "Debugging Training Loops"}
+    - id: s05-m03
+      num: 3
+      title: GPU Training, Checkpointing & Keras
+      outcome: Train on GPUs within a memory budget, use mixed precision with loss scaling, measure and improve throughput, save and resume training exactly, and build and train the same models in Keras.
+      lessons:
+        - {id: s05-m03-l01, title: "Devices, Memory and GPU Training"}
+        - {id: s05-m03-l02, title: "Mixed Precision: fp16, bf16 and Loss Scaling"}
+        - {id: s05-m03-l03, title: "Making Training Fast: Throughput, Profiling and torch.compile"}
+        - {id: s05-m03-l04, title: "Checkpointing: Saving and Restoring Everything"}
+        - {id: s05-m03-l05, title: "Reproducibility and Exact Resumption"}
+        - {id: s05-m03-l06, title: "TensorFlow and Keras 3: Models and Layers"}
+        - {id: s05-m03-l07, title: "Training in Keras: compile, fit, Callbacks and tf.data"}
+    - id: s05-m04
+      num: 4
+      title: Hugging Face Transformers, Datasets & Tokenizers
+      outcome: Load, inspect and run pretrained models from the Hub, generate text and fine-tune with the Trainer, prepare data with Datasets, and use tokenizers correctly for classification, token labelling and long documents.
+      lessons:
+        - {id: s05-m04-l01, title: "The Hub, Configs and Auto Classes"}
+        - {id: s05-m04-l02, title: "Transformers Models: Heads, Masks and Generation"}
+        - {id: s05-m04-l03, title: "Fine-Tuning with the Trainer and Data Collators"}
+        - {id: s05-m04-l04, title: "Datasets: Columnar, Memory-Mapped and Cached"}
+        - {id: s05-m04-l05, title: "Preparing Datasets for Training"}
+        - {id: s05-m04-l06, title: "Tokenizers: The Encoding Pipeline"}
+        - {id: s05-m04-l07, title: "Tokenizers for Real Tasks: Offsets, Labels and Long Documents"}
+    - id: s05-m05
+      num: 5
+      title: Accelerate, Distributed Training & CUDA
+      outcome: Run one training loop on any hardware with Accelerate, explain and simulate data-parallel and sharded training, and reason about GPU kernels, memory bandwidth, arithmetic intensity and the CUDA behaviour you see from PyTorch.
+      lessons:
+        - {id: s05-m05-l01, title: "Accelerate: One Loop, Any Hardware"}
+        - {id: s05-m05-l02, title: "Distributed Training: Data Parallelism, All-Reduce and Sharding"}
+        - {id: s05-m05-l03, title: "How GPUs Execute Code: Threads, Blocks and Kernels"}
+        - {id: s05-m05-l04, title: "Memory Bandwidth, Arithmetic Intensity and Tiling"}
+        - {id: s05-m05-l05, title: "CUDA from PyTorch: Streams, the Allocator, OOMs and Fusion"}
+
+stage6:
+  id: 6
+  title: "LLM Fundamentals"
+  objective: >-
+    Understand large language models from the inside: what they are and what they can't do, how the
+    encoder, decoder, GPT and BERT architectures differ, how text becomes token IDs (including training
+    a byte-level BPE tokenizer yourself), how context windows, rotary positions and attention really work
+    at long lengths, and how a model goes from raw web text through pretraining, instruction tuning,
+    RLHF and DPO to the assistant you call through an API. You will also learn to read a model's
+    parameters, memory needs and licence, and to choose between open-weight and proprietary models.
+  passMark: 80
+  finalSummary: "Language models and their limits; transformer, encoder, decoder, GPT and BERT architectures; tokenizer training, vocabularies and token IDs; context windows, positional encoding and attention at long lengths; pretraining data, scaling laws, instruction tuning, reward models, RLHF, DPO and GRPO; parameter counts, memory, licences and model choice."
+  finalDescription: "The final exam combines everything in Stage 6: language models as next-token distributions, transformer blocks and architecture families, GPT and BERT in detail, BPE, WordPiece and Unigram tokenizers, vocabularies and token accounting, context budgets, rotary positions and context extension, attention variants and circuits, pretraining data and scaling laws, post-training with SFT, reward models, PPO, DPO and GRPO, parameter and memory calculations, licences and cost. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s06-t-what
+      title: "What Are Large Language Models?"
+      lessons: [s06-m01-l01, s06-m01-l02]
+    - id: s06-t-transformer
+      title: "Transformer Architecture"
+      lessons: [s06-m01-l03, s06-m01-l04]
+    - id: s06-t-encdec
+      title: "Encoder & Decoder Models"
+      lessons: [s06-m01-l05]
+    - id: s06-t-gpt
+      title: "GPT Architecture"
+      lessons: [s06-m01-l06]
+    - id: s06-t-bert
+      title: "BERT Architecture"
+      exams:
+        - {module: s06-m01, title: "Language Models & Transformer Architectures Exam", short: "LLMs & Architectures"}
+      lessons: [s06-m01-l07]
+    - id: s06-t-tokenization
+      title: "Tokenization"
+      lessons: [s06-m02-l01, s06-m02-l02, s06-m02-l03]
+    - id: s06-t-vocab
+      title: "Vocabulary & Token IDs"
+      exams:
+        - {module: s06-m02, title: "Tokenization & Vocabulary Exam", short: "Tokenization"}
+      lessons: [s06-m02-l04, s06-m02-l05]
+    - id: s06-t-context
+      title: "Context Windows"
+      lessons: [s06-m03-l01, s06-m03-l02]
+    - id: s06-t-position
+      title: "Positional Encoding"
+      lessons: [s06-m03-l03, s06-m03-l04]
+    - id: s06-t-attention
+      title: "Self-Attention & Multi-Head Attention"
+      exams:
+        - {module: s06-m03, title: "Context, Positions & Attention Exam", short: "Context & Attention"}
+      lessons: [s06-m03-l05, s06-m03-l06]
+    - id: s06-t-training
+      title: "Pretraining & Post-Training"
+      lessons: [s06-m04-l01, s06-m04-l02, s06-m04-l03]
+    - id: s06-t-instruct
+      title: "Instruction Tuning"
+      exams:
+        - {module: s06-m04, title: "Pretraining & Instruction Tuning Exam", short: "Pretraining & SFT"}
+      lessons: [s06-m04-l04, s06-m04-l05]
+    - id: s06-t-rlhf
+      title: "RLHF & DPO"
+      lessons: [s06-m05-l01, s06-m05-l02, s06-m05-l03, s06-m05-l04]
+    - id: s06-t-params
+      title: "Model Parameters"
+      lessons: [s06-m05-l05, s06-m05-l06]
+    - id: s06-t-open
+      title: "Open-Source vs Proprietary Models"
+      exams:
+        - {module: s06-m05, title: "RLHF, DPO, Parameters & Model Choice Exam", short: "Alignment & Model Choice"}
+      lessons: [s06-m05-l07, s06-m05-l08]
+  modules:
+    - id: s06-m01
+      num: 1
+      title: Language Models & Transformer Architectures
+      outcome: Explain what an LLM computes and where it fails, read a modern transformer block including mixture-of-experts layers, and tell encoder, decoder, encoder–decoder, GPT and BERT models apart by their masks, objectives and weights.
+      lessons:
+        - {id: s06-m01-l01, title: "What a Language Model Computes"}
+        - {id: s06-m01-l02, title: "In-Context Learning, Hallucination and Other LLM Behaviour"}
+        - {id: s06-m01-l03, title: "The Modern Transformer Block"}
+        - {id: s06-m01-l04, title: "Mixture of Experts"}
+        - {id: s06-m01-l05, title: "Encoder, Decoder and Encoder–Decoder Models"}
+        - {id: s06-m01-l06, title: "GPT: Architecture, Weights and Generations"}
+        - {id: s06-m01-l07, title: "BERT: Architecture, Pretraining and Use"}
+    - id: s06-m02
+      num: 2
+      title: Tokenization & Vocabulary
+      outcome: Train and run a byte-level BPE tokenizer, explain WordPiece and Unigram, choose a vocabulary size, and predict how tokenization changes cost, arithmetic, multilingual text and prompt behaviour.
+      lessons:
+        - {id: s06-m02-l01, title: "Training a BPE Tokenizer"}
+        - {id: s06-m02-l02, title: "Byte-Level BPE: Encoding and Decoding Any Text"}
+        - {id: s06-m02-l03, title: "WordPiece and Unigram Training"}
+        - {id: s06-m02-l04, title: "Vocabularies, Token IDs and Special Tokens"}
+        - {id: s06-m02-l05, title: "How Tokenization Shapes Model Behaviour"}
+    - id: s06-m03
+      num: 3
+      title: Context Windows, Positions & Attention
+      outcome: Budget and test long contexts, explain how rotary positions work and how they are stretched to longer windows, and compare attention variants, heads and circuits by their memory, cost and behaviour.
+      lessons:
+        - {id: s06-m03-l01, title: "Context Windows: Budgets and Costs"}
+        - {id: s06-m03-l02, title: "Using and Testing Long Contexts"}
+        - {id: s06-m03-l03, title: "Positions in LLMs: RoPE Frequencies"}
+        - {id: s06-m03-l04, title: "Extending the Context: Interpolation, NTK and YaRN"}
+        - {id: s06-m03-l05, title: "Attention Variants: MHA, GQA, MQA and Latent Attention"}
+        - {id: s06-m03-l06, title: "What Attention Heads Learn: Induction and Sinks"}
+    - id: s06-m04
+      num: 4
+      title: Pretraining & Instruction Tuning
+      outcome: Build a small pretraining data pipeline, plan a training run with scaling laws, describe every stage from base model to assistant, and prepare, train and evaluate instruction-tuned models correctly.
+      lessons:
+        - {id: s06-m04-l01, title: "Pretraining Data: Filtering, Deduplication and Mixtures"}
+        - {id: s06-m04-l02, title: "Scaling Laws and Compute Budgets"}
+        - {id: s06-m04-l03, title: "From Base Model to Assistant: The Training Pipeline"}
+        - {id: s06-m04-l04, title: "Instruction Tuning: Data, Templates and Loss Masks"}
+        - {id: s06-m04-l05, title: "What Instruction Tuning Changes, and How to Measure It"}
+    - id: s06-m05
+      num: 5
+      title: RLHF, DPO, Parameters & Model Choice
+      outcome: Train a reward model, a policy-gradient learner and a DPO objective on small problems, recognise reward hacking, compute parameters and memory for any model, and choose between open-weight and proprietary models on evidence.
+      lessons:
+        - {id: s06-m05-l01, title: "Preference Data and Reward Models"}
+        - {id: s06-m05-l02, title: "RLHF: Policy Gradients, PPO and the KL Penalty"}
+        - {id: s06-m05-l03, title: "DPO: Preference Optimisation Without a Reward Model"}
+        - {id: s06-m05-l04, title: "GRPO, Reasoning Models and Reward Hacking"}
+        - {id: s06-m05-l05, title: "Counting Model Parameters from a Config"}
+        - {id: s06-m05-l06, title: "Parameters, Memory and Speed"}
+        - {id: s06-m05-l07, title: "Open Weights, Open Source and Proprietary Models"}
+        - {id: s06-m05-l08, title: "Choosing a Model: Quality, Cost and Break-Even"}
+
+stage7:
+  id: 7
+  title: "LLM APIs & Model Integration"
+  objective: >-
+    Build software on top of language models. Call OpenAI, Anthropic, Google Gemini and self-hosted
+    open-weight models, and understand what actually travels over HTTP. Keep keys safe, stream answers,
+    get data that matches a schema, let models call your functions, send images, documents and audio,
+    survive errors and rate limits, track every token and dollar, and route requests between models.
+    You will build each mechanism yourself against fake providers, so you know what the SDKs do for you
+    and what they leave to you.
+  passMark: 80
+  finalSummary: "Requests, responses and conversation state at OpenAI, Anthropic, Gemini and open-weight servers; API keys and proxies; server-sent events, streaming state and FastAPI; JSON Schema, constrained decoding, validation; function and tool calling; images, documents and audio; error handling, retries, rate limits; token usage, prompt caching, budgets; fallbacks, routing and gateways."
+  finalDescription: "The final exam combines everything in Stage 7: the anatomy of LLM API calls, provider formats and adapters, conversation histories, open-weight models behind compatible endpoints, key handling and proxies, server-sent events and streaming accumulators, structured outputs and constrained decoding, tool schemas and tool loops, multimodal inputs and their token costs, error classification, retries with backoff, rate limiters, usage accounting, prompt caching, budgets, circuit breakers, routing and gateways. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s07-t-openai
+      title: "OpenAI API"
+      lessons: [s07-m01-l01, s07-m01-l02]
+    - id: s07-t-anthropic
+      title: "Anthropic API"
+      lessons: [s07-m01-l03]
+    - id: s07-t-gemini
+      title: "Google Gemini API"
+      lessons: [s07-m01-l04]
+    - id: s07-t-open
+      title: "Open-Weight Models"
+      exams:
+        - {module: s07-m01, title: "Model Providers & Their APIs Exam", short: "Provider APIs"}
+      lessons: [s07-m01-l05, s07-m01-l06]
+    - id: s07-t-auth
+      title: "API Authentication"
+      lessons: [s07-m02-l01, s07-m02-l02]
+    - id: s07-t-streaming
+      title: "Streaming Responses"
+      lessons: [s07-m02-l03, s07-m02-l04, s07-m02-l05]
+    - id: s07-t-fastapi
+      title: "Just-Enough FastAPI"
+      extra: true
+      exams:
+        - {module: s07-m02, title: "Authentication & Streaming Exam", short: "Auth & Streaming"}
+      lessons: [s07-m02-l06]
+    - id: s07-t-structured
+      title: "Structured Outputs"
+      lessons: [s07-m03-l01, s07-m03-l02, s07-m03-l03]
+    - id: s07-t-tools
+      title: "Function & Tool Calling"
+      lessons: [s07-m03-l04, s07-m03-l05, s07-m03-l06]
+    - id: s07-t-multimodal
+      title: "Multimodal APIs"
+      exams:
+        - {module: s07-m03, title: "Structured Outputs, Tools & Multimodal Exam", short: "Schemas, Tools & Media"}
+      lessons: [s07-m03-l07, s07-m03-l08]
+    - id: s07-t-errors
+      title: "Error Handling & Retries"
+      lessons: [s07-m04-l01, s07-m04-l02, s07-m04-l03]
+    - id: s07-t-limits
+      title: "Rate Limits"
+      exams:
+        - {module: s07-m04, title: "Errors, Retries & Rate Limits Exam", short: "Reliability"}
+      lessons: [s07-m04-l04, s07-m04-l05]
+    - id: s07-t-cost
+      title: "Token Usage & Cost Tracking"
+      lessons: [s07-m05-l01, s07-m05-l02, s07-m05-l03]
+    - id: s07-t-routing
+      title: "Model Routing & Fallbacks"
+      exams:
+        - {module: s07-m05, title: "Cost, Routing & Fallbacks Exam", short: "Cost & Routing"}
+      lessons: [s07-m05-l04, s07-m05-l05, s07-m05-l06]
+  modules:
+    - id: s07-m01
+      num: 1
+      title: Model Providers & Their APIs
+      outcome: Read and build requests for the OpenAI, Anthropic and Gemini APIs and for open-weight servers, keep conversation history correctly, and hide the differences behind one client of your own.
+      lessons:
+        - {id: s07-m01-l01, title: "Anatomy of an LLM API Call"}
+        - {id: s07-m01-l02, title: "The OpenAI Responses API"}
+        - {id: s07-m01-l03, title: "The Anthropic Messages API"}
+        - {id: s07-m01-l04, title: "The Gemini Interactions API"}
+        - {id: s07-m01-l05, title: "Open-Weight Models Behind a Compatible API"}
+        - {id: s07-m01-l06, title: "One Client for Many Providers"}
+    - id: s07-m02
+      num: 2
+      title: Authentication & Streaming
+      outcome: Keep API keys out of code, logs and browsers, put a proxy between users and providers, parse and accumulate event streams correctly, and serve a streaming endpoint with FastAPI.
+      lessons:
+        - {id: s07-m02-l01, title: "API Keys, Headers and Secrets"}
+        - {id: s07-m02-l02, title: "Never Ship the Key: Proxies and Short-Lived Tokens"}
+        - {id: s07-m02-l03, title: "Server-Sent Events: The Wire Format of Streaming"}
+        - {id: s07-m02-l04, title: "From Stream Events to a Complete Message"}
+        - {id: s07-m02-l05, title: "Streaming to Users: Latency, Cancellation and Errors"}
+        - {id: s07-m02-l06, title: "Just-Enough FastAPI"}
+    - id: s07-m03
+      num: 3
+      title: Structured Outputs, Tools & Multimodal
+      outcome: Get output that matches a schema and check what the schema can't, design tools and run a safe tool loop, and send images, documents and audio with a known token cost.
+      lessons:
+        - {id: s07-m03-l01, title: "JSON Schema and Structured Outputs"}
+        - {id: s07-m03-l02, title: "Constrained Decoding: How Schemas Are Enforced"}
+        - {id: s07-m03-l03, title: "Validate, Repair and Use Confidence"}
+        - {id: s07-m03-l04, title: "Defining Tools a Model Can Use"}
+        - {id: s07-m03-l05, title: "The Tool-Calling Loop"}
+        - {id: s07-m03-l06, title: "Parallel Calls, Side Effects and Approval"}
+        - {id: s07-m03-l07, title: "Sending Images"}
+        - {id: s07-m03-l08, title: "Documents, Audio and Files"}
+    - id: s07-m04
+      num: 4
+      title: Errors, Retries & Rate Limits
+      outcome: Classify every failure an LLM call can have, retry only what is worth retrying within a deadline, avoid duplicate side effects, and stay under request and token limits at high throughput.
+      lessons:
+        - {id: s07-m04-l01, title: "What Can Go Wrong: Classifying Errors"}
+        - {id: s07-m04-l02, title: "Retries: Backoff, Jitter and Deadlines"}
+        - {id: s07-m04-l03, title: "Unknown Outcomes: Timeouts and Idempotency"}
+        - {id: s07-m04-l04, title: "How Rate Limits Work"}
+        - {id: s07-m04-l05, title: "Staying Under the Limit: Client-Side Scheduling"}
+    - id: s07-m05
+      num: 5
+      title: Cost, Routing & Fallbacks
+      outcome: Account for every token type across providers, design prompts for cache hits, enforce budgets, and send each request to the right model with fallbacks that really help.
+      lessons:
+        - {id: s07-m05-l01, title: "Token Usage and What a Call Costs"}
+        - {id: s07-m05-l02, title: "Prompt Caching in Practice"}
+        - {id: s07-m05-l03, title: "Cost Tracking, Budgets and Batches"}
+        - {id: s07-m05-l04, title: "Fallbacks and Circuit Breakers"}
+        - {id: s07-m05-l05, title: "Routing Requests to the Right Model"}
+        - {id: s07-m05-l06, title: "An LLM Gateway, Tested Without a Network"}
+
+
+stage8:
+  id: 8
+  title: "Prompt & Context Engineering"
+  objective: >-
+    Decide what a language model gets to read, and prove that your decision was good. Write instructions
+    with clear roles and priorities, teach by example, give models room to think, structure prompts and
+    render them from tested templates. Plan the token budget, compress and select context, version and
+    release prompts like software, limit what an injected instruction can do, and measure every change on
+    a test set with honest statistics. You will build each mechanism yourself, so that prompting becomes
+    engineering instead of guessing.
+  passMark: 80
+  finalSummary: "Roles, priority and clear instructions; few-shot examples, their selection and order; chain-of-thought, voting and prompt chains; tags, escaping, output contracts and templates; token budgets, histories, clearing, compaction, BM25 selection and packing; prompt versions and releases; prompt injection and least privilege; context assembly and memory; test sets, graders, paired statistics and prompt improvement."
+  finalDescription: "The final exam combines everything in Stage 8: message roles and instruction conflicts, few-shot selection and ordering, reasoning budgets and majority votes, structured prompts, output contracts, template rendering and testing, context budgets, history management, compression and its losses, relevance ranking and packing, prompt registries, canary releases, injection paths and layered defenses, memory, context assembly, evaluation sets, graders, paired comparisons and optimisation without overfitting. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s08-t-instructions
+      title: "System & User Instructions"
+      lessons: [s08-m01-l01, s08-m01-l02]
+    - id: s08-t-fewshot
+      title: "Few-Shot Prompting"
+      lessons: [s08-m01-l03, s08-m01-l04]
+    - id: s08-t-cot
+      title: "Chain-of-Thought Concepts"
+      exams:
+        - {module: s08-m01, title: "Instructions, Examples & Reasoning Exam", short: "Instructions & Examples"}
+      lessons: [s08-m01-l05, s08-m01-l06]
+    - id: s08-t-structured
+      title: "Structured Prompting"
+      lessons: [s08-m02-l01, s08-m02-l02]
+    - id: s08-t-templates
+      title: "Prompt Templates"
+      exams:
+        - {module: s08-m02, title: "Structured Prompts & Templates Exam", short: "Structure & Templates"}
+      lessons: [s08-m02-l03, s08-m02-l04, s08-m02-l05]
+    - id: s08-t-window
+      title: "Context Window Management"
+      lessons: [s08-m03-l01, s08-m03-l02]
+    - id: s08-t-compression
+      title: "Context Compression"
+      lessons: [s08-m03-l03, s08-m03-l04]
+    - id: s08-t-selection
+      title: "Context Selection & Retrieval"
+      exams:
+        - {module: s08-m03, title: "Managing the Context Window Exam", short: "Context Window"}
+      lessons: [s08-m03-l05, s08-m03-l06, s08-m03-l07]
+    - id: s08-t-versioning
+      title: "Prompt Versioning"
+      lessons: [s08-m04-l01, s08-m04-l02]
+    - id: s08-t-injection
+      title: "Prompt Injection Defense"
+      exams:
+        - {module: s08-m04, title: "Prompt Versions & Injection Defense Exam", short: "Versions & Injection"}
+      lessons: [s08-m04-l03, s08-m04-l04, s08-m04-l05]
+    - id: s08-t-context
+      title: "Context Engineering"
+      lessons: [s08-m05-l01, s08-m05-l02]
+    - id: s08-t-evaluation
+      title: "Prompt Evaluation"
+      exams:
+        - {module: s08-m05, title: "Context Engineering & Prompt Evaluation Exam", short: "Context & Evaluation"}
+      lessons: [s08-m05-l03, s08-m05-l04, s08-m05-l05, s08-m05-l06]
+  modules:
+    - id: s08-m01
+      num: 1
+      title: Instructions, Examples & Reasoning
+      outcome: Put each instruction in the right role, write rules a model can follow and you can check, choose and order examples, and decide when extra reasoning, votes or a chain of prompts are worth their tokens.
+      lessons:
+        - {id: s08-m01-l01, title: "Roles and Priority: Who Says What in a Prompt"}
+        - {id: s08-m01-l02, title: "Writing Instructions That Work"}
+        - {id: s08-m01-l03, title: "Few-Shot Prompting: Teaching by Example"}
+        - {id: s08-m01-l04, title: "Choosing and Ordering Examples"}
+        - {id: s08-m01-l05, title: "Chain-of-Thought: Giving the Model Room to Think"}
+        - {id: s08-m01-l06, title: "Self-Consistency and Prompt Chains"}
+    - id: s08-m02
+      num: 2
+      title: Structured Prompts & Templates
+      outcome: Separate instructions from data with tags and escaping, agree on output formats that code can parse, and render prompts from typed, composable and tested templates.
+      lessons:
+        - {id: s08-m02-l01, title: "Sections, Tags and Delimiters"}
+        - {id: s08-m02-l02, title: "Output Contracts: Formats You Can Parse"}
+        - {id: s08-m02-l03, title: "Prompt Templates: Variables and Rendering"}
+        - {id: s08-m02-l04, title: "Building Templates from Parts"}
+        - {id: s08-m02-l05, title: "Testing Templates Without a Model"}
+    - id: s08-m03
+      num: 3
+      title: Managing the Context Window
+      outcome: Plan a token budget, keep long conversations valid and affordable, compress context while measuring what gets lost, and select and arrange the pieces that help most.
+      lessons:
+        - {id: s08-m03-l01, title: "Planning a Token Budget"}
+        - {id: s08-m03-l02, title: "Conversations That Outgrow the Window"}
+        - {id: s08-m03-l03, title: "Compression by Clearing and Trimming"}
+        - {id: s08-m03-l04, title: "Compression by Summary: Compaction"}
+        - {id: s08-m03-l05, title: "Selecting Context: Relevance with BM25"}
+        - {id: s08-m03-l06, title: "Packing the Window: Value, Variety and Order"}
+        - {id: s08-m03-l07, title: "Just-in-Time Context: Let the Model Fetch"}
+    - id: s08-m04
+      num: 4
+      title: Prompt Versions & Injection Defense
+      outcome: Version prompts together with their settings, release and roll them back safely, recognise the ways injected instructions reach a model, and design systems in which a successful injection can do little harm.
+      lessons:
+        - {id: s08-m04-l01, title: "Prompts as Versioned Artifacts"}
+        - {id: s08-m04-l02, title: "Releasing a Prompt: Canary, Rollback, Migration"}
+        - {id: s08-m04-l03, title: "How Prompt Injection Works"}
+        - {id: s08-m04-l04, title: "Marking and Screening Untrusted Content"}
+        - {id: s08-m04-l05, title: "Limiting the Damage: Privileges and Data Flow"}
+    - id: s08-m05
+      num: 5
+      title: Context Engineering & Prompt Evaluation
+      outcome: Assemble instructions, memory, tools and documents into one deliberate context, build test sets and graders you can trust, compare prompts with paired statistics, and improve them without overfitting.
+      lessons:
+        - {id: s08-m05-l01, title: "From Prompts to Context Engineering"}
+        - {id: s08-m05-l02, title: "Memory and Notes Across Sessions"}
+        - {id: s08-m05-l03, title: "Test Sets and Success Criteria"}
+        - {id: s08-m05-l04, title: "Graders: Code, Rubrics and Judges"}
+        - {id: s08-m05-l05, title: "Is Prompt B Really Better? Statistics for Prompts"}
+        - {id: s08-m05-l06, title: "Improving Prompts Without Overfitting"}
+stage9:
+  id: 9
+  title: "Embeddings & Vector Databases"
+  objective: >-
+    Turn text into vectors and find the right ones among millions. Understand what embeddings capture and
+    what they miss, choose and operate an embedding model, use similarity scores honestly, and measure
+    search quality. Build the main index types yourself (IVF, quantisation, LSH and HNSW), look inside five
+    vector databases, combine search with filters and access rights, and join word search and vector search
+    into one ranking.
+  passMark: 80
+  finalSummary: "What embeddings are; dense and sparse vectors; choosing, running and changing embedding models; dot product, Euclidean distance and cosine; thresholds; exact semantic search and its evaluation; IVF, truncation, int8, binary and product quantisation; LSH and HNSW; vector databases (Pinecone, Qdrant, Weaviate, Milvus, Chroma) and pgvector; metadata filtering and access rights; hybrid search with rank and score fusion."
+  finalDescription: "The final exam combines everything in Stage 9: the meaning and limits of embeddings, sparse vectors, model selection and re-embedding, similarity measures and score thresholds, exact search and retrieval metrics, inverted file indexes, compressed vectors with rescoring, locality-sensitive hashing, navigable graphs, index tuning, segments, consistency, tenants and persistence in vector databases, filtering strategies, access control and hybrid ranking. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s09-t-what
+      title: "What Are Embeddings?"
+      lessons: [s09-m01-l01]
+    - id: s09-t-dense-sparse
+      title: "Dense & Sparse Embeddings"
+      lessons: [s09-m01-l02]
+    - id: s09-t-models
+      title: "Embedding Models"
+      exams:
+        - {module: s09-m01, title: "Embeddings & Embedding Models Exam", short: "Embeddings & Models"}
+      lessons: [s09-m01-l03, s09-m01-l04, s09-m01-l05]
+    - id: s09-t-metrics
+      title: "Similarity Metrics"
+      lessons: [s09-m02-l01, s09-m02-l02]
+    - id: s09-t-cosine
+      title: "Cosine Similarity"
+      lessons: [s09-m02-l03]
+    - id: s09-t-search
+      title: "Semantic Search"
+      exams:
+        - {module: s09-m02, title: "Similarity & Semantic Search Exam", short: "Similarity & Search"}
+      lessons: [s09-m02-l04, s09-m02-l05]
+    - id: s09-t-indexing
+      title: "Vector Indexing"
+      lessons: [s09-m03-l01, s09-m03-l02, s09-m03-l03, s09-m03-l04]
+    - id: s09-t-ann
+      title: "Approximate Nearest Neighbors"
+      exams:
+        - {module: s09-m03, title: "Vector Indexes & ANN Exam", short: "Indexes & ANN"}
+      lessons: [s09-m03-l05, s09-m03-l06, s09-m03-l07]
+    - id: s09-t-databases
+      title: "Vector Databases"
+      exams:
+        - {module: s09-m04, title: "Vector Databases Exam", short: "Vector Databases"}
+      children:
+        - id: s09-t-db-inside
+          title: "Inside a Vector Database"
+          extra: true
+          lessons: [s09-m04-l01]
+        - id: s09-t-db-pinecone
+          title: "Pinecone"
+          lessons: [s09-m04-l02]
+        - id: s09-t-db-qdrant
+          title: "Qdrant"
+          lessons: [s09-m04-l03]
+        - id: s09-t-db-weaviate
+          title: "Weaviate"
+          lessons: [s09-m04-l04]
+        - id: s09-t-db-milvus
+          title: "Milvus"
+          lessons: [s09-m04-l05]
+        - id: s09-t-db-chroma
+          title: "Chroma"
+          lessons: [s09-m04-l06]
+        - id: s09-t-db-choosing
+          title: "Choosing a Database"
+          extra: true
+          lessons: [s09-m04-l07]
+    - id: s09-t-filtering
+      title: "Metadata Filtering"
+      lessons: [s09-m05-l01, s09-m05-l02]
+    - id: s09-t-hybrid
+      title: "Hybrid Search"
+      exams:
+        - {module: s09-m05, title: "Filtering & Hybrid Search Exam", short: "Filters & Hybrid"}
+      lessons: [s09-m05-l03, s09-m05-l04]
+  modules:
+    - id: s09-m01
+      num: 1
+      title: Embeddings & Embedding Models
+      outcome: Explain what a vector can and can't say about a text, work with dense and sparse vectors, choose an embedding model with your own test, and embed large collections without paying twice or mixing versions.
+      lessons:
+        - {id: s09-m01-l01, title: "What an Embedding Is, and What It Isn't"}
+        - {id: s09-m01-l02, title: "Dense and Sparse Vectors"}
+        - {id: s09-m01-l03, title: "Inside Embedding Models: Pairs, Prefixes and Limits"}
+        - {id: s09-m01-l04, title: "Choosing an Embedding Model"}
+        - {id: s09-m01-l05, title: "Embedding a Collection: Batches, Cache and Versions"}
+    - id: s09-m02
+      num: 2
+      title: Similarity & Semantic Search
+      outcome: Pick the measure that fits the model, read scores without fooling yourself, build an exact semantic search, and measure its quality with the right metrics.
+      lessons:
+        - {id: s09-m02-l01, title: "Dot Product, Distance and Angle: When the Ranking Changes"}
+        - {id: s09-m02-l02, title: "Scores and Thresholds: When Is It a Match?"}
+        - {id: s09-m02-l03, title: "Cosine Similarity in Practice: Centring and Hubs"}
+        - {id: s09-m02-l04, title: "Building an Exact Semantic Search"}
+        - {id: s09-m02-l05, title: "Measuring Search Quality"}
+    - id: s09-m03
+      num: 3
+      title: Vector Indexes & Nearest Neighbors
+      outcome: Build the four families of vector indexes from scratch, calculate their memory and work, and tune the trade-off between recall, speed and memory with measurements.
+      lessons:
+        - {id: s09-m03-l01, title: "Why an Index? Recall, Speed and Memory"}
+        - {id: s09-m03-l02, title: "IVF: Searching Only the Nearest Cells"}
+        - {id: s09-m03-l03, title: "Smaller Vectors: Truncation, int8 and Bits"}
+        - {id: s09-m03-l04, title: "Product Quantization"}
+        - {id: s09-m03-l05, title: "Locality-Sensitive Hashing with Hyperplanes"}
+        - {id: s09-m03-l06, title: "HNSW: Finding Neighbours in a Graph"}
+        - {id: s09-m03-l07, title: "Choosing and Tuning an Index"}
+    - id: s09-m04
+      num: 4
+      title: Vector Databases
+      outcome: Explain what a vector database adds to an index, know the typical design of five products, avoid surprises with consistency, tenants, filters and persistence, and choose or change a database for good reasons.
+      lessons:
+        - {id: s09-m04-l01, title: "What a Vector Database Adds: Logs, Segments and Deletes"}
+        - {id: s09-m04-l02, title: "Pinecone: Namespaces and Fresh Data"}
+        - {id: s09-m04-l03, title: "Qdrant: Payloads and the Query Planner"}
+        - {id: s09-m04-l04, title: "Weaviate: Collections, Tenants and Aliases"}
+        - {id: s09-m04-l05, title: "Milvus: Shards, Partitions and Consistency"}
+        - {id: s09-m04-l06, title: "Chroma: A Database Inside Your Program"}
+        - {id: s09-m04-l07, title: "Choosing and Changing a Vector Database"}
+    - id: s09-m05
+      num: 5
+      title: Metadata Filtering & Hybrid Search
+      outcome: Combine vector search with conditions and access rights without losing results, and join word search and vector search into one ranking that you have measured.
+      lessons:
+        - {id: s09-m05-l01, title: "Filters: Before, After or During the Search"}
+        - {id: s09-m05-l02, title: "Designing Metadata and Access Rights"}
+        - {id: s09-m05-l03, title: "Hybrid Search with Rank Fusion"}
+        - {id: s09-m05-l04, title: "Fusing Scores and Tuning a Hybrid"}
+
+stage10:
+  id: 10
+  title: "Retrieval-Augmented Generation (RAG)"
+  objective: >-
+    Let a language model answer from your own documents, and prove that the answers are right. Bring documents
+    in and keep them up to date, extract clean text and tables, cut them into useful chunks, transform
+    questions, rerank hits, and answer with sources that can be checked. Add context, parent sections, graphs
+    and search loops where they help, and find out by measurement which step is to blame for a wrong answer.
+  passMark: 80
+  finalSummary: "RAG architecture and answers with sources; ingestion, parsing and tables; chunking by size, structure and meaning; overlap; what to embed and how to store it; query rewriting, decomposition and HyDE; k, thresholds and variety; cross-encoder and language-model reranking; hybrid retrieval; contextual, parent-child and multi-query retrieval; Graph RAG; agentic and corrective RAG; evaluation of retrieval and answers; test sets; time, cost and systematic optimisation."
+  finalDescription: "The final exam combines everything in Stage 10: when RAG is the right tool, grounded answers with checked citations, synchronising sources, reading order and tables, chunk sizes, structure and overlap, embedding input and chunk records, question rewriting and decomposition, choosing hits, reranking within a time budget, hybrid, contextual, parent-child and multi-query retrieval, knowledge graphs and communities, search loops with stopping rules, evidence recall, faithfulness, test sets, latency, caching and controlled experiments. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+    - id: s10-t-architecture
+      title: "RAG Architecture"
+      lessons: [s10-m01-l01, s10-m01-l02]
+    - id: s10-t-ingestion
+      title: "Document Ingestion"
+      lessons: [s10-m01-l03]
+    - id: s10-t-parsing
+      title: "Document Parsing"
+      exams:
+        - {module: s10-m01, title: "Documents & Answers Exam", short: "Documents & Answers"}
+      lessons: [s10-m01-l04, s10-m01-l05]
+    - id: s10-t-chunking
+      title: "Text Chunking Strategies"
+      lessons: [s10-m02-l01, s10-m02-l02]
+    - id: s10-t-overlap
+      title: "Overlapping Chunks"
+      lessons: [s10-m02-l03]
+    - id: s10-t-embedding
+      title: "Embedding Generation"
+      lessons: [s10-m02-l04]
+    - id: s10-t-storage
+      title: "Vector Storage"
+      exams:
+        - {module: s10-m02, title: "Chunks & Storage Exam", short: "Chunks & Storage"}
+      lessons: [s10-m02-l05]
+    - id: s10-t-query
+      title: "Query Transformation"
+      lessons: [s10-m03-l01, s10-m03-l02]
+    - id: s10-t-strategies
+      title: "Retrieval Strategies"
+      lessons: [s10-m03-l03]
+    - id: s10-t-reranking
+      title: "Reranking"
+      lessons: [s10-m03-l04, s10-m03-l05]
+    - id: s10-t-hybrid
+      title: "Hybrid Retrieval"
+      exams:
+        - {module: s10-m03, title: "Questions & Retrieval Exam", short: "Questions & Retrieval"}
+      lessons: [s10-m03-l06]
+    - id: s10-t-contextual
+      title: "Contextual Retrieval"
+      lessons: [s10-m04-l01]
+    - id: s10-t-parent
+      title: "Parent-Child Retrieval"
+      lessons: [s10-m04-l02]
+    - id: s10-t-multi
+      title: "Multi-Query Retrieval"
+      lessons: [s10-m04-l03]
+    - id: s10-t-graph
+      title: "Graph RAG"
+      lessons: [s10-m04-l04, s10-m04-l05]
+    - id: s10-t-agentic
+      title: "Agentic RAG"
+      exams:
+        - {module: s10-m04, title: "Advanced Retrieval Exam", short: "Advanced Retrieval"}
+      lessons: [s10-m04-l06, s10-m04-l07]
+    - id: s10-t-evaluation
+      title: "RAG Evaluation"
+      lessons: [s10-m05-l01, s10-m05-l02, s10-m05-l03]
+    - id: s10-t-optimization
+      title: "Advanced RAG Optimization"
+      exams:
+        - {module: s10-m05, title: "Evaluation & Optimization Exam", short: "Evaluation & Optimization"}
+      lessons: [s10-m05-l04, s10-m05-l05]
+  modules:
+    - id: s10-m01
+      num: 1
+      title: Documents & Answers
+      outcome: Decide when RAG is the right tool, build the whole path from question to answer with checked sources, keep a collection in step with its sources, and extract clean text and tables from difficult files.
+      lessons:
+        - {id: s10-m01-l01, title: "What RAG Is, and When You Need It"}
+        - {id: s10-m01-l02, title: "Answers with Sources, or an Honest No"}
+        - {id: s10-m01-l03, title: "Ingestion: Keeping the Collection Up to Date"}
+        - {id: s10-m01-l04, title: "Parsing: From Page Layout to Clean Text"}
+        - {id: s10-m01-l05, title: "Tables and Quality Checks"}
+    - id: s10-m02
+      num: 2
+      title: Chunks & Storage
+      outcome: Cut documents into chunks that can be found and understood, choose size and overlap with measurements, decide which text is embedded, and store chunks so that they can be replaced safely.
+      lessons:
+        - {id: s10-m02-l01, title: "Chunk Size: Fixed Lengths, Sentences, Separators"}
+        - {id: s10-m02-l02, title: "Cutting by Structure and by Meaning"}
+        - {id: s10-m02-l03, title: "Overlap: What It Saves and What It Costs"}
+        - {id: s10-m02-l04, title: "What Exactly Do You Embed?"}
+        - {id: s10-m02-l05, title: "Storing Chunks: Records, Versions and Switching"}
+    - id: s10-m03
+      num: 3
+      title: Questions & Retrieval
+      outcome: Turn what users type into questions a search can answer, choose how many and which hits go to the model, rerank them within a time budget, and combine word and vector search for real documents.
+      lessons:
+        - {id: s10-m03-l01, title: "Rewriting Questions: Follow-Ups and Filters"}
+        - {id: s10-m03-l02, title: "Splitting, Stepping Back and Imagining Answers"}
+        - {id: s10-m03-l03, title: "How Many Hits, and Which Ones?"}
+        - {id: s10-m03-l04, title: "Reranking with a Cross-Encoder"}
+        - {id: s10-m03-l05, title: "Reranking with a Language Model"}
+        - {id: s10-m03-l06, title: "Hybrid Retrieval for Real Documents"}
+    - id: s10-m04
+      num: 4
+      title: Advanced Retrieval
+      outcome: Give chunks their context back, search small and read large, ask in several ways, answer questions about connections with a graph, and let a model search in steps without losing control.
+      lessons:
+        - {id: s10-m04-l01, title: "Contextual Retrieval: Chunks That Explain Themselves"}
+        - {id: s10-m04-l02, title: "Parent-Child: Search Small, Read Large"}
+        - {id: s10-m04-l03, title: "Multi-Query: Asking in Several Ways"}
+        - {id: s10-m04-l04, title: "Graph RAG: From Text to a Graph"}
+        - {id: s10-m04-l05, title: "Graph RAG: Paths, Neighbourhoods and Overviews"}
+        - {id: s10-m04-l06, title: "Agentic RAG: Searching in Steps"}
+        - {id: s10-m04-l07, title: "Checking Hits and Correcting the Course"}
+    - id: s10-m05
+      num: 5
+      title: Evaluation & Optimization
+      outcome: Measure retrieval and answers separately, build a test set you can trust, find the step that causes an error, and improve quality, speed and cost one controlled change at a time.
+      lessons:
+        - {id: s10-m05-l01, title: "Did the Search Find the Evidence?"}
+        - {id: s10-m05-l02, title: "Is the Answer Faithful, Correct and Complete?"}
+        - {id: s10-m05-l03, title: "Building a Test Set for RAG"}
+        - {id: s10-m05-l04, title: "Time, Cost and Caches"}
+        - {id: s10-m05-l05, title: "Improving a RAG System Step by Step"}
+stage11:
+  id: 11
+  title: AI Agents & Agentic Systems
+  objective: Build systems in which a language model chooses the next step, and keep them under control. Give an
+    agent clear instructions, good tools, memory and state; arrange work in workflows and teams; bring people in
+    where it matters; and prove with repeated runs and attack tests that the agent is reliable and safe enough for
+    its task.
+  passMark: 80
+  finalSummary: When agents are worth it; parts and instructions of an agent; thinking, acting and planning; toolsets
+    and MCP; safe execution of calls and code; working and long-term memory; events, reducers and checkpoints; workflow
+    patterns and graphs; single agents, teams and handoffs; people in the loop; reflection; long tasks with verification;
+    failures and compensation; evaluation of results, paths and repeated runs; attacks, permissions and limits.
+  finalDescription: 'The final exam combines everything in Stage 11: choosing between a workflow and an agent, the
+    parts of an agent, instruction sources, thinking and planning, toolsets and MCP, execution pipelines and sandboxes,
+    memory, event-based state, checkpoints, workflow graphs, lead agents and handoffs, approvals, reflection, long
+    tasks, recovery, evaluation with repeated runs, and security. It mixes concept questions, code reading, debugging
+    tasks and four integrative coding challenges.'
+  topics:
+  - id: s11-t-what
+    title: What Are AI Agents?
+    lessons:
+    - s11-m01-l01
+  - id: s11-t-architecture
+    title: Agent Architecture
+    lessons:
+    - s11-m01-l02
+    - s11-m01-l03
+  - id: s11-t-planning
+    title: Reasoning & Planning
+    exams:
+    - module: s11-m01
+      title: Agents & Planning Exam
+      short: Agents & Planning
+    lessons:
+    - s11-m01-l04
+    - s11-m01-l05
+  - id: s11-t-tools
+    title: Tool Calling
+    lessons:
+    - s11-m02-l01
+    - s11-m02-l02
+  - id: s11-t-execution
+    title: Function Execution
+    exams:
+    - module: s11-m02
+      title: Tools & Execution Exam
+      short: Tools & Execution
+    lessons:
+    - s11-m02-l03
+    - s11-m02-l04
+  - id: s11-t-memory
+    title: Short-Term & Long-Term Memory
+    lessons:
+    - s11-m03-l01
+    - s11-m03-l02
+  - id: s11-t-state
+    title: Agent State Management
+    lessons:
+    - s11-m03-l03
+    - s11-m03-l04
+  - id: s11-t-workflows
+    title: Workflow Orchestration
+    exams:
+    - module: s11-m03
+      title: Memory, State & Workflows Exam
+      short: Memory, State & Workflows
+    lessons:
+    - s11-m03-l05
+    - s11-m03-l06
+  - id: s11-t-single
+    title: Single-Agent Systems
+    lessons:
+    - s11-m04-l01
+  - id: s11-t-multi
+    title: Multi-Agent Systems
+    lessons:
+    - s11-m04-l02
+    - s11-m04-l03
+  - id: s11-t-human
+    title: Human-in-the-Loop
+    lessons:
+    - s11-m04-l04
+  - id: s11-t-reflection
+    title: Reflection & Self-Correction
+    exams:
+    - module: s11-m04
+      title: Agents, Teams & People Exam
+      short: Agents, Teams & People
+    lessons:
+    - s11-m04-l05
+  - id: s11-t-loops
+    title: Planning & Execution Loops
+    lessons:
+    - s11-m05-l01
+  - id: s11-t-reliability
+    title: Agent Reliability
+    lessons:
+    - s11-m05-l02
+  - id: s11-t-evaluation
+    title: Agent Evaluation
+    lessons:
+    - s11-m05-l03
+    - s11-m05-l04
+  - id: s11-t-security
+    title: Agent Security
+    exams:
+    - module: s11-m05
+      title: Reliable, Measured, Secure Exam
+      short: Reliable, Measured, Secure
+    lessons:
+    - s11-m05-l05
+    - s11-m05-l06
+  modules:
+  - id: s11-m01
+    num: 1
+    title: Agents & Planning
+    outcome: Decide when an agent is the right tool, build one from clearly separated parts, assemble its instructions,
+      and let it think, act and plan without losing control.
+    lessons:
+    - id: s11-m01-l01
+      title: What an Agent Is, and When You Need One
+    - id: s11-m01-l02
+      title: The Parts of an Agent
+    - id: s11-m01-l03
+      title: Instructions from Many Sources
+    - id: s11-m01-l04
+      title: Think, Act, Observe
+    - id: s11-m01-l05
+      title: 'Plans: Steps, Dependencies, Changes'
+  - id: s11-m02
+    num: 2
+    title: Tools & Execution
+    outcome: Design toolsets a model can use, connect tools through MCP, and execute calls and generated code so
+      that mistakes stay small.
+    lessons:
+    - id: s11-m02-l01
+      title: A Toolset for an Agent
+    - id: s11-m02-l02
+      title: 'MCP: One Plug for Many Tools'
+    - id: s11-m02-l03
+      title: From a Request to a Safe Execution
+    - id: s11-m02-l04
+      title: Letting Agents Write and Run Code
+  - id: s11-m03
+    num: 3
+    title: Memory, State & Workflows
+    outcome: Keep long runs within the context, remember across sessions, store state so that a run can be resumed
+      and examined, and arrange steps in workflows and graphs.
+    lessons:
+    - id: s11-m03-l01
+      title: Working Memory in Long Runs
+    - id: s11-m03-l02
+      title: 'Long-Term Memory: Facts, Episodes, Procedures'
+    - id: s11-m03-l03
+      title: 'State: Events and Reducers'
+    - id: s11-m03-l04
+      title: 'Checkpoints: Pause, Resume, Go Back'
+    - id: s11-m03-l05
+      title: Workflow Patterns
+    - id: s11-m03-l06
+      title: Workflows as Graphs
+  - id: s11-m04
+    num: 4
+    title: Agents, Teams & People
+    outcome: Get the most out of a single agent, know when several are worth their price, bring people in at the
+      right moments, and use feedback for corrections that really correct.
+    lessons:
+    - id: s11-m04-l01
+      title: Getting the Most out of One Agent
+    - id: s11-m04-l02
+      title: A Lead Agent and Its Helpers
+    - id: s11-m04-l03
+      title: Handoffs and Shared Work
+    - id: s11-m04-l04
+      title: People in the Loop
+    - id: s11-m04-l05
+      title: Reflection That Really Corrects
+  - id: s11-m05
+    num: 5
+    title: Reliable, Measured, Secure
+    outcome: Run long tasks with verification and replanning, recover from failures, measure results and paths over
+      repeated runs, and limit what a manipulated agent can do.
+    lessons:
+    - id: s11-m05-l01
+      title: 'Long Tasks: Plan, Execute, Verify'
+    - id: s11-m05-l02
+      title: 'Reliability: Failures, Retries, Undoing'
+    - id: s11-m05-l03
+      title: 'Evaluating Agents: Results and Paths'
+    - id: s11-m05-l04
+      title: 'Repeated Runs: How Reliable Is It Really?'
+    - id: s11-m05-l05
+      title: How Agents Are Attacked
+    - id: s11-m05-l06
+      title: Permissions, Limits and Attack Tests
+stage12:
+  id: 12
+  title: AI Frameworks & Orchestration
+  objective: "Use the well-known frameworks for language models with open eyes. For each one, know the central idea, the mechanism behind it, and the traps; run workflows on a schedule and through crashes; and choose a framework by measurement, without becoming dependent on it."
+  passMark: 80
+  finalSummary: "LangChain's common interface and middleware; LangGraph's state, threads, interrupts, streams and subgraphs; LlamaIndex's nodes, response modes and events; Haystack's typed pipelines; plugins and filters; typed agents with checked output; signatures and prompt optimisers; crews, flows, group chats and runtimes; schedules, backfills and durable replay; gateways and multiplied retries; inspecting, choosing and leaving a framework."
+  finalDescription: "The final exam combines everything in Stage 12: the ideas behind nine frameworks, what they do in the background, scheduled and durable workflows, gateways and retries, and choosing a framework. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s12-t-langchain
+    title: "LangChain"
+    lessons:
+    - s12-m01-l01
+    - s12-m01-l02
+  - id: s12-t-langgraph
+    title: "LangGraph"
+    exams:
+    - module: s12-m01
+      title: "LangChain & LangGraph Exam"
+      short: "LangChain & LangGraph"
+    lessons:
+    - s12-m01-l03
+    - s12-m01-l04
+    - s12-m01-l05
+  - id: s12-t-llamaindex
+    title: "LlamaIndex"
+    lessons:
+    - s12-m02-l01
+    - s12-m02-l02
+    - s12-m02-l03
+  - id: s12-t-haystack
+    title: "Haystack"
+    exams:
+    - module: s12-m02
+      title: "LlamaIndex & Haystack Exam"
+      short: "LlamaIndex & Haystack"
+    lessons:
+    - s12-m02-l04
+    - s12-m02-l05
+  - id: s12-t-semantic-kernel
+    title: "Semantic Kernel"
+    lessons:
+    - s12-m03-l01
+  - id: s12-t-pydantic-ai
+    title: "Pydantic AI"
+    lessons:
+    - s12-m03-l02
+    - s12-m03-l03
+  - id: s12-t-dspy
+    title: "DSPy"
+    exams:
+    - module: s12-m03
+      title: "Semantic Kernel, Pydantic AI & DSPy Exam"
+      short: "Semantic Kernel, Pydantic AI & DSPy"
+    lessons:
+    - s12-m03-l04
+    - s12-m03-l05
+  - id: s12-t-crewai
+    title: "CrewAI"
+    lessons:
+    - s12-m04-l01
+    - s12-m04-l02
+  - id: s12-t-autogen
+    title: "AutoGen"
+    exams:
+    - module: s12-m04
+      title: "CrewAI & AutoGen Exam"
+      short: "CrewAI & AutoGen"
+    lessons:
+    - s12-m04-l03
+    - s12-m04-l04
+  - id: s12-t-orchestration
+    title: "Workflow Orchestration"
+    lessons:
+    - s12-m05-l01
+    - s12-m05-l02
+  - id: s12-t-selection
+    title: "Framework Selection & Tradeoffs"
+    exams:
+    - module: s12-m05
+      title: "Orchestration & Choice Exam"
+      short: "Orchestration & Choice"
+    lessons:
+    - s12-m05-l03
+    - s12-m05-l04
+    - s12-m05-l05
+  modules:
+  - id: s12-m01
+    num: 1
+    title: "LangChain & LangGraph"
+    outcome: "Combine models, prompts and tools with LangChain, add middleware around an agent, and build graphs with state, pauses and streams in LangGraph."
+    lessons:
+    - id: s12-m01-l01
+      title: "LangChain: Pieces That Fit Together"
+    - id: s12-m01-l02
+      title: "LangChain Agents and Middleware"
+    - id: s12-m01-l03
+      title: "LangGraph: State, Nodes, Reducers"
+    - id: s12-m01-l04
+      title: "LangGraph: Threads, Interrupts, Time Travel"
+    - id: s12-m01-l05
+      title: "LangGraph: Streams and Subgraphs"
+  - id: s12-m02
+    num: 2
+    title: "LlamaIndex & Haystack"
+    outcome: "Build retrieval applications with two frameworks, know how many model calls an answer costs, and connect steps through events or typed pipelines."
+    lessons:
+    - id: s12-m02-l01
+      title: "LlamaIndex: From Documents to a Query Engine"
+    - id: s12-m02-l02
+      title: "LlamaIndex: How an Answer Is Put Together"
+    - id: s12-m02-l03
+      title: "LlamaIndex Workflows: Events Instead of Edges"
+    - id: s12-m02-l04
+      title: "Haystack: Components with Typed Sockets"
+    - id: s12-m02-l05
+      title: "Haystack: Branches, Loops, and Pipelines as Files"
+  - id: s12-m03
+    num: 3
+    title: "Semantic Kernel, Pydantic AI & DSPy"
+    outcome: "Offer functions through plugins and filters, build typed agents that can be tested, and let a program improve prompts by measurement."
+    lessons:
+    - id: s12-m03-l01
+      title: "Semantic Kernel: Plugins, Filters, and the Successor"
+    - id: s12-m03-l02
+      title: "Pydantic AI: Typed Agents with Dependencies"
+    - id: s12-m03-l03
+      title: "Pydantic AI: Checked Output and Tests"
+    - id: s12-m03-l04
+      title: "DSPy: Signatures Instead of Prompts"
+    - id: s12-m03-l05
+      title: "DSPy: Programs That Improve Prompts"
+  - id: s12-m04
+    num: 4
+    title: "CrewAI & AutoGen"
+    outcome: "Describe teams through roles and tasks, control them with flows, and understand conversations between agents down to the messages."
+    lessons:
+    - id: s12-m04-l01
+      title: "CrewAI: Roles, Tasks, Crews"
+    - id: s12-m04-l02
+      title: "CrewAI Flows: Control Around the Crew"
+    - id: s12-m04-l03
+      title: "AutoGen: Teams That Talk"
+    - id: s12-m04-l04
+      title: "AutoGen: Messages, Runtimes, and Moving On"
+  - id: s12-m05
+    num: 5
+    title: "Orchestration & Choice"
+    outcome: "Run workflows on a schedule and through crashes, find out what a framework does behind your back, and choose one without becoming dependent on it."
+    lessons:
+    - id: s12-m05-l01
+      title: "Scheduled Workflows: Intervals, Backfills, Trigger Rules"
+    - id: s12-m05-l02
+      title: "Durable Engines: Replay and Versions"
+    - id: s12-m05-l03
+      title: "Gateways, and Retries on Every Layer"
+    - id: s12-m05-l04
+      title: "What Does the Framework Really Send?"
+    - id: s12-m05-l05
+      title: "Choosing a Framework, and Being Able to Leave"
