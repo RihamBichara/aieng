@@ -1,0 +1,191 @@
+projects:
+- id: s15-p1
+  label: Project 1
+  title: An Evaluation You Can Defend
+  tagline: Evaluate one AI feature so well that somebody who dislikes the result can't find a hole in it.
+  after:
+  - s15-m02
+  overview: |
+    Choose one feature: answers from a document collection, summaries, sorting of requests,
+    extraction of fields. It can be your own from an earlier stage. Write down which decision the
+    evaluation should make possible, then build everything that's needed for it: test cases, gold
+    answers, graders, and a report with its uncertainty.
+
+    Then change sides. Let somebody else (or yourself, a week later) attack the evaluation: cases
+    that are missing, gold answers that are wrong, a judge that likes long texts.
+
+    **Why this project:** most evaluations fail not in the statistics, but because nobody believes
+    them. An evaluation you can defend is one that has already been attacked.
+
+    :::info Concepts you will use
+    Module 1: damage, decisions, tests around the model. Module 2: judges, gold answers, samples,
+    contamination. Stage 8: paired comparison, intervals.
+    :::
+
+    ### Suggested structure
+    ```text
+    evaluation/
+    ├── PLAN.md                # decision, damage, criteria, limits; written first
+    ├── cases/                 # versioned, with source and weight
+    ├── gold/                  # key facts, allowed alternatives, disputes
+    ├── graders/               # code first, then judges, each with a version
+    ├── people/                # labels for checking the judge
+    ├── run.py                 # repeats everything from saved answers
+    └── REPORT.md
+    ```
+  requirements:
+  - Write the plan, with the limits for "good enough", before the first measurement, and don't move the limits afterwards.
+  - Take at least 150 cases from at least two sources, and state for each how it was drawn.
+  - Write gold answers as key facts with allowed alternatives, and let a second person check at least 40.
+  - Check each judge against at least 100 labels by people, and correct the measured rate with its uncertainty.
+  - Save all answers, so that a changed grader can be run again without calling the system.
+  milestones:
+  - id: m1
+    title: Plan
+    detail: Decision, damage, criteria, limits, and what isn't measured.
+  - id: m2
+    title: Cases and gold
+    detail: Versioned cases with sources and weights; disputed ones listed and settled.
+  - id: m3
+    title: Graders
+    detail: Code checks, then a judge with evidence; its errors compared with people.
+  - id: m4
+    title: Report and attack
+    detail: The result with intervals, then a list of attacks and what you changed.
+  acceptance:
+  - One command repeats all numbers of the report from the saved answers.
+  - A deliberately bad version of the feature (for example, always the same answer) clearly fails.
+  - The report names the groups of cases, and no average hides a group below its limit.
+  - The judge's sensitivity and specificity are given, with the number of labels behind them.
+  review:
+  - The report starts with the decision, not with the method.
+  - At least three attacks are described, including one that hurt.
+  - It says what was not tested, and what could go wrong because of it.
+
+- id: s15-p2
+  label: Project 2
+  title: A Hallucination Detector with a Price
+  tagline: Find invented statements before your users do, and show what the detector costs and what it saves.
+  after:
+  - s15-m03
+  overview: |
+    Build a detector for statements that aren't supported. Two situations: with a source (answers
+    from documents) and without one (free answers). Combine cheap signals first, then expensive
+    ones. Then treat it as what it is: a product with two kinds of errors, and a price for each.
+
+    **Why this project:** a detector that finds 90% of the inventions sounds good, until you learn
+    that nine of ten alarms are false. This project makes you calculate with the real share.
+
+    :::info Concepts you will use
+    Module 3: claims, windows, contradiction, repeated answers, confidence, thresholds, shares.
+    Module 2: labels, judges. Stage 10: evidence, citations.
+    :::
+
+    ### Suggested structure
+    ```text
+    detector/
+    ├── data/                  # labelled statements, split by document
+    ├── claims.py              # splitting into statements
+    ├── signals/               # words, numbers, entailment, repetition, confidence
+    ├── combine.py             # one probability, calibrated
+    ├── policy.py              # show, mark, ask a person, hold back
+    ├── evaluate.py
+    └── REPORT.md
+    ```
+  requirements:
+  - Label at least 300 statements as supported, contradicted or not mentioned, with the place in the source.
+  - Compare at least three signals alone and combined, on documents that weren't used for tuning.
+  - Calibrate the probabilities, and choose the threshold from stated costs of both kinds of errors.
+  - Report precision for the real share of inventions in operation, not only for the test set.
+  - Measure time and cost per answer, and skip expensive signals where cheap ones already decide.
+  milestones:
+  - id: m1
+    title: Labels
+    detail: A guide with borderline cases, and the agreement of two raters.
+  - id: m2
+    title: Signals
+    detail: Each signal alone, with a curve and its blind spots.
+  - id: m3
+    title: One probability
+    detail: Combined, calibrated, with a threshold from costs.
+  - id: m4
+    title: In operation
+    detail: What the user sees, and what happens with uncertain cases.
+  acceptance:
+  - For numbers, names and negations that were changed on purpose, the detection rate is given separately.
+  - Correct statements in other words aren't reported more often than the stated limit.
+  - The threshold follows from the costs by calculation, and changes when they change.
+  - An answer without any checkable statement is handled, and not counted as "faithful".
+  review:
+  - Ten missed inventions and ten false alarms are shown and explained.
+  - The report says for which kinds of statement the detector shouldn't be used.
+  - The saving is calculated against a simple alternative, such as checking a sample by hand.
+
+- id: s15-final
+  label: Final Project
+  title: The Evaluation System of a Product
+  tagline: One system that tests every change, watches the real use, and turns each serious failure into a new test.
+  after:
+  - s15-m05
+  overview: |
+    Take a RAG system or an agent (your own from Stage 10 or 11, or a small new one) and build the
+    evaluation around it as a system that keeps running: tests of the code, a fast suite for each
+    change, a large one before a release, a sample from operation, and a way back from a bad trace to
+    a new test case.
+
+    Then prove that it works by breaking the product: introduce eight faults of different kinds, one
+    after another, and record which of them your system notices, where, and after how long.
+
+    **Why this project:** evaluation isn't a report. It's what lets a team change something on
+    Friday. The planted faults show honestly how far you can rely on it.
+
+    :::info Concepts you will use
+    All modules. Module 4: diagnosis for RAG and agents, people. Module 5: flips, suites, costs,
+    offline against online, traces. Stage 7: batches, schedulers. Stage 13: release gate.
+    :::
+
+    ### Suggested structure
+    ```text
+    evals/
+    ├── product/               # the system under test, with versions
+    ├── tests/                 # without a model: fakes, properties
+    ├── suites/                # fast, release, nightly
+    ├── store/                 # saved answers and scores, by version
+    ├── online/                # traces, sample, alarms, experiment
+    ├── feedback/              # from trace to case
+    ├── faults/                # the eight planted faults
+    └── REPORT.md
+    ```
+  requirements:
+  - Keep three suites with a stated purpose, duration and cost, and say why each case is in which one.
+  - Store for each score the versions of product, prompt, model, data and grader.
+  - Compare versions case by case, and report flips in both directions, not only averages.
+  - Record traces of simulated or real use, draw a sample for judging, and correct for how it was drawn.
+  - Plant at least eight faults, at least two of which only show in operation.
+  - Turn at least five bad traces into reviewed test cases, without personal data.
+  milestones:
+  - id: m1
+    title: Product and code tests
+    detail: Fakes, properties, and a mutation check of the tests.
+  - id: m2
+    title: Suites and store
+    detail: Versions, saved answers, flips, costs.
+  - id: m3
+    title: Operation
+    detail: Traces, a weighted sample, alarms with a false-alarm rate.
+  - id: m4
+    title: Faults
+    detail: Eight faults, where each was noticed, and what was missing.
+  - id: m5
+    title: Report
+    detail: How far the system can be trusted, with numbers.
+  acceptance:
+  - For each fault, the report states the first check that noticed it, or that none did.
+  - Two runs of the unchanged product don't raise an alarm more often than stated.
+  - A changed judge doesn't silently change the comparison with earlier versions.
+  - From any number in the report, two clicks or one command lead to the cases behind it.
+  - The fast suite ends within the stated time, and its cost per run is known.
+  review:
+  - At least one planted fault wasn't noticed at first, and the report shows what was changed.
+  - It's shown whether the offline measure moves in the same direction as the online one.
+  - The report recommends what to leave out, because it costs more than it finds.

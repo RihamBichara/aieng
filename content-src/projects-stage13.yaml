@@ -1,0 +1,200 @@
+projects:
+- id: s13-p1
+  label: Project 1
+  title: A Dataset You Can Defend
+  tagline: Build a training set from real and generated examples, and be able to answer every question about where it comes from and why it's good.
+  after:
+  - s13-m04
+  overview: |
+    Choose a narrow task with checkable answers: extracting fields from invoices, sorting tickets,
+    writing SQL for a small database, calling tools. Build a dataset of 500 to 2,000 examples for
+    it: part of them real (public or your own data), part of them generated and filtered.
+
+    In the end there isn't only a file, but a **pipeline**: one command turns the raw data into the
+    finished dataset, with a record of every rule and every removed example.
+
+    **Why this project:** most fine-tunes succeed or fail because of the data, long before the
+    first training step. And data is what remains with you when the model is replaced.
+
+    :::info Concepts you will use
+    Module 3: threads to messages, splitting by group, contradictions, learning curves. Module 4:
+    grids, filters, contamination, mixtures by trained tokens. Stage 3: masking personal data,
+    near-duplicates, versions. Stage 8: grading guides and agreement between raters.
+    :::
+
+    ### Suggested structure
+    ```text
+    dataset/
+    ├── raw/                   # unchanged, with source and licence
+    ├── pipeline/
+    │   ├── convert.py         # raw data -> messages
+    │   ├── generate.py        # grid -> generated examples
+    │   ├── filters.py         # form, duplicates, contamination, truth
+    │   └── build.py           # one command for everything
+    ├── guide.md               # what's a good answer?
+    ├── tests/
+    ├── out/                   # train, valid, test, removed examples with reasons
+    └── DATASET.md
+    ```
+  requirements:
+  - Record source and licence for each example, and mask personal data before anything else.
+  - Split by customer, document or task template before generating anything, and never use the test set as seeds.
+  - Check generated examples by execution or against a source, not only with a judge.
+  - Keep every removed example with the rule that removed it, and read a sample of them.
+  - State the shares of the mixture in trained tokens, not only in examples.
+  milestones:
+  - id: m1
+    title: Guide and first 50
+    detail: Write the guide, label 50 examples by hand, have a second person label 20 of them, and settle the differences.
+  - id: m2
+    title: Real examples
+    detail: Converted, masked, deduplicated, split by group, with a report on gaps and contradictions.
+  - id: m3
+    title: Generated examples
+    detail: A grid for the gaps, a filter funnel, and numbers for each stage.
+  - id: m4
+    title: Proof
+    detail: 100 random examples read by hand, a contamination check against every test set, and the finished record.
+  acceptance:
+  - One command builds the same dataset with the same hash twice in a row.
+  - No row of the test set, and no near copy of one, is in the training set.
+  - For each example, the source and all the steps it went through can be shown.
+  - The share of good examples in the finished set is estimated from a random sample, with an interval.
+  review:
+  - Another person can judge ten examples with the guide alone, and mostly agrees with you.
+  - It's stated which kinds of requests are still missing.
+  - A customer's data can be removed, and it's clear which files change as a result.
+
+- id: s13-p2
+  label: Project 2
+  title: One Task, Four Ways
+  tagline: Solve the same task with a good prompt, with LoRA, with QLoRA and with full fine-tuning of a small model, and compare fairly.
+  after:
+  - s13-m03
+  overview: |
+    Take a task with 300 to 2,000 examples, and an open model that fits your hardware. A model with
+    0.5 to 2 billion parameters is enough, and a rented or free GPU for a few hours also works.
+    Compare four ways: the best prompt you can write, LoRA, QLoRA, and full fine-tuning.
+
+    Before the first run, write down what you expect: memory, time, cost and quality. Afterwards,
+    compare. Where you were wrong, you learn the most.
+
+    **Why this project:** everybody has opinions on these methods. After this project, you have
+    your own numbers, and a feeling for what a run costs.
+
+    :::info Concepts you will use
+    Module 1: memory and time, checks before the first step, checkpoints. Module 2: rank, places,
+    learning rate, 4 bits. Module 3: PEFT, formats, templates. Stage 5: seeds and reproducibility.
+    Stage 8: paired comparisons.
+    :::
+
+    ### Suggested structure
+    ```text
+    four-ways/
+    ├── configs/               # one file per run, nothing on the command line
+    ├── data/                  # train, valid, test (untouched until the end)
+    ├── checks.py              # decoded batch, first loss, eight examples
+    ├── train.py               # one script for all methods
+    ├── evaluate.py            # one script for all four ways
+    ├── plan.md                # expectations, written BEFORE the runs
+    └── REPORT.md
+    ```
+  requirements:
+  - Estimate memory and time for each way before the run, and compare with what was measured.
+  - Run the four checks from Module 1 (decoded batch, truncation, first loss, eight examples) before each new configuration.
+  - Search the learning rate separately for each method, on the validation set only.
+  - Train the best configuration of LoRA with at least three seeds, and report the spread.
+  - Test merged and quantised models in the form in which they'd go into operation.
+  milestones:
+  - id: m1
+    title: Baseline
+    detail: Test set, measure, and a carefully written prompt with examples. Note its result before training anything.
+  - id: m2
+    title: First LoRA run
+    detail: All checks passed, eight examples memorised, then the first real run with validation.
+  - id: m3
+    title: All four ways
+    detail: Learning rate searched for each one, memory, time and cost measured.
+  - id: m4
+    title: Comparison
+    detail: One look at the test set, paired differences with intervals, and a recommendation.
+  acceptance:
+  - All runs can be started again from their configuration file, with pinned versions of model, data and libraries.
+  - The test set was used exactly once per way, and the choice was made on validation data.
+  - The report contains the expected and measured memory and time for each way.
+  review:
+  - The prompt baseline was given as much care as the fine-tunes.
+  - Differences smaller than the spread between seeds aren't sold as results.
+  - It's stated from what number of requests on each way would pay off.
+
+- id: s13-final
+  label: Final Project
+  title: A Fine-Tuned Model, Ready for Release
+  tagline: Take a fine-tune from the first question, "do we need it at all?", through data, training and gate, to monitoring and a tested way back.
+  after:
+  - s13-m05
+  overview: |
+    Take a real need: a narrow task that comes up often, where form, tone, speed or cost matter.
+    Go the whole way: diagnose the errors, try prompt and retrieval first, build the data, train,
+    test, decide, and prepare operation. The result may also be "we don't need a fine-tune", if
+    the numbers show it. Then finish the comparison with a trained variant anyway, so that the
+    decision is proven.
+
+    **Why this project:** single skills are quickly practised. What's rare is somebody who leads
+    a fine-tune from beginning to end, and can justify every decision.
+
+    :::info Concepts you will use
+    Everything from this stage. Stage 10: retrieval as an alternative. Stage 8: judges and test
+    sets. Stage 11: tool calls, if your task needs them. You can build on the dataset from
+    `s13-p1` and the scripts from `s13-p2`.
+    :::
+
+    ### Suggested structure
+    ```text
+    fine-tune/
+    ├── DECISION.md            # diagnosis, variants, costs over a year
+    ├── data/                  # versions with hashes and records
+    ├── training/              # configurations, checks, SFT and, if useful, DPO
+    ├── gate/
+    │   ├── task/              # own task, weighted by traffic
+    │   ├── general/           # 100-300 general tasks, refusals, formats
+    │   ├── memorised.py       # canaries and beginnings of training texts
+    │   └── gate.py            # thresholds in the repository, one decision
+    ├── serving/               # adapter exchangeable, previous version loadable
+    ├── registry/              # one record per version
+    └── OPERATION.md           # monitoring, alarms, calendar, responsible person
+    ```
+  requirements:
+  - Diagnose at least 50 errors of the current solution, and state which lever would solve which share.
+  - Compare against the base with its best prompt, and with retrieval where knowledge is missing.
+  - Fix the thresholds of the gate before the first training run, and keep them in the repository.
+  - Check side effects with general tasks, refusals, other formats, and texts memorised from the training data.
+  - Keep a record for each version with base and revision, data, configuration, template, gate and parent.
+  - Prepare a way back to the previous version, and practise it once.
+  milestones:
+  - id: m1
+    title: Decision to try
+    detail: Diagnosis, target, baselines, and a cost estimate over one year, including repeated runs.
+  - id: m2
+    title: Data and gate
+    detail: The dataset with its record, and the complete gate, already run on the unchanged base.
+  - id: m3
+    title: Training
+    detail: Runs with validation, the choice of a checkpoint under a forgetting limit, several seeds for the candidate.
+  - id: m4
+    title: Gate and release
+    detail: One look at the test set, side effects, flips read by a person, and a written decision.
+  - id: m5
+    title: Operation
+    detail: Serving with an exchangeable adapter, weekly sample with a running sum, calendar, and a practised rollback.
+  acceptance:
+  - The gate runs with one command, and gives the same decision for the same version twice in a row.
+  - The benefit is shown with an interval, weighted by the expected traffic, against the best prompt.
+  - Going back to the previous version takes less than five minutes, and was demonstrated.
+  - From the record alone, another person can name base, data and tests of the version in operation.
+  - A simulated decline of the quality raises the alarm, and random fluctuation over 20 weeks doesn't.
+  review:
+  - The decision document names a result at which you would have decided against fine-tuning.
+  - The lost tasks were read individually, and what they have in common is described.
+  - There's a plan for the day on which the base is no longer available.
+  - A deletion request for one source of the training data can be answered with a list of affected versions.

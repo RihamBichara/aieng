@@ -1,0 +1,200 @@
+projects:
+- id: s17-p1
+  label: Project 1
+  title: A Chat Back End That Forgets Nothing
+  tagline: Store conversations, stream answers, and lose neither a word nor a job when something is switched off.
+  after:
+  - s17-m03
+  overview: |
+    Build the back end of a chat application: conversations and messages in PostgreSQL, answers as
+    a stream that can be resumed, and slow work (a summary, a title, an export) as background jobs.
+    A fake model that writes one word every 50 milliseconds is enough, and better for tests than a
+    real one.
+
+    The special part is what you do with it afterwards: you switch things off. The browser in the
+    middle of an answer, the worker in the middle of a job, the web process during a deployment.
+    After each interruption, everything must continue or be cleanly marked as failed.
+
+    **Why this project:** a chat that works while nothing goes wrong is an afternoon's work. The
+    difference to a product lies in the interruptions.
+
+    :::info Concepts you will use
+    Module 1: lifespan, interface, idempotency. Module 2: resumable streams, limits, cache.
+    Module 3: tables, pool, transactions, jobs, outbox. Stage 7: streaming to users.
+    :::
+
+    ### Suggested structure
+    ```text
+    chat/
+    ├── app/                   # routes, dependencies, settings
+    ├── store/                 # SQL and migrations
+    ├── stream/                # event log, resuming
+    ├── worker/                # jobs, leases, retries
+    ├── fake_model.py          # slow, predictable, can fail on request
+    ├── tests/                 # including the interruptions
+    └── REPORT.md
+    ```
+  requirements:
+  - Store conversations, messages and answers in PostgreSQL, with migrations that can run while the service is in use.
+  - Send answers as server-sent events with numbers, and let a client continue after a broken connection without gaps or repeats.
+  - Accept an idempotency key when sending a message, so that a repeated request doesn't create a second answer.
+  - Run at least two kinds of background jobs with leases, limited retries and a place for jobs that finally failed.
+  - Don't hold a database connection while an answer is being written.
+  - Page through conversations and messages with a cursor, not with an offset.
+  milestones:
+  - id: m1
+    title: Tables and interface
+    detail: Migrations, conversations and messages, pages with a cursor.
+  - id: m2
+    title: Streams
+    detail: Event log, resuming, cancelling.
+  - id: m3
+    title: Jobs
+    detail: Worker with leases, retries, failed jobs.
+  - id: m4
+    title: Interruptions
+    detail: Stop each part under load, and correct what gets lost.
+  acceptance:
+  - A test cuts the connection at 20 random places, and the text put together by the client is identical each time.
+  - A worker that's killed in the middle of a job loses nothing, and the effect of the job occurs exactly once.
+  - Sending the same message twice at the same time leads to one message and one answer.
+  - With a pool of five connections, 50 answers can be written at the same time.
+  - A migration that adds a required column runs while requests are coming in, without errors.
+  review:
+  - The report lists every interruption that was tried, what happened at first, and what was changed.
+  - It says honestly what is still lost in the worst case, for example in a power cut.
+  - The tests run with one command and need neither a real model nor an account anywhere.
+
+- id: s17-p2
+  label: Project 2
+  title: Break In, Then Lock the Door
+  tagline: Attack your own service with tests, close every hole, and keep the attacks as a suite.
+  after:
+  - s17-m04
+  overview: |
+    Take a service of your own (Project 1 fits well) and give it accounts, roles, several customers
+    and limits. Then change sides. Write attacks as tests: reading other people's conversations,
+    forged tokens, old links, too many requests, forbidden fields, addresses inside your network.
+    An attack that succeeds is a find. Close the hole, and keep the test.
+
+    Attack **only your own service on your own computer**.
+
+    **Why this project:** most successful attacks on APIs need no tricks. Somebody changes a number
+    in an address. Whoever has searched for this once, sees it everywhere.
+
+    :::info Concepts you will use
+    Module 4: sign-in, permissions, limits, attacks. Module 3: transactions. Module 1: interface.
+    Stage 11: permissions of agents. Stage 9: filters by customer.
+    :::
+
+    ### Suggested structure
+    ```text
+    fortress/
+    ├── THREATS.md             # who, what, how; written first
+    ├── app/                   # the service
+    ├── policy.py              # all decisions about rights in one place
+    ├── attacks/               # one file per kind of attack
+    ├── limits/                # requests, tokens, money
+    └── REPORT.md
+    ```
+  requirements:
+  - Write down before you start who might want what from the service, and which data are worth protecting.
+  - Store passwords with a slow function made for them, or use a sign-in service; never store tokens or keys in readable form.
+  - Decide on permissions in one place, and test every route with every role and with a stranger.
+  - Limit requests per customer and tokens or money per day, correctly even with simultaneous requests.
+  - Write at least 25 attacks as tests, from at least six different kinds.
+  - Check addresses that users give you before your server opens them, also after redirects.
+  milestones:
+  - id: m1
+    title: Threats and sign-in
+    detail: List of threats, accounts, sessions or tokens, rotation.
+  - id: m2
+    title: Permissions
+    detail: One policy, a table of roles and routes, tests for all cells.
+  - id: m3
+    title: Limits
+    detail: Requests, tokens, money, simultaneous use.
+  - id: m4
+    title: Attacks
+    detail: At least 25 tests, finds, repairs.
+  acceptance:
+  - A test lists all routes automatically and fails if a new one has no rule.
+  - No answer reveals whether something exists that the person may not see.
+  - A used refresh token leads to the end of the whole session.
+  - 100 simultaneous requests against a limit of 10 let through exactly 10.
+  - The suite of attacks runs in under a minute with one command.
+  review:
+  - At least three real finds are described, with cause and repair.
+  - It's stated what the service doesn't protect against, and why that's acceptable or who has to take care of it.
+  - No real passwords, keys or personal data are in the repository or in the logs.
+
+- id: s17-final
+  label: Final Project
+  title: An AI Product, Ready for Users
+  tagline: Build the complete back end of an AI application, promise something, and keep the promise when parts fail.
+  after:
+  - s17-m05
+  overview: |
+    Choose an AI application you have built already: a question-and-answer system (`s10-final`), an
+    agent, a document reader (`s14-final`). Now it becomes a product: accounts, stored
+    conversations, streams, background work, limits, costs per customer, and a design that you can
+    justify to others.
+
+    Start with one program and one database. Every further part (Redis, a queue, a second service)
+    needs a reason with a number. At the end, switch off each part in turn, and show what users
+    still get.
+
+    **Why this project:** the model is a small part of an AI product. What people experience as
+    "good" or "unreliable" is decided mostly by what's around it.
+
+    :::info Concepts you will use
+    All modules. Stage 16: a server around a model, load tests. Stage 15: checking quality.
+    Stage 7: costs and fallbacks.
+    :::
+
+    ### Suggested structure
+    ```text
+    product/
+    ├── DESIGN.md              # requirements, numbers, decisions with reasons
+    ├── app/                   # web service
+    ├── worker/                # background work
+    ├── store/                 # migrations, queries
+    ├── model/                 # client with deadline, fallback, limits
+    ├── tests/                 # behaviour, attacks, failures
+    ├── load/                  # load test
+    └── REPORT.md
+    ```
+  requirements:
+  - Write the design first, with expected users, requests, data and costs, and a reason for every part.
+  - Give every request a deadline that all parts respect, including the model.
+  - Record tokens and costs per customer without losing or doubling entries, and enforce a budget.
+  - Move everything that takes longer than a few seconds and needs no immediate answer into jobs.
+  - Define for every part what users get when it's missing, and test it.
+  - Run at least two copies of the web service, and replace one while requests are running.
+  - Measure with an open load test, up to beyond the limit.
+  milestones:
+  - id: m1
+    title: Design
+    detail: Requirements, estimate, a drawing of the parts, decisions.
+  - id: m2
+    title: One complete path
+    detail: From sign-in to a stored, streamed answer.
+  - id: m3
+    title: Everything around it
+    detail: Jobs, limits, costs, permissions.
+  - id: m4
+    title: Failures and load
+    detail: Each part switched off once; load test; replacing a copy.
+  - id: m5
+    title: Report
+    detail: Promise, evidence, next step.
+  acceptance:
+  - With every part switched off in turn, the service either works in a reduced way or gives a clear error within the deadline.
+  - The sum of recorded tokens agrees with what the model client counted, also after failures.
+  - Replacing a copy breaks off no answer that would have finished within the drain time.
+  - At twice the planned load, the accepted requests keep the promise.
+  - A second person can start everything from the instructions with one command.
+  review:
+  - The design names two alternatives that were rejected, with reasons.
+  - Estimate and measurement are next to each other, with an explanation for large differences.
+  - At least one part was left out that seemed necessary at first, and it's described why it isn't.

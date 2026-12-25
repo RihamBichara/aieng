@@ -1,0 +1,200 @@
+projects:
+- id: s14-p1
+  label: Project 1
+  title: A Document Reader That Knows Its Limits
+  tagline: Turn photos and scans of documents into checked fields, each with its place on the page, and send what's uncertain to a person.
+  after:
+  - s14-m02
+  overview: |
+    Choose one kind of document: receipts, delivery notes, forms, certificates. Collect 60 to 150
+    pages, with permission or made by yourself: clean scans, crooked photos, bad copies. Build a
+    pipeline that delivers a fixed set of fields.
+
+    The aim isn't that it reads everything. The aim is that it **knows** when it hasn't read
+    something, and that a person can check each value in two seconds because they see the place.
+
+    **Why this project:** reading documents is one of the most common paid tasks in this field. The
+    difference between a demo and a product is what happens with page 73, the one with the coffee stain.
+
+    :::info Concepts you will use
+    Module 2: contrast, rotation, character errors, comparison of two readers, evidence, review
+    limits. Module 1: crops and coordinates. Stage 7: structured output, repair. Stage 10: layout
+    and tables. Stage 8: test sets.
+    :::
+
+    ### Suggested structure
+    ```text
+    reader/
+    ├── pages/                 # originals, with source and permission
+    ├── truth/                 # fields and places, labelled by hand
+    ├── prepare.py             # rotate, crop, contrast
+    ├── readers/               # at least two: an OCR engine and a vision model
+    ├── check.py               # rules, agreement, evidence
+    ├── review/                # a simple page: value next to its crop
+    ├── evaluate.py
+    └── REPORT.md
+    ```
+  requirements:
+  - Label fields and their places by hand, and split by issuer, not by page.
+  - Use two readers that make different mistakes, and compare them per field.
+  - Store for each value the page, the box and the text read there, and reject values without evidence.
+  - Choose the limit for automatic acceptance on validation data, for a stated permitted error rate.
+  - Mask or remove personal data in everything that's logged or shown in the report.
+  milestones:
+  - id: m1
+    title: Pages and truth
+    detail: Labelled pages with a guide, and the share of each kind of difficulty.
+  - id: m2
+    title: Two readers
+    detail: Character errors and field accuracy for each, by kind of page, with and without preparation.
+  - id: m3
+    title: Checks and evidence
+    detail: Rules, agreement and places. A list of what each check catches.
+  - id: m4
+    title: Review
+    detail: A page for people, the limit, and the time per document.
+  acceptance:
+  - Among the automatically accepted values, the error rate on the test set stays within the stated limit, given with an interval.
+  - For each value, one click shows the place on the page.
+  - An empty page, a photo of a cat and a document of another kind are recognised and refused.
+  - One command repeats the evaluation with the same numbers.
+  review:
+  - The report shows the ten worst pages, and explains for each which step failed.
+  - It's stated what the pipeline saves in working time, including the time for review.
+  - Pages from issuers that weren't in the development data are reported separately.
+
+- id: s14-p2
+  label: Project 2
+  title: Minutes from a Recording
+  tagline: Turn a recorded conversation into a transcript with speakers and times, and into minutes in which every statement can be played.
+  after:
+  - s14-m04
+  overview: |
+    Take recordings of conversations with several people: your own, with everybody's consent, or
+    public ones with a suitable licence. Two to five hours in total. Build a pipeline: find speech,
+    transcribe, assign speakers, and write minutes with decisions and tasks.
+
+    Each sentence in the minutes points to a moment in the recording. Whoever doubts it clicks and
+    listens. If there are slides or a video, use their pictures as a second source.
+
+    **Why this project:** you connect audio, language and, if you like, video, and you learn how
+    errors are passed on: a wrong speaker becomes a wrong task for a real person.
+
+    :::info Concepts you will use
+    Module 3: spectrograms, windows, invented sentences, word errors. Module 4: speakers, frames,
+    moments. Stage 8: faithful summaries. Stage 7: long tasks that survive a crash.
+    :::
+
+    ### Suggested structure
+    ```text
+    minutes/
+    ├── recordings/            # with consent or licence, not in the repository
+    ├── speech.py              # where is there speech?
+    ├── transcribe.py          # windows, joining, checks for inventions
+    ├── speakers.py            # segments, vectors, clusters
+    ├── minutes.py             # statements with places in the recording
+    ├── player/                # click a sentence, hear the moment
+    ├── evaluate.py            # word errors, speaker errors, supported statements
+    └── REPORT.md
+    ```
+  requirements:
+  - Write down who agreed to what, and delete recordings according to a stated rule.
+  - Correct at least 20 minutes of transcript by hand, with speakers and times, and use them as the truth.
+  - Detect invented and repeated text in quiet parts, and show the numbers with and without this check.
+  - Report word errors by speaker and by recording quality, not only as one mean.
+  - Every statement in the minutes has a time, and a check that the words there support it.
+  milestones:
+  - id: m1
+    title: Truth and baseline
+    detail: Corrected minutes of transcript, and word errors of an unchanged model.
+  - id: m2
+    title: Clean transcript
+    detail: Finding speech, joining windows, names and technical terms, checks for inventions.
+  - id: m3
+    title: Speakers
+    detail: Segments, vectors, clusters, and the speaker error with its three parts.
+  - id: m4
+    title: Minutes with places
+    detail: Decisions and tasks with links, and a random sample checked by hand.
+  acceptance:
+  - A ten-minute stretch without speech produces no text.
+  - In a random sample of 50 statements, the share that's supported by the recording is given with an interval.
+  - A run that was interrupted continues, without transcribing finished windows again.
+  - The names of speakers are assigned by a person, not guessed by the system.
+  review:
+  - It's shown which errors of the transcript reached the minutes, and which didn't.
+  - A listener can check a doubtful statement in less than ten seconds.
+  - It's stated for which recordings the system shouldn't be used.
+
+- id: s14-final
+  label: Final Project
+  title: Ask Your Pages, Pictures and Recordings
+  tagline: Build a question-answering system over a mixed collection, in which each answer shows its page region, picture or moment.
+  after:
+  - s14-m05
+  overview: |
+    Take a collection in which the answers aren't only in the text: manuals with drawings, reports
+    with charts, slides with recordings of the talk, catalogues with photos. At least 300 pages, and
+    if possible an hour of audio or video. Build a system that finds the right place, answers from
+    it, and shows it.
+
+    Compare at least two ways of searching: everything as text (with descriptions of the pictures),
+    and pages as pictures. Your numbers decide which is worth its cost, for which questions.
+
+    **Why this project:** real knowledge collections are mixed. Whoever can include drawings, tables
+    and recordings, and can prove that the answers are supported, solves problems at which plain
+    text retrieval fails.
+
+    :::info Concepts you will use
+    Everything from this stage. Stage 9: indexes, filters. Stage 10: hybrid search, reranking,
+    faithfulness, release gate. You can build on `s10-final`, on the reader from `s14-p1` and on
+    the transcripts from `s14-p2`.
+    :::
+
+    ### Suggested structure
+    ```text
+    ask/
+    ├── collection/            # sources, licences, versions
+    ├── ingest/
+    │   ├── pages.py           # text layer, OCR, page pictures, figures
+    │   ├── describe.py        # figures to text, marked as generated
+    │   └── recordings.py      # transcripts and frames with times
+    ├── search/                # text way, picture way, fusion
+    ├── answer/                # picture budget, answer, places
+    ├── tests/                 # questions by kind of evidence, blind baseline
+    ├── gate.py
+    └── REPORT.md
+    ```
+  requirements:
+  - Write at least 120 test questions, labelled by where the evidence is (text, table, figure, photo, recording, nowhere).
+  - Measure retrieval separately from answers, and both separately for each kind of evidence.
+  - Compare with a blind baseline that gets the question but no picture, and report the difference.
+  - Mark generated descriptions as generated, and show the original as evidence, never the description.
+  - Keep to a stated budget of picture tokens per question, and show how quality depends on it.
+  - Treat text inside pictures and recordings as data, and test this with at least ten attacks.
+  milestones:
+  - id: m1
+    title: Collection and questions
+    detail: Sources with licences, questions by kind of evidence, and the blind baseline.
+  - id: m2
+    title: Way one, everything as text
+    detail: Text layer, OCR, descriptions of figures, transcripts; retrieval measured.
+  - id: m3
+    title: Way two, pages as pictures
+    detail: Picture vectors, storage and time measured, compared question by question.
+  - id: m4
+    title: Answers with places
+    detail: Page regions and moments as evidence, budget, refusals.
+  - id: m5
+    title: Gate and report
+    detail: One look at the test set, attacks, costs, and a recommendation.
+  acceptance:
+  - Each answer shows at least one place, and a click opens exactly this region or moment.
+  - Questions without an answer in the collection are refused in at least 90% of cases.
+  - The report contains a table of retrieval and answer quality by kind of evidence and by way of searching.
+  - Costs and time per question are stated, including the preparation of the collection.
+  review:
+  - The recommendation says for which kind of questions which way is worth it.
+  - Wrong numbers read from charts are reported separately, with examples.
+  - A changed page is updated in all indexes, and the old picture is no longer found.
+  - Another person can follow five answers from the question to the pixel or second.

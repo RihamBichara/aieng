@@ -2324,3 +2324,877 @@ stage12:
       title: "What Does the Framework Really Send?"
     - id: s12-m05-l05
       title: "Choosing a Framework, and Being Able to Leave"
+
+stage13:
+  id: 13
+  title: "Model Fine-Tuning & Adaptation"
+  objective: "Adapt a pretrained model to a task of your own: choose the base, prepare or generate the data, train with SFT, LoRA, QLoRA and DPO within the memory you have, prove that the result is better and has broken nothing, and know when a prompt or retrieval would have been the better answer."
+  passMark: 80
+  finalSummary: "Choosing a base by measurement; new tokens, domain text and longer context; SFT runs, recipes and forgetting; memory and time; the family of small methods; LoRA's alpha, rank and targets; NF4 and training on a compressed base; what the PEFT library does, and many adapters on one base; formats, selection and splits; generated data and its filters; teacher and student; instruction mixtures, tool calls and reasoning; preference pairs and DPO; evaluation, regression and release; and the decision between prompt, RAG and fine-tuning."
+  finalDescription: "The final exam combines everything in Stage 13: bases, training runs, LoRA and QLoRA, data, preferences, evaluation and the decision whether to fine-tune. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s13-t-pretrained
+    title: "Pretrained Models"
+    lessons:
+    - s13-m01-l01
+    - s13-m01-l02
+  - id: s13-t-sft
+    title: "Supervised Fine-Tuning (SFT)"
+    exams:
+    - module: s13-m01
+      title: "Pretrained Models & Supervised Fine-Tuning Exam"
+      short: "Pretrained Models & Supervised Fine-Tuning"
+    lessons:
+    - s13-m01-l03
+    - s13-m01-l04
+    - s13-m01-l05
+  - id: s13-t-peft-methods
+    title: "Parameter-Efficient Fine-Tuning"
+    lessons:
+    - s13-m02-l01
+  - id: s13-t-lora
+    title: "LoRA"
+    lessons:
+    - s13-m02-l02
+    - s13-m02-l03
+  - id: s13-t-qlora
+    title: "QLoRA"
+    exams:
+    - module: s13-m02
+      title: "Parameter-Efficient Methods Exam"
+      short: "Parameter-Efficient Methods"
+    lessons:
+    - s13-m02-l04
+    - s13-m02-l05
+  - id: s13-t-peft
+    title: "PEFT"
+    lessons:
+    - s13-m03-l01
+    - s13-m03-l02
+  - id: s13-t-data
+    title: "Dataset Preparation"
+    exams:
+    - module: s13-m03
+      title: "The PEFT Library & Dataset Preparation Exam"
+      short: "The PEFT Library & Dataset Preparation"
+    lessons:
+    - s13-m03-l03
+    - s13-m03-l04
+  - id: s13-t-synthetic
+    title: "Synthetic Data Generation"
+    lessons:
+    - s13-m04-l01
+    - s13-m04-l02
+    - s13-m04-l03
+  - id: s13-t-instruction
+    title: "Instruction Tuning"
+    exams:
+    - module: s13-m04
+      title: "Synthetic Data & Instruction Tuning Exam"
+      short: "Synthetic Data & Instruction Tuning"
+    lessons:
+    - s13-m04-l04
+    - s13-m04-l05
+  - id: s13-t-dpo
+    title: "DPO"
+    lessons:
+    - s13-m05-l01
+    - s13-m05-l02
+  - id: s13-t-evaluation
+    title: "Fine-Tuning Evaluation"
+    lessons:
+    - s13-m05-l03
+    - s13-m05-l04
+  - id: s13-t-when
+    title: "When to Fine-Tune vs RAG"
+    exams:
+    - module: s13-m05
+      title: "DPO, Evaluation & the Decision Exam"
+      short: "DPO, Evaluation & the Decision"
+    lessons:
+    - s13-m05-l05
+    - s13-m05-l06
+  modules:
+  - id: s13-m01
+    num: 1
+    title: "Pretrained Models & Supervised Fine-Tuning"
+    outcome: "Choose a starting point by measurement, change a base model with care, and plan, run and size a supervised fine-tune."
+    lessons:
+    - id: s13-m01-l01
+      title: "Choosing a Starting Point"
+    - id: s13-m01-l02
+      title: "Changing the Base: New Tokens, New Domain, Longer Context"
+    - id: s13-m01-l03
+      title: "SFT: One Run from Data to Checkpoint"
+    - id: s13-m01-l04
+      title: "SFT: Learning Rate, Epochs, Forgetting"
+    - id: s13-m01-l05
+      title: "Will It Fit? Memory and Time"
+  - id: s13-m02
+    num: 2
+    title: "Parameter-Efficient Methods"
+    outcome: "Compare the small methods, understand what rank, alpha and learning rate do in LoRA, and train on top of a 4-bit base."
+    lessons:
+    - id: s13-m02-l01
+      title: "A Map of the Small Methods"
+    - id: s13-m02-l02
+      title: "LoRA: Alpha, Rank and Learning Rate"
+    - id: s13-m02-l03
+      title: "LoRA: Where, and How Much?"
+    - id: s13-m02-l04
+      title: "QLoRA: Four Bits per Weight"
+    - id: s13-m02-l05
+      title: "QLoRA: Training on a Compressed Base"
+  - id: s13-m03
+    num: 3
+    title: "The PEFT Library & Dataset Preparation"
+    outcome: "Know what a PEFT library changes in a model, run many adapters on one base, and turn raw records into training data you can defend."
+    lessons:
+    - id: s13-m03-l01
+      title: "PEFT: What the Library Does to Your Model"
+    - id: s13-m03-l02
+      title: "PEFT: Many Adapters, One Base"
+    - id: s13-m03-l03
+      title: "Formats: From Records to Training Examples"
+    - id: s13-m03-l04
+      title: "Which Examples, and How Many?"
+  - id: s13-m04
+    num: 4
+    title: "Synthetic Data & Instruction Tuning"
+    outcome: "Generate training data and filter it strictly, let a small model learn from a large one, and tune a model to follow instructions, hold conversations and use tools."
+    lessons:
+    - id: s13-m04-l01
+      title: "Generating Training Data"
+    - id: s13-m04-l02
+      title: "Filtering What Was Generated"
+    - id: s13-m04-l03
+      title: "Teacher and Student"
+    - id: s13-m04-l04
+      title: "Instruction Tuning: Mixtures, Turns, Refusals"
+    - id: s13-m04-l05
+      title: "Teaching Tool Calls and Reasoning"
+  - id: s13-m05
+    num: 5
+    title: "DPO, Evaluation & the Decision"
+    outcome: "Collect preferences, run DPO and read its curves, prove that a fine-tune is better and has broken nothing, and decide whether to fine-tune at all."
+    lessons:
+    - id: s13-m05-l01
+      title: "Preference Data: Pairs That Teach Something"
+    - id: s13-m05-l02
+      title: "DPO in Practice"
+    - id: s13-m05-l03
+      title: "Is the Fine-Tune Better?"
+    - id: s13-m05-l04
+      title: "What Did It Break? The Release Gate"
+    - id: s13-m05-l05
+      title: "Prompt, RAG, or Fine-Tuning?"
+    - id: s13-m05-l06
+      title: "The Life of a Fine-Tuned Model"
+stage14:
+  id: 14
+  title: "Multimodal AI Engineering"
+  objective: "Build systems that see, hear and speak: understand how pictures, sound and video become tokens, read documents with evidence for every field, transcribe and synthesise speech, search pictures with words, generate images, and answer questions from pages, with measurements that show where a model only guesses."
+  passMark: 80
+  finalSummary: "Patches, vision encoders and projectors; resolution, tiles and positions in several dimensions; boxes, crops and tests against guessing; preparing scans, CTC and character errors; vision models for pages, and fields with evidence; spectrograms, Whisper and its inventions; live transcription and word errors; speech synthesis, codecs and delay; sounds and speakers; frames and moments in video; common spaces for pictures and words, and the gap between them; latents, diffusion, samplers, guidance and flow; and retrieval over pages with text, tables and figures."
+  finalDescription: "The final exam combines everything in Stage 14: vision-language models, documents, speech, audio, video, embeddings, image generation and multimodal retrieval. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s14-t-vlm
+    title: "Vision-Language Models"
+    lessons:
+    - s14-m01-l01
+    - s14-m01-l02
+    - s14-m01-l03
+  - id: s14-t-image
+    title: "Image Understanding"
+    exams:
+    - module: s14-m01
+      title: "Vision-Language Models & Image Understanding Exam"
+      short: "Vision-Language Models & Image Understanding"
+    lessons:
+    - s14-m01-l04
+    - s14-m01-l05
+  - id: s14-t-ocr
+    title: "OCR & Document Intelligence"
+    exams:
+    - module: s14-m02
+      title: "OCR & Document Intelligence Exam"
+      short: "OCR & Document Intelligence"
+    lessons:
+    - s14-m02-l01
+    - s14-m02-l02
+    - s14-m02-l03
+    - s14-m02-l04
+  - id: s14-t-stt
+    title: "Speech-to-Text"
+    lessons:
+    - s14-m03-l01
+    - s14-m03-l02
+    - s14-m03-l03
+  - id: s14-t-tts
+    title: "Text-to-Speech"
+    exams:
+    - module: s14-m03
+      title: "Speech: Recognition & Synthesis Exam"
+      short: "Speech: Recognition & Synthesis"
+    lessons:
+    - s14-m03-l04
+    - s14-m03-l05
+  - id: s14-t-audio
+    title: "Audio Understanding"
+    lessons:
+    - s14-m04-l01
+    - s14-m04-l02
+  - id: s14-t-video
+    title: "Video Understanding"
+    lessons:
+    - s14-m04-l03
+    - s14-m04-l04
+  - id: s14-t-embeddings
+    title: "Multimodal Embeddings"
+    exams:
+    - module: s14-m04
+      title: "Audio, Video & Multimodal Embeddings Exam"
+      short: "Audio, Video & Multimodal Embeddings"
+    lessons:
+    - s14-m04-l05
+    - s14-m04-l06
+  - id: s14-t-generation
+    title: "Image Generation Models"
+    lessons:
+    - s14-m05-l01
+    - s14-m05-l02
+  - id: s14-t-diffusion
+    title: "Diffusion Models"
+    lessons:
+    - s14-m05-l03
+    - s14-m05-l04
+  - id: s14-t-rag
+    title: "Multimodal RAG"
+    exams:
+    - module: s14-m05
+      title: "Image Generation, Diffusion & Multimodal RAG Exam"
+      short: "Image Generation, Diffusion & Multimodal RAG"
+    lessons:
+    - s14-m05-l05
+    - s14-m05-l06
+  modules:
+  - id: s14-m01
+    num: 1
+    title: "Vision-Language Models & Image Understanding"
+    outcome: "Follow a picture from pixels to tokens, estimate what it costs and what gets lost, work with boxes and crops, and test whether a model really looks."
+    lessons:
+    - id: s14-m01-l01
+      title: "From Pixels to Tokens: The Vision Encoder"
+    - id: s14-m01-l02
+      title: "Connecting Eyes and Language"
+    - id: s14-m01-l03
+      title: "Resolution, Tiles and Positions"
+    - id: s14-m01-l04
+      title: "Asking About Images: Boxes, Points, Crops"
+    - id: s14-m01-l05
+      title: "Does the Model Really See It?"
+  - id: s14-m02
+    num: 2
+    title: "OCR & Document Intelligence"
+    outcome: "Prepare a scan, understand how a line is read, use vision models on whole pages without trusting them blindly, and deliver fields with evidence."
+    lessons:
+    - id: s14-m02-l01
+      title: "Preparing a Page: Contrast, Rotation, Lines"
+    - id: s14-m02-l02
+      title: "Reading a Line: CTC and Character Errors"
+    - id: s14-m02-l03
+      title: "The Page as a Picture: Vision Models for Documents"
+    - id: s14-m02-l04
+      title: "From Document to Checked Fields"
+  - id: s14-m03
+    num: 3
+    title: "Speech: Recognition & Synthesis"
+    outcome: "Turn sound into features and text, catch invented sentences, transcribe live, and build a voice that answers in time."
+    lessons:
+    - id: s14-m03-l01
+      title: "From Sound Wave to Spectrogram"
+    - id: s14-m03-l02
+      title: "Whisper: Windows, Timestamps, Invented Sentences"
+    - id: s14-m03-l03
+      title: "Transcribing Live, and Measuring It"
+    - id: s14-m03-l04
+      title: "From Text to Sound"
+    - id: s14-m03-l05
+      title: "A Voice That Answers in Time"
+  - id: s14-m04
+    num: 4
+    title: "Audio, Video & Multimodal Embeddings"
+    outcome: "Recognise sounds and speakers, choose the right frames of a video, find moments, and search pictures with words in one common space."
+    lessons:
+    - id: s14-m04-l01
+      title: "What Is That Sound?"
+    - id: s14-m04-l02
+      title: "Who Speaks When?"
+    - id: s14-m04-l03
+      title: "Video: Which Frames?"
+    - id: s14-m04-l04
+      title: "Video: When Did It Happen?"
+    - id: s14-m04-l05
+      title: "One Space for Pictures and Words"
+    - id: s14-m04-l06
+      title: "Searching with Pictures"
+  - id: s14-m05
+    num: 5
+    title: "Image Generation, Diffusion & Multimodal RAG"
+    outcome: "Understand how pictures are generated, steer and check them, and answer questions from pages with text, tables and figures."
+    lessons:
+    - id: s14-m05-l01
+      title: "How Machines Make Pictures"
+    - id: s14-m05-l02
+      title: "Ordering a Picture: Prompts, Edits, Checks"
+    - id: s14-m05-l03
+      title: "Diffusion: Adding Noise, Learning to Remove It"
+    - id: s14-m05-l04
+      title: "Diffusion: Samplers, Guidance, Flow"
+    - id: s14-m05-l05
+      title: "Three Ways to Search Pages with Pictures"
+    - id: s14-m05-l06
+      title: "Answers from Pages: Evidence, Budget, Tests"
+stage15:
+  id: 15
+  title: "AI Evaluation & Testing"
+  objective: "Find out whether an AI system is good enough, and notice when it stops being so: plan evaluations from the possible damage, test the code around a model, build judges and datasets you can trust, measure answers, retrieval, agents and people's ratings, and keep measuring after release."
+  passMark: 80
+  finalSummary: "Goals, damage and decisions; tests with fakes, properties and pass rates; judges, their bias and drift; gold answers, samples of reality and public benchmarks; comparing answers, confidence and abstaining; claims and sources, context precision, inventions and detectors; RAG diagnosis, first errors of agents, simulated users; guidelines, agreement and many raters; flips, suites and costs; offline against online, experiments; and traces as a source of new tests."
+  finalDescription: "The final exam combines everything in Stage 15: planning, testing, judges, datasets, answer quality, RAG, agents, human ratings, regression tests, online experiments and traces. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s15-t-why
+    title: "Why AI Evaluation Matters"
+    lessons:
+    - s15-m01-l01
+    - s15-m01-l02
+  - id: s15-t-tests
+    title: "Unit & Integration Testing"
+    exams:
+    - module: s15-m01
+      title: "Why Evaluate, and Testing the Code Exam"
+      short: "Why Evaluate, and Testing the Code"
+    lessons:
+    - s15-m01-l03
+    - s15-m01-l04
+  - id: s15-t-judge
+    title: "LLM-as-a-Judge"
+    lessons:
+    - s15-m02-l01
+    - s15-m02-l02
+  - id: s15-t-golden
+    title: "Golden Datasets"
+    lessons:
+    - s15-m02-l03
+  - id: s15-t-datasets
+    title: "Evaluation Datasets"
+    exams:
+    - module: s15-m02
+      title: "Judges and Data Exam"
+      short: "Judges and Data"
+    lessons:
+    - s15-m02-l04
+    - s15-m02-l05
+  - id: s15-t-accuracy
+    title: "Model Accuracy"
+    lessons:
+    - s15-m03-l01
+    - s15-m03-l02
+  - id: s15-t-faithful
+    title: "Faithfulness & Groundedness"
+    lessons:
+    - s15-m03-l03
+  - id: s15-t-relevance
+    title: "Relevance & Context Precision"
+    lessons:
+    - s15-m03-l04
+  - id: s15-t-halluc
+    title: "Hallucination Detection"
+    exams:
+    - module: s15-m03
+      title: "Judging Answers Exam"
+      short: "Judging Answers"
+    lessons:
+    - s15-m03-l05
+    - s15-m03-l06
+  - id: s15-t-rag
+    title: "RAG Evaluation"
+    lessons:
+    - s15-m04-l01
+  - id: s15-t-agents
+    title: "Agent Evaluation"
+    lessons:
+    - s15-m04-l02
+    - s15-m04-l03
+  - id: s15-t-human
+    title: "Human Evaluation"
+    exams:
+    - module: s15-m04
+      title: "RAG, Agents and People Exam"
+      short: "RAG, Agents and People"
+    lessons:
+    - s15-m04-l04
+    - s15-m04-l05
+  - id: s15-t-regression
+    title: "Regression Testing"
+    lessons:
+    - s15-m05-l01
+    - s15-m05-l02
+  - id: s15-t-online
+    title: "Online & Offline Evaluation"
+    lessons:
+    - s15-m05-l03
+    - s15-m05-l04
+  - id: s15-t-observe
+    title: "Evals & Observability"
+    exams:
+    - module: s15-m05
+      title: "Evaluation in Operation Exam"
+      short: "Evaluation in Operation"
+    lessons:
+    - s15-m05-l05
+  modules:
+  - id: s15-m01
+    num: 1
+    title: "Why Evaluate, and Testing the Code"
+    outcome: "Say what an evaluation must decide, plan it from the possible damage, and test the ordinary code around a model without a model."
+    lessons:
+    - id: s15-m01-l01
+      title: "What a Demo Doesn't Show"
+    - id: s15-m01-l02
+      title: "From a Goal to a Plan"
+    - id: s15-m01-l03
+      title: "Unit Tests Around a Model"
+    - id: s15-m01-l04
+      title: "Integration Tests with Real Models"
+  - id: s15-m02
+    num: 2
+    title: "Judges and Data"
+    outcome: "Build a judge and know its errors, write gold answers that survive disputes, and draw test cases that represent reality."
+    lessons:
+    - id: s15-m02-l01
+      title: "Building a Judge"
+    - id: s15-m02-l02
+      title: "Can You Trust the Judge?"
+    - id: s15-m02-l03
+      title: "A Golden Dataset"
+    - id: s15-m02-l04
+      title: "A Sample of Reality"
+    - id: s15-m02-l05
+      title: "Public Benchmarks, Read Critically"
+  - id: s15-m03
+    num: 3
+    title: "Judging Answers"
+    outcome: "Measure whether answers are right, supported, on topic and honest about their uncertainty, and find inventions at a known price."
+    lessons:
+    - id: s15-m03-l01
+      title: "Right or Wrong? Comparing Answers"
+    - id: s15-m03-l02
+      title: "When the Model Says \"90% Sure\""
+    - id: s15-m03-l03
+      title: "Is It in the Source?"
+    - id: s15-m03-l04
+      title: "On Topic, and with the Right Context"
+    - id: s15-m03-l05
+      title: "Inventions Without a Source"
+    - id: s15-m03-l06
+      title: "A Detector in Operation"
+  - id: s15-m04
+    num: 4
+    title: "RAG, Agents and People"
+    outcome: "Read the measures of a RAG system as a diagnosis, find the first wrong step of an agent, simulate users, and get reliable labels from people."
+    lessons:
+    - id: s15-m04-l01
+      title: "RAG: Which Number Means What?"
+    - id: s15-m04-l02
+      title: "Agents: Where Did It Go Wrong?"
+    - id: s15-m04-l03
+      title: "Agents and Simulated Users"
+    - id: s15-m04-l04
+      title: "People as Judges: Guidelines and Agreement"
+    - id: s15-m04-l05
+      title: "Many Raters, One Truth"
+  - id: s15-m05
+    num: 5
+    title: "Evaluation in Operation"
+    outcome: "Notice what got worse, run a suite with every change, check whether offline numbers predict reality, experiment with users, and learn from traces."
+    lessons:
+    - id: s15-m05-l01
+      title: "What Got Worse?"
+    - id: s15-m05-l02
+      title: "A Suite for Every Change"
+    - id: s15-m05-l03
+      title: "Do Offline Numbers Predict Reality?"
+    - id: s15-m05-l04
+      title: "Experiments with Real Users"
+    - id: s15-m05-l05
+      title: "Traces That Can Be Judged"
+stage16:
+  id: 16
+  title: "AI Infrastructure & Inference Engineering"
+  objective: "Run language models yourself, for many people at once: understand what an engine does in each step, calculate speed and memory before you rent a GPU, make models smaller without fooling yourself, operate vLLM, SGLang, Ollama or TensorRT-LLM with settings you understand, and plan from traffic to machines."
+  passMark: 80
+  finalSummary: "Prefill and decode, cache size and reuse; continuous batching, scheduling, blocks and shared prefixes; speculative decoding; quantisation, pruning and distillation; servers, adapters and the four engines; GPU memory, load tests, capacity; and models on several GPUs."
+  finalDescription: "The final exam combines everything in Stage 16: how answers are made, cache and scheduling, paged memory, speculation, smaller models, serving engines, memory budgets, load tests and distributed inference. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s16-t-basics
+    title: "LLM Inference Fundamentals"
+    lessons:
+    - s16-m01-l01
+    - s16-m01-l02
+  - id: s16-t-phases
+    title: "Prefill vs Decode"
+    lessons:
+    - s16-m01-l03
+  - id: s16-t-cache
+    title: "KV Cache Management"
+    exams:
+    - module: s16-m01
+      title: "How an Answer Is Made Exam"
+      short: "How an Answer Is Made"
+    lessons:
+    - s16-m01-l04
+    - s16-m01-l05
+  - id: s16-t-batching
+    title: "Continuous Batching"
+    lessons:
+    - s16-m02-l01
+    - s16-m02-l02
+  - id: s16-t-paged
+    title: "PagedAttention"
+    lessons:
+    - s16-m02-l03
+    - s16-m02-l04
+  - id: s16-t-spec
+    title: "Speculative Decoding"
+    exams:
+    - module: s16-m02
+      title: "Many Requests at Once Exam"
+      short: "Many Requests at Once"
+    lessons:
+    - s16-m02-l05
+    - s16-m02-l06
+  - id: s16-t-quant
+    title: "Quantization"
+    lessons:
+    - s16-m03-l01
+    - s16-m03-l02
+    - s16-m03-l03
+    - s16-m03-l04
+  - id: s16-t-prune
+    title: "Model Pruning"
+    lessons:
+    - s16-m03-l05
+  - id: s16-t-distil
+    title: "Knowledge Distillation"
+    exams:
+    - module: s16-m03
+      title: "Smaller Models Exam"
+      short: "Smaller Models"
+    lessons:
+    - s16-m03-l06
+  - id: s16-t-serving
+    title: "Model Serving"
+    lessons:
+    - s16-m04-l01
+    - s16-m04-l02
+  - id: s16-t-vllm
+    title: "vLLM"
+    lessons:
+    - s16-m04-l03
+  - id: s16-t-sglang
+    title: "SGLang"
+    lessons:
+    - s16-m04-l04
+  - id: s16-t-ollama
+    title: "Ollama"
+    lessons:
+    - s16-m04-l05
+  - id: s16-t-tensorrt
+    title: "TensorRT-LLM"
+    exams:
+    - module: s16-m04
+      title: "Engines and Servers Exam"
+      short: "Engines and Servers"
+    lessons:
+    - s16-m04-l06
+  - id: s16-t-memory
+    title: "GPU Memory Management"
+    lessons:
+    - s16-m05-l01
+  - id: s16-t-speed
+    title: "Latency & Throughput Optimization"
+    lessons:
+    - s16-m05-l02
+    - s16-m05-l03
+  - id: s16-t-distributed
+    title: "Distributed Inference Basics"
+    exams:
+    - module: s16-m05
+      title: "Memory, Speed, Scale Exam"
+      short: "Memory, Speed, Scale"
+    lessons:
+    - s16-m05-l04
+    - s16-m05-l05
+  modules:
+  - id: s16-m01
+    num: 1
+    title: "How an Answer Is Made"
+    outcome: "Follow a request through an engine, estimate its speed and memory from the model's configuration, and reuse what has already been calculated."
+    lessons:
+    - id: s16-m01-l01
+      title: "The Life of a Request"
+    - id: s16-m01-l02
+      title: "How Fast Can It Get?"
+    - id: s16-m01-l03
+      title: "Two Kinds of Work: Prefill and Decode"
+    - id: s16-m01-l04
+      title: "What the Cache Costs"
+    - id: s16-m01-l05
+      title: "Keep, Reuse, Throw Away"
+  - id: s16-m02
+    num: 2
+    title: "Many Requests at Once"
+    outcome: "Build the scheduler and the memory management that let one GPU serve many people, and know when guessing ahead pays."
+    lessons:
+    - id: s16-m02-l01
+      title: "Batches That Never Wait"
+    - id: s16-m02-l02
+      title: "The Scheduler's Rules"
+    - id: s16-m02-l03
+      title: "Blocks Instead of Reservations"
+    - id: s16-m02-l04
+      title: "Sharing Blocks Safely"
+    - id: s16-m02-l05
+      title: "Guess and Check"
+    - id: s16-m02-l06
+      title: "When Guessing Pays"
+  - id: s16-m03
+    num: 3
+    title: "Smaller Models"
+    outcome: "Make a model smaller by rounding, leaving out or teaching a smaller one, and measure honestly what it costs."
+    lessons:
+    - id: s16-m03-l01
+      title: "Numbers on a Grid"
+    - id: s16-m03-l02
+      title: "Rounding with Example Data"
+    - id: s16-m03-l03
+      title: "Activations, FP8 and Training for Rounding"
+    - id: s16-m03-l04
+      title: "Formats, and Which One to Choose"
+    - id: s16-m03-l05
+      title: "Leaving Things Out"
+    - id: s16-m03-l06
+      title: "A Small Model Learns from a Large One"
+  - id: s16-m04
+    num: 4
+    title: "Engines and Servers"
+    outcome: "Put a server around an engine, check that the right model runs in it, and choose between vLLM, SGLang, Ollama and TensorRT-LLM."
+    lessons:
+    - id: s16-m04-l01
+      title: "A Server Around the Engine"
+    - id: s16-m04-l02
+      title: "The Right Model, the Right Adapter"
+    - id: s16-m04-l03
+      title: "vLLM: Settings You Understand"
+    - id: s16-m04-l04
+      title: "SGLang: A Tree of Prefixes"
+    - id: s16-m04-l05
+      title: "Ollama: One Computer, Few Users"
+    - id: s16-m04-l06
+      title: "TensorRT-LLM, and How to Choose"
+  - id: s16-m05
+    num: 5
+    title: "Memory, Speed, Scale"
+    outcome: "Budget GPU memory, measure under honest load, plan from traffic to machines, and spread a model over several GPUs."
+    lessons:
+    - id: s16-m05-l01
+      title: "Where the GPU's Memory Goes"
+    - id: s16-m05-l02
+      title: "Measuring Under Load"
+    - id: s16-m05-l03
+      title: "From Traffic to a Plan"
+    - id: s16-m05-l04
+      title: "One Model on Several GPUs"
+    - id: s16-m05-l05
+      title: "Many Copies, Separate Phases"
+stage17:
+  id: 17
+  title: "Backend Engineering for AI"
+  objective: "Build the program around the model: a web service with accounts, stored conversations, streams that survive a broken line, background jobs, queues, limits and protection, and an architecture that stays useful when a part fails."
+  passMark: 80
+  finalSummary: "FastAPI and Flask; interfaces that can grow; streams and WebSockets; asynchronous work and backpressure; caches and Redis; PostgreSQL with pools, migrations and concurrent changes; jobs, queues and the outbox; sign-in, permissions, limits and typical attacks; services and the architecture of AI products."
+  finalDescription: "The final exam combines everything in Stage 17: web services, interfaces, streams, caches, databases, background work, messages, sign-in and permissions, limits, attacks, and the architecture of AI applications. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s17-t-fastapi
+    title: "FastAPI"
+    lessons:
+    - s17-m01-l01
+    - s17-m01-l02
+  - id: s17-t-flask
+    title: "Flask"
+    lessons:
+    - s17-m01-l03
+  - id: s17-t-rest
+    title: "REST APIs"
+    exams:
+    - module: s17-m01
+      title: "A Service That Behaves Exam"
+      short: "A Service That Behaves"
+    lessons:
+    - s17-m01-l04
+    - s17-m01-l05
+  - id: s17-t-stream
+    title: "WebSockets & Streaming"
+    lessons:
+    - s17-m02-l01
+    - s17-m02-l02
+  - id: s17-t-async
+    title: "Async Processing"
+    lessons:
+    - s17-m02-l03
+    - s17-m02-l04
+  - id: s17-t-redis
+    title: "Redis & Caching"
+    exams:
+    - module: s17-m02
+      title: "Streams, Waiting, Caches Exam"
+      short: "Streams, Waiting, Caches"
+    lessons:
+    - s17-m02-l05
+    - s17-m02-l06
+  - id: s17-t-postgres
+    title: "PostgreSQL"
+    lessons:
+    - s17-m03-l01
+    - s17-m03-l02
+    - s17-m03-l03
+  - id: s17-t-jobs
+    title: "Background Jobs"
+    lessons:
+    - s17-m03-l04
+    - s17-m03-l05
+  - id: s17-t-queues
+    title: "Message Queues"
+    exams:
+    - module: s17-m03
+      title: "Data, Jobs, Messages Exam"
+      short: "Data, Jobs, Messages"
+    lessons:
+    - s17-m03-l06
+    - s17-m03-l07
+  - id: s17-t-auth
+    title: "Authentication & Authorization"
+    lessons:
+    - s17-m04-l01
+    - s17-m04-l02
+    - s17-m04-l03
+  - id: s17-t-limits
+    title: "Rate Limiting"
+    lessons:
+    - s17-m04-l04
+  - id: s17-t-security
+    title: "API Security"
+    exams:
+    - module: s17-m04
+      title: "Protecting the Service Exam"
+      short: "Protecting the Service"
+    lessons:
+    - s17-m04-l05
+    - s17-m04-l06
+  - id: s17-t-services
+    title: "Microservices Basics"
+    lessons:
+    - s17-m05-l01
+    - s17-m05-l02
+  - id: s17-t-arch
+    title: "AI Application Architecture"
+    exams:
+    - module: s17-m05
+      title: "The Whole System Exam"
+      short: "The Whole System"
+    lessons:
+    - s17-m05-l03
+    - s17-m05-l04
+  modules:
+  - id: s17-m01
+    num: 1
+    title: "A Service That Behaves"
+    outcome: "Build a web service that starts, serves and stops cleanly, and whose interface can grow without breaking its users."
+    lessons:
+    - id: s17-m01-l01
+      title: "Start, Serve, Stop"
+    - id: s17-m01-l02
+      title: "Threads, the Loop, and Waiting Users"
+    - id: s17-m01-l03
+      title: "Flask: One Request, One Worker"
+    - id: s17-m01-l04
+      title: "An Interface for Conversations"
+    - id: s17-m01-l05
+      title: "Changing an API Without Breaking Anyone"
+  - id: s17-m02
+    num: 2
+    title: "Streams, Waiting, Caches"
+    outcome: "Send answers that survive a broken line, wait for many things at once without drowning, and reuse results you can believe."
+    lessons:
+    - id: s17-m02-l01
+      title: "A Stream That Survives a Broken Line"
+    - id: s17-m02-l02
+      title: "WebSockets: Both Sides Talk"
+    - id: s17-m02-l03
+      title: "Waiting for Many Things at Once"
+    - id: s17-m02-l04
+      title: "When More Arrives Than Fits"
+    - id: s17-m02-l05
+      title: "A Cache You Can Believe"
+    - id: s17-m02-l06
+      title: "Redis: Shared Memory for Many Processes"
+  - id: s17-m03
+    num: 3
+    title: "Data, Jobs, Messages"
+    outcome: "Store conversations safely while many people write at once, and move slow work into jobs and queues that lose nothing."
+    lessons:
+    - id: s17-m03-l01
+      title: "Tables for Conversations, and How They Change"
+    - id: s17-m03-l02
+      title: "A Pool of Connections"
+    - id: s17-m03-l03
+      title: "Two at the Same Time"
+    - id: s17-m03-l04
+      title: "Answer Now, Work Later"
+    - id: s17-m03-l05
+      title: "Jobs That Fail, Repeat and Wait Their Turn"
+    - id: s17-m03-l06
+      title: "Queues and Logs"
+    - id: s17-m03-l07
+      title: "Saved and Sent: The Outbox"
+  - id: s17-m04
+    num: 4
+    title: "Protecting the Service"
+    outcome: "Know who's asking, decide what they may do, limit what they can use, and recognise the usual attacks."
+    lessons:
+    - id: s17-m04-l01
+      title: "Passwords, Sessions, Tokens"
+    - id: s17-m04-l02
+      title: "Signing In with Someone Else"
+    - id: s17-m04-l03
+      title: "Who May Do What?"
+    - id: s17-m04-l04
+      title: "Fair Limits"
+    - id: s17-m04-l05
+      title: "How APIs Are Attacked"
+    - id: s17-m04-l06
+      title: "Addresses and Callers You Don't Know"
+  - id: s17-m05
+    num: 5
+    title: "The Whole System"
+    outcome: "Cut a system in sensible places, connect the parts so that failures stay small, and plan the back end of an AI product."
+    lessons:
+    - id: s17-m05-l01
+      title: "One Program or Many?"
+    - id: s17-m05-l02
+      title: "Calls Between Services"
+    - id: s17-m05-l03
+      title: "The Path of a Question"
+    - id: s17-m05-l04
+      title: "When Parts Fail and Load Grows"

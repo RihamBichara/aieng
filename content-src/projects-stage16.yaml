@@ -1,0 +1,201 @@
+projects:
+- id: s16-p1
+  label: Project 1
+  title: An Engine in Miniature
+  tagline: Build a small inference engine that serves many requests at once, and prove that every answer is still right.
+  after:
+  - s16-m02
+  overview: |
+    Take a small open model (or a tiny one with random weights) and write the engine around it
+    yourself: a waiting line, a scheduler, a cache in blocks, shared beginnings, and prefill in
+    pieces. The model may come from a library. Everything that decides who calculates when, and
+    where the cache lies, comes from you.
+
+    Speed isn't the goal; correctness and insight are. Your engine must give exactly the same
+    answers as the simplest possible loop, one request at a time.
+
+    **Why this project:** whoever has written a scheduler and a block manager reads the metrics of a
+    real engine differently. "Pre-emptions: 40 per minute" is then no longer a riddle.
+
+    :::info Concepts you will use
+    Module 1: life of a request, prefill and decode, size of the cache, reuse. Module 2: continuous
+    batches, scheduling, blocks, shared pages, speculation. Stage 6: attention and cache.
+    :::
+
+    ### Suggested structure
+    ```text
+    engine/
+    ├── reference.py           # one request at a time; the measure of correctness
+    ├── blocks.py              # block manager with counters and names
+    ├── scheduler.py           # admission, budget, pre-emption
+    ├── runner.py              # one step of the model for a mixed batch
+    ├── engine.py              # add, step, cancel
+    ├── tests/                 # random schedules, invariants
+    ├── measure.py             # first token, gaps, throughput, hit rate
+    └── REPORT.md
+    ```
+  requirements:
+  - Write the simple reference loop first, and compare every later version with it, token by token at temperature 0.
+  - Let requests join and leave in every step, with a budget of tokens per step and prefill in pieces.
+  - Manage the cache in blocks with counters, share whole blocks of equal beginnings, and evict unused ones.
+  - Handle a full cache by pre-empting a request that is continued correctly later.
+  - Support cancelling at any time, including while waiting and in the middle of a prefill.
+  - Measure time to first token, the longest gap, throughput and hit rate for at least three different loads.
+  milestones:
+  - id: m1
+    title: Reference and runner
+    detail: The simple loop, and a step for several requests of different lengths.
+  - id: m2
+    title: Scheduler
+    detail: Continuous batches, a budget, prefill in pieces.
+  - id: m3
+    title: Blocks
+    detail: Counters, shared beginnings, eviction, pre-emption.
+  - id: m4
+    title: Measurements
+    detail: Three loads, with each function switched on and off separately.
+  acceptance:
+  - For at least 200 random requests with random arrival times, all answers agree with the reference loop.
+  - After each step, a test confirms that no block is lost, used twice by mistake, or free and in use at once.
+  - With a cache that's far too small, all requests still finish, and the report shows the price.
+  - A long prompt doesn't lengthen the gaps of other requests beyond a stated limit.
+  - Requests of different customers never share blocks.
+  review:
+  - At least one real mistake that the comparison with the reference found is described.
+  - It's shown which function helps which load, and one load for which it brings nothing.
+  - Differences caused by rounding in batches of different sizes are explained and not hidden.
+
+- id: s16-p2
+  label: Project 2
+  title: Half the Size, Same Quality?
+  tagline: Make a model smaller in several ways, and find out honestly what was lost.
+  after:
+  - s16-m03
+  overview: |
+    Choose a small open model and a task for which you have test cases. Make at least four smaller
+    versions of it: different numbers of bits, different methods, perhaps one with fewer layers or a
+    small student. Then answer the question that the file size doesn't answer: for whom has it
+    become worse, and is that acceptable?
+
+    It's enough to use a model with one or two billion parameters, or even fewer, on a normal
+    computer. If you have no GPU, use GGUF formats and measure on the CPU.
+
+    **Why this project:** nearly everyone uses quantised models, and hardly anyone has checked what
+    happened to their own task. The average nearly always looks good. The flips tell the story.
+
+    :::info Concepts you will use
+    Module 3: grids, groups, calibration, formats, pruning, distillation. Stage 8: paired
+    comparison. Stage 15: flips, groups, suites. Module 1: speed from bandwidth.
+    :::
+
+    ### Suggested structure
+    ```text
+    smaller/
+    ├── PLAN.md                # task, limits, versions; written first
+    ├── cases/                 # test cases in groups, separate from calibration
+    ├── calibration/           # example data, with source
+    ├── versions/              # one recipe per version, repeatable
+    ├── measure/               # quality, size, speed, memory
+    ├── compare.py             # paired, flips, intervals
+    └── REPORT.md
+    ```
+  requirements:
+  - Write down before the first measurement how much loss is acceptable, overall and per group of cases.
+  - Produce at least four versions from the same original, each with one command and stated versions of the tools.
+  - Keep calibration data and test cases strictly apart, and test one version with unsuitable calibration data.
+  - Compare case by case with the original, with flips in both directions and an interval for the difference.
+  - Measure file size, memory in operation, time to first token and speed on the same machine, several times each.
+  - Include cases that suffer easily, such as numbers, long texts, rare languages, fixed formats.
+  milestones:
+  - id: m1
+    title: Plan and original
+    detail: Limits, cases in groups, and the original measured twice to learn the noise.
+  - id: m2
+    title: Versions
+    detail: At least four recipes, each repeatable.
+  - id: m3
+    title: Quality
+    detail: Paired comparison, flips, groups.
+  - id: m4
+    title: Decision
+    detail: Quality against size and speed, and a recommendation with limits.
+  acceptance:
+  - The original compared with itself gives the noise, and no difference below it is called a loss.
+  - The measured speeds are compared with the estimate from bandwidth and size, and deviations are explained.
+  - At least one version fails the limits, and the report says in which group.
+  - A second person can produce the recommended version again from the recipe and gets the same file size and similar results.
+  review:
+  - Ten flips are shown and sorted by kind, not only counted.
+  - The report says for which use the smallest version would still be good enough.
+  - The licence of the original is respected and mentioned.
+
+- id: s16-final
+  label: Final Project
+  title: A Service with a Promise
+  tagline: Run your own model for many users, promise them a speed, and keep the promise even when something breaks.
+  after:
+  - s16-m05
+  overview: |
+    Build a complete service around an open model: an engine, a gateway in front of it, limits,
+    metrics, and a plan for growth. Write down what you promise: how quickly the first word comes,
+    how evenly the text flows, for what share of the requests, up to what load. Then prove it with
+    an honest load test, and break something on purpose.
+
+    You choose the size. A rented GPU for a few hours is enough for vLLM, SGLang or TensorRT-LLM. If
+    you'd rather not spend money, use Ollama or llama.cpp on your own computer, with a promise that
+    suits it, or your own engine from Project 1. The method is the same.
+
+    **Why this project:** starting a model server takes ten minutes. Knowing how many people it can
+    carry, what it costs, and what happens at the limit is the profession.
+
+    :::info Concepts you will use
+    All modules. Module 4: servers, rejecting, adapters, settings. Module 5: memory budget, load
+    test, capacity, routing. Module 3: choice of format. Stage 7: keys, limits, retries.
+    :::
+
+    ### Suggested structure
+    ```text
+    service/
+    ├── PROMISE.md             # goals, load, exceptions; written first
+    ├── budget/                # memory and speed calculated before renting
+    ├── engine/                # settings, each with its reason
+    ├── gateway/               # keys, limits, routing, rejecting
+    ├── load/                  # recorded or generated load, open test
+    ├── metrics/               # what's watched, alarms
+    ├── faults/                # planned failures and what happened
+    └── REPORT.md
+    ```
+  requirements:
+  - Calculate memory, speed and capacity before the first start, and compare with the measurement later.
+  - Give a reason for every setting that differs from the default, with a measurement before and after.
+  - Test with an open load whose lengths and shared beginnings resemble the expected use, up to beyond the limit.
+  - Reject requests in good time under overload, with a helpful message, and keep serving the accepted ones well.
+  - Run at least two copies behind a router for one part of the tests, real or simulated, and stop one of them under load.
+  - Calculate the price per million tokens at the real utilisation, and compare it with an API.
+  - Protect the service with keys and limits, keep it off the open internet, and stop rented machines afterwards.
+  milestones:
+  - id: m1
+    title: Promise and budget
+    detail: Goals, expected load, and the calculation for memory and speed.
+  - id: m2
+    title: First service
+    detail: Engine and gateway, with metrics and one request from start to finish.
+  - id: m3
+    title: Load test
+    detail: Open load, goodput, the knee, and settings adjusted one at a time.
+  - id: m4
+    title: Failures
+    detail: Overload, a stopped copy, a change of version while running.
+  - id: m5
+    title: Report
+    detail: What is promised, what it costs, and when the next step is due.
+  acceptance:
+  - The report shows goodput against load, and the promise lies below the knee with a stated reserve.
+  - Prediction and measurement of memory and capacity are next to each other, with an explanation for each large difference.
+  - At twice the permitted load, the accepted requests still keep the promise.
+  - When a copy is stopped, no user gets a mixed or doubled answer, and the time until recovery is given.
+  - One command repeats the load test with the same load.
+  review:
+  - The report says clearly which numbers were measured, simulated or taken from documentation.
+  - At least one setting is described that was expected to help and didn't.
+  - It's stated from which load another format, another division or another copy would be the next step, and from which one the API would have been cheaper.
