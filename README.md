@@ -1,6 +1,6 @@
 # AI Engineering Academy
 
-A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals**, **Stage 2: Mathematics & ML Foundations**, **Stage 3: Data Engineering & Processing**, **Stage 4: Deep Learning & Neural Networks**, **Stage 5: Deep Learning Frameworks**, **Stage 6: LLM Fundamentals**, **Stage 7: LLM APIs & Model Integration**, **Stage 8: Prompt & Context Engineering**, **Stage 9: Embeddings & Vector Databases** and **Stage 10: Retrieval-Augmented Generation (RAG)** have full content. All stages with content are open in any order (completion still follows the rules below), and later stages show their topic outline until their lessons are written.
+A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals**, **Stage 2: Mathematics & ML Foundations**, **Stage 3: Data Engineering & Processing**, **Stage 4: Deep Learning & Neural Networks**, **Stage 5: Deep Learning Frameworks**, **Stage 6: LLM Fundamentals**, **Stage 7: LLM APIs & Model Integration**, **Stage 8: Prompt & Context Engineering**, **Stage 9: Embeddings & Vector Databases**, **Stage 10: Retrieval-Augmented Generation (RAG)**, **Stage 11: AI Agents & Agentic Systems**, **Stage 12: AI Frameworks & Orchestration**, **Stage 13: Model Fine-Tuning & Adaptation**, **Stage 14: Multimodal AI Engineering**, **Stage 15: AI Evaluation & Testing**, **Stage 16: AI Infrastructure & Inference Engineering** and **Stage 17: Backend Engineering for AI** have full content. All stages with content are open in any order (completion still follows the rules below), and later stages show their topic outline until their lessons are written.
 
 ## Open it
 
@@ -27,6 +27,13 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 | Stage 8 complete | All 5 modules + the Stage 8 final exam + all 3 projects signed off |
 | Stage 9 complete | All 5 modules + the Stage 9 final exam + all 3 projects signed off |
 | Stage 10 complete | All 5 modules + the Stage 10 final exam + all 3 projects signed off |
+| Stage 11 complete | All 5 modules + the Stage 11 final exam + all 3 projects signed off |
+| Stage 12 complete | All 5 modules + the Stage 12 final exam + all 3 projects signed off |
+| Stage 13 complete | All 5 modules + the Stage 13 final exam + all 3 projects signed off |
+| Stage 14 complete | All 5 modules + the Stage 14 final exam + all 3 projects signed off |
+| Stage 15 complete | All 5 modules + the Stage 15 final exam + all 3 projects signed off |
+| Stage 16 complete | All 5 modules + the Stage 16 final exam + all 3 projects signed off |
+| Stage 17 complete | All 5 modules + the Stage 17 final exam + all 3 projects signed off |
 | Unlocking | Every stage with content, and its final exam, is open from the start (`ALL_STAGES_OPEN` in `app/app.js`; set it to `false` for sequential unlocking, where Stage N + 1 opens when Stage N is complete) |
 
 - Quiz attempts, best scores, every incorrect answer, exercise completion, exam results (with weak concepts) and project milestones are **saved automatically** in your browser's local storage. Your exercise code is saved too.
@@ -228,6 +235,108 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 - Product facts and published figures are dated December 2026. Check the providers' pages before you rely on them.
 - The audit with coverage matrix and verification numbers is in [`docs/STAGE-11-AUDIT.md`](docs/STAGE-11-AUDIT.md); the plan is in [`docs/STAGE-11-PLAN.md`](docs/STAGE-11-PLAN.md); the handover for Stages 12–23 is [`docs/HANDOVER-Stages-12-to-23.md`](docs/HANDOVER-Stages-12-to-23.md).
 
+## Current content: Level 12 complete
+
+- **All 5 modules of Level 12: 24 lessons**, same 11-part structure, on nine frameworks, orchestration, and choosing. No framework runs in the browser: you rebuild the mechanism behind each one in Python. Code for the real libraries is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 LangChain & LangGraph (runnables, middleware, state and reducers, threads and interrupts, streams and subgraphs) | 5 |
+  | 2 LlamaIndex & Haystack (query engines, response modes, events, typed components, branches and loops) | 5 |
+  | 3 Semantic Kernel, Pydantic AI & DSPy (plugins and filters, dependencies, checked output, signatures, optimisers) | 5 |
+  | 4 CrewAI & AutoGen (crews, flows, teams, runtimes and moving on) | 4 |
+  | 5 Orchestration & Choice (schedules, durable engines, gateways and retries, what's really sent, choosing and leaving) | 5 |
+
+- Five module exams and the **Stage 12 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: one application built three ways, a workflow that survives everything, and a framework decision with a proof of exit. These run locally.
+- Versions, defaults and measured figures are dated December 2026. Frameworks change quickly, so check yours.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-12-AUDIT.md`](docs/STAGE-12-AUDIT.md); the plan is in [`docs/STAGE-12-PLAN.md`](docs/STAGE-12-PLAN.md); the handover for Stages 13–23 is [`docs/HANDOVER-Stages-13-to-23.md`](docs/HANDOVER-Stages-13-to-23.md).
+
+## Current content: Level 13 complete
+
+- **All 5 modules of Level 13: 25 lessons**, same 11-part structure, on adapting a model and proving that it was worth it. No model is trained in the browser: you rebuild each mechanism in Python. Code for TRL, PEFT and bitsandbytes is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Pretrained Models & Supervised Fine-Tuning (choosing a base, new tokens, one run, recipes, memory and time) | 5 |
+  | 2 Parameter-Efficient Methods (the map, LoRA settings, where and how much, four bits, QLoRA) | 5 |
+  | 3 PEFT & Dataset Preparation (the library, many adapters, formats, which and how many examples) | 4 |
+  | 4 Synthetic Data & Instruction Tuning (generating, filtering, teacher and student, mixtures, tool calls) | 5 |
+  | 5 Preference Data, Evaluation & Decision-Making (pairs, DPO, benefit, damage, prompt or RAG or fine-tuning, operation) | 6 |
+
+- Five module exams and the **Stage 13 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a dataset you can defend, one task solved four ways, and a fine-tuned model ready for release. These run locally; a small GPU helps.
+- Versions, defaults and provider offers are dated December 2026 (OpenAI closed its self-serve fine-tuning on 15 December 2026).
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-13-AUDIT.md`](docs/STAGE-13-AUDIT.md); the plan is in [`docs/STAGE-13-PLAN.md`](docs/STAGE-13-PLAN.md); the handover for Stages 14–23 is [`docs/HANDOVER-Stages-14-to-23.md`](docs/HANDOVER-Stages-14-to-23.md).
+
+## Current content: Level 14 complete
+
+- **All 5 modules of Level 14: 26 lessons**, same 11-part structure, on pictures, documents, speech, sound and video. No large model runs in the browser: you rebuild each mechanism in Python on small synthetic pictures and tones. Code for the real libraries is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Vision-Language Models & Image Understanding (patches, projectors, resolution, boxes and crops, does it really see?) | 5 |
+  | 2 OCR & Document Intelligence (preparing scans, reading lines, vision models on pages, checked fields) | 4 |
+  | 3 Speech (spectrograms, Whisper, live transcription, text to sound, a voice in time) | 5 |
+  | 4 Audio, Video & Multimodal Embeddings (sounds, speakers, frames, moments, one space, searching with pictures) | 6 |
+  | 5 Image Generation, Diffusion & Multimodal RAG (families, ordering and checking, noise, samplers, page search, answers from pages) | 6 |
+
+- Five module exams and the **Stage 14 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a document reader that knows its limits, minutes from a recording, and answers from your pages, pictures and recordings. These run locally.
+- Models, prices and shutdown dates are dated December 2026. Several speech and image APIs are being replaced in early 2027, so check yours.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-14-AUDIT.md`](docs/STAGE-14-AUDIT.md); the plan is in [`docs/STAGE-14-PLAN.md`](docs/STAGE-14-PLAN.md); the handover for Stages 15–23 is [`docs/HANDOVER-Stages-15-to-23.md`](docs/HANDOVER-Stages-15-to-23.md).
+
+## Current content: Level 15 complete
+
+- **All 5 modules of Level 15: 25 lessons**, same 11-part structure, on finding out whether an AI system is good enough, and noticing when it stops being so. Models, judges, raters and users are simulated with stated rules, so that everything runs in the browser without keys or costs. Code for the real tools is shown to run on your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Why Evaluate, and Testing the Code (what a demo hides, a plan, tests around a model, tests with real models) | 4 |
+  | 2 Judges and Data (building and checking a judge, golden cases, a sample of reality, public benchmarks) | 5 |
+  | 3 Judging Answers (comparing, confidence, sources, relevance, hallucinations, a detector in operation) | 6 |
+  | 4 RAG, Agents and People (diagnosis, the first wrong step, simulated users, guidelines, many raters) | 5 |
+  | 5 Evaluation in Operation (regressions, a suite for every change, offline and online, experiments, judged traces) | 5 |
+
+- Five module exams and the **Stage 15 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: an evaluation you can defend, a hallucination detector with a price, and the evaluation system of a product. These run locally.
+- Tools, benchmarks and shutdown dates are dated December 2026.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-15-AUDIT.md`](docs/STAGE-15-AUDIT.md); the plan is in [`docs/STAGE-15-PLAN.md`](docs/STAGE-15-PLAN.md); the handover for Stages 16–23 is [`docs/HANDOVER-Stages-16-to-23.md`](docs/HANDOVER-Stages-16-to-23.md).
+
+## Current content: Level 16 complete
+
+- **All 5 modules of Level 16: 28 lessons**, same 11-part structure, on running language models yourself, for many people at once. Schedulers, block managers, quantisers and routers are built in Python and run in the browser; times come from stated cost models. Commands for vLLM, SGLang, Ollama and TensorRT-LLM follow their documentation and need your own computer or a GPU.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 How an Answer Is Made (life of a request, limits of speed, prefill and decode, cost and reuse of the cache) | 5 |
+  | 2 Many Requests at Once (continuous batches, scheduling, blocks, shared pages, speculative decoding) | 6 |
+  | 3 Smaller Models (grids, example data, activations and FP8, formats, pruning, distillation) | 6 |
+  | 4 Engines and Servers (server and adapters, vLLM, SGLang, Ollama, TensorRT-LLM and choosing) | 6 |
+  | 5 Memory, Speed, Scale (memory budget, load tests, capacity, several GPUs, routing and separate phases) | 5 |
+
+- Five module exams and the **Stage 16 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: an engine in miniature, smaller versions of a model compared honestly, and a service with a promise. These run locally or on a rented GPU.
+- Engine versions, settings and defaults are dated December 2026.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-16-AUDIT.md`](docs/STAGE-16-AUDIT.md); the plan is in [`docs/STAGE-16-PLAN.md`](docs/STAGE-16-PLAN.md); the handover for Stages 17–23 is [`docs/HANDOVER-Stages-17-to-23.md`](docs/HANDOVER-Stages-17-to-23.md).
+
+## Current content: Level 17 complete
+
+- **All 5 modules of Level 17: 28 lessons**, same 11-part structure, on the program around the model: a service with accounts, stored conversations, streams that survive a broken line, jobs, limits and protection. Mechanisms are built in Python and run in the browser, with simulated time; SQL runs on SQLite. Snippets for FastAPI, Flask, PostgreSQL, Redis and others are for your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 A Service That Behaves (start and stop, threads and the loop, Flask, interfaces, compatible changes) | 5 |
+  | 2 Streams, Waiting, Caches (resumable streams, WebSockets, many tasks at once, overload, caches, Redis) | 6 |
+  | 3 Data, Jobs, Messages (tables and migrations, pools, simultaneous changes, jobs, queues and logs, outbox) | 7 |
+  | 4 Protecting the Service (sessions and tokens, OpenID Connect, permissions, limits, attacks, unknown addresses and callers) | 6 |
+  | 5 The Whole System (one program or many, calls between services, the path of a question, failures and load) | 4 |
+
+- Five module exams and the **Stage 17 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a chat back end that forgets nothing, attacks on your own service, and a complete AI product. These run on your own computer.
+- Versions and defaults are dated December 2026.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-17-AUDIT.md`](docs/STAGE-17-AUDIT.md); the plan is in [`docs/STAGE-17-PLAN.md`](docs/STAGE-17-PLAN.md); the handover for Stages 18–23 is [`docs/HANDOVER-Stages-18-to-23.md`](docs/HANDOVER-Stages-18-to-23.md).
+
 ## Folder layout
 
 ```
@@ -247,6 +356,12 @@ content-src/            the lesson sources: edit these
   projects-stage9.yaml  Stage 9 projects
   projects-stage10.yaml Stage 10 projects
   projects-stage11.yaml Stage 11 projects
+  projects-stage12.yaml Stage 12 projects
+  projects-stage13.yaml Stage 13 projects
+  projects-stage14.yaml Stage 14 projects
+  projects-stage15.yaml Stage 15 projects
+  projects-stage16.yaml Stage 16 projects
+  projects-stage17.yaml Stage 17 projects
   stage1/m01/*.md       one file per lesson, plus exam.md (m01 … m12)
   stage1/final-exam.md  the Stage 1 final exam
   stage2/s02-m01/*.md   Stage 2 lessons (s02-m01 … s02-m05), each module with exam.md
@@ -269,6 +384,18 @@ content-src/            the lesson sources: edit these
   stage10/final-exam.md the Stage 10 final exam (id stage10-final)
   stage11/s11-m01/*.md  Stage 11 lessons (s11-m01 … s11-m05), each module with exam.md
   stage11/final-exam.md the Stage 11 final exam (id stage11-final)
+  stage12/s12-m01/*.md  Stage 12 lessons (s12-m01 … s12-m05), each module with exam.md
+  stage12/final-exam.md the Stage 12 final exam (id stage12-final)
+  stage13/s13-m01/*.md  Stage 13 lessons (s13-m01 … s13-m05), each module with exam.md
+  stage13/final-exam.md the Stage 13 final exam (id stage13-final)
+  stage14/s14-m01/*.md  Stage 14 lessons (s14-m01 … s14-m05), each module with exam.md
+  stage14/final-exam.md the Stage 14 final exam (id stage14-final)
+  stage15/s15-m01/*.md  Stage 15 lessons (s15-m01 … s15-m05), each module with exam.md
+  stage15/final-exam.md the Stage 15 final exam (id stage15-final)
+  stage16/s16-m01/*.md  Stage 16 lessons (s16-m01 … s16-m05), each module with exam.md
+  stage16/final-exam.md the Stage 16 final exam (id stage16-final)
+  stage17/s17-m01/*.md  Stage 17 lessons (s17-m01 … s17-m05), each module with exam.md
+  stage17/final-exam.md the Stage 17 final exam (id stage17-final)
 docs/                   audits, plans, coverage matrices and the handover
 tools/build.py          compiles content-src → data (data/curriculum.js, data/stageN/*.js)
 tools/verify_content.py runs every code example and checks every exercise (solution passes, bare starter fails)
