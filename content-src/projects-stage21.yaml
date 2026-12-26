@@ -1,0 +1,203 @@
+projects:
+- id: s21-p1
+  label: Project 1
+  title: Two Designs, One Decision
+  tagline: Design the same system twice, in genuinely different ways, let small programs calculate both, and decide with reasons.
+  after:
+  - s21-m02
+  overview: |
+    Take a task from your surroundings: an assistant for a club's or school's documents, a service
+    that sorts incoming mail for several companies, or a helper for a shop. Design it twice. The
+    two designs have to differ in their idea, not only in the product: a fixed chain against an
+    agent, everything in the prompt against a search, shared by everyone against separate per customer.
+
+    Then write a small calculator that takes the same assumptions for both and gives you load,
+    bottleneck, time, cost and memory, each as a range. Build the smallest possible prototype of
+    the part you're least sure about, and measure it.
+
+    **Why this project:** whoever has only one design defends it. Whoever has two compares them.
+    And a measured number for the most uncertain assumption is worth more than ten pages of text.
+
+    :::info Concepts you will use
+    Module 1: estimates, bottlenecks, sizes, shapes. Module 2: routing, tenants, caches. Stage 10
+    and 11: the building blocks. Stage 15: a small set of test cases.
+    :::
+
+    ### Suggested structure
+    ```text
+    two-designs/
+    ├── assumptions.yaml       # low, probable, high, source
+    ├── model/
+    │   ├── load.py            # peak, tokens, memory
+    │   ├── limits.py          # what breaks first, at what load
+    │   └── money.py           # cost per solved case
+    ├── designs/
+    │   ├── a.md               # one page each, with a diagram
+    │   └── b.md
+    ├── prototype/             # only the most uncertain part
+    ├── tests/
+    └── DECISION.md
+    ```
+  requirements:
+  - Write down every assumption with three values and its origin, and mark the one the result depends on most.
+  - Calculate both designs with the same program, so that a changed assumption changes both.
+  - Name for each design the first three bottlenecks with the load at which they take effect.
+  - Separate at least two customers so that a test can show that nothing leaks, including through the cache.
+  - Measure the most uncertain assumption with a prototype and update the calculation.
+  - Decide on one page, with the rejected design and the figure that would make you change your mind.
+  milestones:
+  - id: m1
+    title: Numbers
+    detail: Assumptions, calculator, ranges.
+  - id: m2
+    title: Two designs
+    detail: One page each, with path, times, costs and limits.
+  - id: m3
+    title: The uncertain part
+    detail: Prototype, measurement, new calculation.
+  - id: m4
+    title: Decision
+    detail: One page, then questions from a second person.
+  acceptance:
+  - Changing one line in the assumptions gives new numbers for both designs with one command.
+  - At least one assumption was changed by a measurement, and the report shows the numbers before and after.
+  - A test with two customers fails if the customer is removed from a cache key or a filter.
+  - There's a load at which the other design would win, or a calculation showing that there's none.
+  review:
+  - Another person can recalculate the peak and the cost from the page alone.
+  - The two designs really differ in their idea.
+  - Prices and limits carry a date and a source, or are marked as invented.
+
+- id: s21-p2
+  label: Project 2
+  title: Break It on Paper, Then for Real
+  tagline: Predict how a small distributed system will fail, then cause exactly these failures and compare.
+  after:
+  - s21-m04
+  overview: |
+    Build a small system on your own computer: a gateway, a model that's only imitated (with an
+    adjustable delay, errors and a quota), workers with a queue, a store with two shards and a
+    cache. Nothing in it needs to be clever. What matters is that you can disturb each part.
+
+    First write predictions: what happens if the model takes ten times as long, a worker freezes,
+    a shard is gone, the cache is empty, or the load doubles? Then cause it, and measure. Every
+    wrong prediction is a discovery.
+
+    **Why this project:** failures that feed themselves can't be understood by reading. Whoever
+    has once seen a system stay down after the cause has gone designs differently afterwards.
+
+    :::info Concepts you will use
+    Module 3: logs of changes, shards, leases, reach, repeats. Module 4: longest path, tails, second
+    attempts, growth. Stage 17: queues and limits. Stage 18: traces and metrics.
+    :::
+
+    ### Suggested structure
+    ```text
+    break-it/
+    ├── system/
+    │   ├── gateway.py         # limits, repeats, budget, deadline
+    │   ├── fake_model.py      # delay, errors, quota, adjustable
+    │   ├── workers.py         # leases, fencing, orderly stop
+    │   └── store.py           # two shards, log, copies
+    ├── load/                  # sends at fixed times
+    ├── predictions.yaml       # before the experiment, with numbers
+    ├── experiments/           # one file per failure
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Send the load at fixed times, independent of the answers, and record aborts as well.
+  - Write each prediction with a number before running the experiment, and don't change it afterwards.
+  - Show one failure that keeps going after its cause has disappeared, then break the loop.
+  - Freeze a worker for longer than its lease, and prove that it can't overwrite anything afterwards.
+  - Lose one shard, and return honest partial results within the deadline.
+  - Measure the throughput with 1 to 16 workers, and determine what limits it.
+  milestones:
+  - id: m1
+    title: System and load
+    detail: All parts running, measured without disturbance.
+  - id: m2
+    title: Predictions
+    detail: At least six failures, each with a number.
+  - id: m3
+    title: Experiments
+    detail: Cause them, measure, compare.
+  - id: m4
+    title: Repairs
+    detail: Budget, deadline, levels; then the same experiments again.
+  acceptance:
+  - After a pause of 30 seconds, the repaired version returns to normal by itself within two minutes, at 80% load; the first version doesn't.
+  - No job is lost or takes effect twice in 20 runs with randomly frozen workers.
+  - Search results with a missing shard say that something's missing, and arrive before the deadline.
+  - The report contains a table "predicted, observed, why different" with at least two wrong predictions.
+  review:
+  - Every experiment can be repeated with one command and a fixed seed.
+  - The percentiles come from all requests, including the aborted ones.
+  - Repairs were made one at a time, each with its own effect.
+
+- id: s21-final
+  label: Final Project
+  title: The Platform for a Hundred Teams
+  tagline: Design a platform on which a hundred teams run their AI applications, defend it in a review, and build the smallest useful piece of it.
+  after:
+  - s21-m05
+  overview: |
+    A company (or a university, or a city) has a hundred teams that all want to use AI. Today,
+    each has its own keys, its own costs and its own mistakes. You design the common platform:
+    access to models, search over the teams' own documents, long-running agents, limits, costs
+    per team, evaluation, and rules for data.
+
+    You write a complete design on a few pages, have it reviewed by at least one other person,
+    and change it. Then you build the smallest piece that would already help one team, and check
+    three of your numbers on it.
+
+    **Why this project:** this is the task that senior engineers get. It needs everything from
+    the previous stages, and the hardest part is deciding what **not** to build.
+
+    :::info Concepts you will use
+    The whole stage. Stage 17: services and permissions. Stage 18: traces, costs, releases.
+    Stage 19: running it. Stage 20: protection and evidence.
+    :::
+
+    ### Suggested structure
+    ```text
+    platform/
+    ├── DESIGN.md              # the eight sections, at most five pages
+    ├── model/                 # load, time, cost, availability as programs
+    ├── decisions/             # one page each, with assumptions and sensors
+    ├── review/                # questions, "how it failed", answers
+    ├── slice/                 # the smallest useful piece, running
+    ├── targets.yaml           # indicators, targets, policy
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Derive load, quota, memory and cost for 1, 10 and 100 teams, and state what breaks first at each size.
+  - Choose the separation between teams for each layer, with a fair share when it's tight.
+  - Calculate the time and the availability of the whole from its parts, with common causes.
+  - Set at most four targets, one of them for quality, with a policy signed by a second person.
+  - Record at least six decisions with rejected options, assumptions and the figure that makes each one due again.
+  - Build a piece that one team could use, and compare three of its measured numbers with the design.
+  milestones:
+  - id: m1
+    title: Wish and numbers
+    detail: Interviews or assumptions, ranges, what it's not.
+  - id: m2
+    title: Design
+    detail: Path, parts, failures, costs, steps.
+  - id: m3
+    title: Review
+    detail: Another person recalculates and asks; the design changes.
+  - id: m4
+    title: The smallest piece
+    detail: Built, measured, compared, next steps.
+  acceptance:
+  - The promised times, availability and costs follow from the parts by a program, and no promise is better than its parts allow.
+  - With two teams under load, the loud one can't push the quiet one below its share, and a test shows it.
+  - Every decision has an assumption with a limit, and a script lists which decisions are due with the current numbers.
+  - The review led to at least two real changes, which are documented.
+  - At least one of the three measured numbers differs from the design, and the design was corrected.
+  review:
+  - The list of what's deliberately not being built is at least as long as the list of parts.
+  - A new team would know within ten minutes what it has to do to get started.
+  - The design names its three weakest points itself.

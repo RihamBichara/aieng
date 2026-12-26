@@ -1,0 +1,196 @@
+projects:
+- id: s18-p1
+  label: Project 1
+  title: A Laboratory Notebook That Can't Lie
+  tagline: Record every experiment so completely that a stranger can repeat your best result from its number alone.
+  after:
+  - s18-m03
+  overview: |
+    Take a task you know (a classifier, a reranker, a prompt with a test set) and run at least 40
+    experiments on it. Each one is recorded with code, data, settings, environment and results.
+    Data and models get versions, and the best model goes into a registry.
+
+    Then comes the real test: delete everything except the repository, the store of files and the
+    tracking database. From the number of the winning run alone, produce the same result again.
+
+    **Why this project:** nearly every team has a "best model" that nobody can rebuild. The
+    missing detail is always one that seemed too obvious to write down.
+
+    :::info Concepts you will use
+    Module 1: runs, comparison, signatures. Module 2: curves, stopping early. Module 3: contracts,
+    registry, DVC. Stage 13: several seeds. Stage 3: dataset versions.
+    :::
+
+    ### Suggested structure
+    ```text
+    notebook/
+    ├── dvc.yaml               # prepare, train, evaluate
+    ├── params.yaml            # every setting that may change
+    ├── src/                   # one file per step
+    ├── tracking/              # what's recorded, in one place
+    ├── reproduce.py           # number of a run -> the same result
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Record for every run the commit, uncommitted changes, data version, settings, seeds, package versions, curves and result, including runs that failed.
+  - Keep data and models outside Git, but tie their versions to commits.
+  - Run at least one search over settings with a rule that stops hopeless runs early.
+  - Repeat the best three settings with at least five seeds each before you choose.
+  - Register the winner with its lineage, its signature and an alias, and load it only through the alias.
+  - Write a program that repeats a run from its number.
+  milestones:
+  - id: m1
+    title: Recording
+    detail: One run, complete, with a store that can be queried.
+  - id: m2
+    title: Pipeline and data
+    detail: Steps with dependencies; nothing unchanged runs twice.
+  - id: m3
+    title: Search and choice
+    detail: Forty runs, early stopping, repeats, a fair table.
+  - id: m4
+    title: The test
+    detail: Repeat the winner in a fresh folder from its number.
+  acceptance:
+  - In a fresh folder, the winning run is repeated with one command, and the result agrees within a tolerance that you stated beforehand.
+  - Changing one setting reruns only the steps that depend on it.
+  - A run started with uncommitted changes can be recognised and still be repeated.
+  - Input with a missing column is rejected by the packed model with a clear message.
+  - The previous model can be restored by moving one alias.
+  review:
+  - The report shows the noise between seeds next to the differences between settings.
+  - It names at least one detail that was missing at the first attempt to repeat the run.
+  - The number of tried settings is stated next to the best result.
+
+- id: s18-p2
+  label: Project 2
+  title: The Night Shift
+  tagline: Watch a running AI application, break it in secret, and see whether your alarms notice.
+  after:
+  - s18-m04
+  overview: |
+    Take an application that answers questions (`s10-final` or `s17-final` fit well) and a program
+    that plays users: quiet nights, busy mornings, a slow change of topics over weeks. Give the
+    application traces, metrics, costs per customer, and checks of quality.
+
+    Then ask somebody (or a random generator) to choose faults that you don't know in advance:
+    a slower search, a prompt that writes longer answers, a loop in an agent, a new kind of
+    question. You learn only what your screens and alarms tell you.
+
+    **Why this project:** dashboards always look good on the day they're built. Only a fault you
+    didn't plan shows whether they help.
+
+    :::info Concepts you will use
+    Module 4: traces, alarms, costs, drift, late labels. Module 2: Langfuse or another store for
+    traces. Stage 15: chosen traces, cumulative sums. Stage 17: records per answer.
+    :::
+
+    ### Suggested structure
+    ```text
+    nightshift/
+    ├── app/                   # the watched application
+    ├── users.py               # traffic with days, weeks, new topics
+    ├── faults/                # at least eight, chosen in secret
+    ├── watch/                 # metrics, alarms, costs, drift
+    ├── runbooks/              # one page per alarm
+    └── REPORT.md
+    ```
+  requirements:
+  - Follow each request through all parts with one trace ID, and mask keys and personal data before anything is stored.
+  - Keep all failed and slow traces, and a random share of the rest, with the probability recorded.
+  - Define at least two objectives and alarms based on the speed at which the error budget is used up.
+  - Attribute at least 95% of the costs to a customer and a feature, and forecast the month.
+  - Compare the inputs of each day with a reference, and check quality with a small labelled sample.
+  - Write a page for each alarm that says what to look at first.
+  milestones:
+  - id: m1
+    title: Traces and metrics
+    detail: One request can be followed from beginning to end.
+  - id: m2
+    title: Objectives and alarms
+    detail: Few alarms, each with a page of instructions.
+  - id: m3
+    title: Costs and drift
+    detail: Attribution, unusual days, comparison with the reference.
+  - id: m4
+    title: Secret faults
+    detail: Eight faults; note when each is noticed and explained.
+  acceptance:
+  - Four simulated weeks without faults cause at most two alarms.
+  - At least six of eight secret faults are noticed, and for each the time until the alarm is stated.
+  - No stored trace contains a key or an e-mail address that was planted in the traffic.
+  - The sum of attributed and unattributed costs equals the bill.
+  - The average duration calculated from the kept traces agrees with the true one after weighting.
+  review:
+  - Faults that weren't noticed are described with a reason, not left out.
+  - At least one alarm was removed because nobody could act on it.
+  - The report separates "the input has changed" from "the answers have got worse".
+
+- id: s18-final
+  label: Final Project
+  title: From Commit to User, and Back
+  tagline: Build the pipeline that checks, evaluates and delivers every change, and that learns from each day's errors.
+  after:
+  - s18-m05
+  overview: |
+    Close the circle. A change to code, prompt, model or data starts a pipeline: fast checks, an
+    evaluation in steps, one built artifact, a small share of users, and finally everyone, or the
+    way back. In the other direction, errors from operation become test cases, and enough new
+    labelled data can start a retraining.
+
+    Test the pipeline with changes you prepared: good ones, bad ones, and some that only look good.
+
+    **Why this project:** this is the machine that lets a small team change an AI product every
+    day and still sleep at night.
+
+    :::info Concepts you will use
+    All modules. Stage 15: suites, regressions, experiments. Stage 17: rollouts and degradation.
+    Stage 8: releasing prompts.
+    :::
+
+    ### Suggested structure
+    ```text
+    circle/
+    ├── .github/workflows/     # or another CI system
+    ├── release.lock           # code, prompt, model, index, data
+    ├── evals/                 # cases, levels, gate, evidence
+    ├── deliver/               # build, promote, canary, back
+    ├── feedback/              # from traces to cases
+    ├── changes/               # at least 12 prepared changes
+    └── REPORT.md
+    ```
+  requirements:
+  - Choose the checks by what was changed, and finish the fast ones in under five minutes.
+  - Build one artifact per change and use exactly this one in every environment.
+  - Let the evaluation decide between pass, fail and "not clear yet", with stored evidence.
+  - Release to a small share of users first, with rules for continuing, stopping and going back.
+  - Turn errors from operation into test cases without personal data or duplicates.
+  - Give the pipeline no lasting keys, and only the rights each job needs.
+  - Write down when a retraining starts, and which conditions the new model has to meet.
+  milestones:
+  - id: m1
+    title: Checks
+    detail: Jobs, dependencies, choosing by change.
+  - id: m2
+    title: Evaluation gate
+    detail: Levels, noise, evidence, exceptions with an expiry date.
+  - id: m3
+    title: Delivery
+    detail: One artifact, canary, way back.
+  - id: m4
+    title: The way back in
+    detail: Errors to cases, retraining on a condition.
+  - id: m5
+    title: Twelve changes
+    detail: What was stopped where, what slipped through, what it cost.
+  acceptance:
+  - Of twelve prepared changes, all six bad ones are stopped, at the latest at the canary, and at least five of six good ones get through.
+  - From any answer in operation, the exact code, prompt, model, index and data version can be named.
+  - Going back takes under five minutes and needs no new build.
+  - An error reported today is a failing test case tomorrow, and a passing one after the repair.
+  - The same commit evaluated twice leads to the same decision in at least 19 of 20 repeats.
+  review:
+  - The report gives time and money per change, and says which check found most for its price.
+  - Every exception to the gate has a name, a reason and an end date.
+  - It says honestly which kinds of errors the pipeline can't find.

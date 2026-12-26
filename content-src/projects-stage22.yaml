@@ -1,0 +1,1092 @@
+projects:
+- id: s22-p1
+  label: Project 1
+  title: AI-Powered Research Assistant
+  tagline: Build an assistant that reads a folder of papers in several steps, shows where they disagree, and proves every sentence.
+  after: [s10-m05, s11-m03]
+  draws: [8, 10, 11, 15]
+  overview: |
+    Choose a question you really want answered, and a folder of 30 to 100 open-access papers about it.
+    The assistant splits the question, searches, reads, collects claims with their exact passages,
+    compares them, and writes a short overview.
+
+    The difficult part isn't the writing. It's what happens when two papers contradict each other, or
+    when the folder simply doesn't contain the answer.
+
+    **Why this project:** it shows that you can make a model say less, but only what's proved.
+
+    **Your number:** the share of sentences whose cited passage really supports them, checked against
+    labels made by a person.
+
+    :::info Look back at
+    [Searching in steps](#/lesson/s10-m04-l06), [is it in the source?](#/lesson/s15-m03-l03) and
+    [plans that change](#/lesson/s11-m01-l05). You may start from your Stage 10 final project.
+    **New here:** several rounds of reading, and contradictions between sources.
+    :::
+
+    ### Suggested structure
+    ```text
+    research-assistant/
+    ├── library/               # papers, licences, extracted text with pages
+    ├── steps/                 # split, search, read, claims, compare, write
+    ├── claims.sqlite          # claim, paper, page, exact passage
+    ├── evals/                 # questions, labelled sentences, contradictions
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Store the results of each step. Then all later steps can be developed with a few stored
+    readings and a scripted model. A small local model is enough for a first complete run.
+
+    ### Data
+    Many papers on arXiv may be read but not redistributed: the licence is stated for each paper. For
+    a public demo, use papers under CC BY, and link to the original.
+
+    ### If you have more time
+    - Run the same question again after a month, and show only what's new.
+    - Take the strength of the evidence into account: number of cases, kind of study.
+
+    ### What to show
+    An overview in which a click on any sentence opens the passage, and one contradiction that the
+    assistant found and you didn't know.
+  requirements:
+  - Write at least 20 questions first, including five without an answer in the folder and five on which papers disagree.
+  - Store every claim with paper, page and exact passage, and check in code that the passage occurs there.
+  - Show contradictions side by side, with possible reasons such as different data or definitions.
+  - Stop searching by a rule, for example when two rounds bring no new claims, and at a cost limit.
+  - Treat the text of the papers as data, never as instructions.
+  - Compare with a simple version that searches once and answers.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Folder, questions, labels for what counts as supported."}
+  - {id: m2, title: Smallest version, detail: "One search, one answer with passages, first measurement."}
+  - {id: m3, title: One change at a time, detail: "Splitting, several rounds, claims, comparison."}
+  - {id: m4, title: Break it, detail: "Missing answers, contradictions, hidden instructions, unreadable pages."}
+  - {id: m5, title: Show it, detail: "Clickable overview, README, report."}
+  acceptance:
+  - Every sentence of an overview has a passage that a program found word for word in the paper.
+  - At least 100 sentences were labelled by a person, and the report states the share that's supported.
+  - Planted contradictions between two documents are shown as a disagreement, not as an average or only one side.
+  - Questions without an answer in the folder get "not found here", with what was searched for.
+  - The report shows at equal cost whether several rounds are better than one.
+  review:
+  - A stranger can check three random sentences within five minutes.
+  - The licence of every paper is recorded.
+  - The report names a kind of question that the assistant shouldn't be used for.
+- id: s22-p2
+  label: Project 2
+  title: Document Intelligence Platform
+  tagline: Turn mixed piles of documents into checked records, with people looking only at what's uncertain.
+  after: [s14-m02, s17-m03]
+  draws: [14, 15, 17]
+  overview: |
+    Build a service that takes documents of several types, for example receipts, invoices and contracts,
+    and returns records that another program can use. It recognises the type, reads the fields,
+    checks them against rules, and sends uncertain ones to a queue for people.
+
+    A reader for one type is a script. A platform accepts a new type through configuration, and gets
+    better with every correction.
+
+    **Why this project:** many companies have exactly this pile, and the benefit can be counted in hours.
+
+    **Your number:** the share of documents that pass without human help, at a permitted error rate
+    you fixed beforehand.
+
+    :::info Look back at
+    [From document to checked fields](#/lesson/s14-m02-l04), [vision models for documents](#/lesson/s14-m02-l03)
+    and [answer now, work later](#/lesson/s17-m03-l04). You may start from your first Stage 14
+    project. **New here:** many types, a queue for people, and operation as a service.
+    :::
+
+    ### Suggested structure
+    ```text
+    doc-platform/
+    ├── types/                 # one file per type: fields, rules, limits
+    ├── pipeline/              # classify, read, check, decide, export
+    ├── review/                # queue, page picture with marked places
+    ├── jobs/                  # queue, retries, dead letters
+    ├── evals/                 # labelled documents, split by issuer
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Classic OCR and a small local vision model are two different readers without costs. The platform
+    around them can be tested with a scripted reader that makes planned mistakes.
+
+    ### Data
+    CORD contains about 1,000 receipts, and CUAD contracts with labelled clauses; both are listed under
+    CC BY 4.0. Check the licence at the source. Or create documents yourself, with invented
+    companies. Never use real invoices of other people.
+
+    ### If you have more time
+    - Find documents that arrive twice, also as a new photo.
+    - Suggest the configuration for a new type from five examples.
+
+    ### What to show
+    A photo that becomes a record, the queue with a marked uncertain field, and a calculation of the
+    hours saved, with your assumptions.
+  requirements:
+  - Support at least three types, and add the last one without changing the program.
+  - Store for each value the page, the place and the text read there.
+  - Check rules between fields, for example that items and tax add up to the total.
+  - Choose the limit for automatic acceptance on other documents than those in the final test.
+  - Process each document exactly once in effect, also after a crash.
+  - Turn corrections by people into test cases, and measure whether the next version benefits.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Types, labelled documents, permitted error rate."}
+  - {id: m2, title: Smallest version, detail: "One type, one reader, rules, 30 documents."}
+  - {id: m3, title: One change at a time, detail: "Second reader, queue, second and third type."}
+  - {id: m4, title: Break it, detail: "Bad photos, wrong type, crashes, text with instructions."}
+  - {id: m5, title: Show it, detail: "Demo, hours saved, report."}
+  acceptance:
+  - A third type was added with one new file, and the change is visible in the history of the repository.
+  - Among the automatically accepted documents of the final test, the error rate is within the permitted one, and the report states the interval.
+  - A total changed by one digit is noticed by a rule and reaches the queue.
+  - Killing a worker at any point leads neither to a lost nor to a doubled record.
+  - A document that belongs to no known type is rejected instead of being read as the most similar one.
+  review:
+  - A person in the queue sees at once what's uncertain and why.
+  - Personal data doesn't appear in logs or error messages.
+  - The report counts the time for corrections, not only the time saved.
+- id: s22-p3
+  label: Project 3
+  title: Production-Ready RAG System
+  tagline: Run a question-answering service over documents that change every day, and replace its parts while people are using it.
+  required: true
+  after: [s10-m05, s18-m05]
+  draws: [9, 10, 15, 17, 18]
+  overview: |
+    Choose public documentation that changes often, for example that of an open-source tool you use.
+    Build a service that answers questions about it with sources, follows every change of the
+    documents, and gets better from version to version without ever getting worse unnoticed.
+
+    A RAG demo answers ten questions on a quiet afternoon. This system has to survive a year: pages
+    are deleted, the embedding model is replaced, somebody changes the prompt on a Friday. You
+    simulate that year in a few hours by replaying old versions of the documents.
+
+    **Why this project:** it's the system most companies ask for first, and "it worked in the demo" is
+    the most common way it fails.
+
+    **Your number:** the share of answers that are correct **and** have a correct source, always shown
+    together with the time and the cost per question.
+
+    :::info Look back at
+    [Ingestion](#/lesson/s10-m01-l03), [storing and switching chunks](#/lesson/s10-m02-l05),
+    [improving step by step](#/lesson/s10-m05-l05), [an evaluation that decides](#/lesson/s18-m05-l03)
+    and [fresh, permitted, replaceable](#/lesson/s21-m01-l04). You may start from the code of your
+    Stage 10 and Stage 18 final projects. **New here:** changes while the system is in use.
+    :::
+
+    ### Suggested structure
+    ```text
+    living-docs/
+    ├── ingest/                # fetch, compare, cut, embed, delete
+    ├── search/                # hybrid search, reranker, answer with sources
+    ├── service/               # API, traces, limits
+    ├── evals/
+    │   ├── questions.jsonl    # with evidence, incl. questions without an answer
+    │   ├── gate.yaml          # limits, fixed before the first comparison
+    │   └── compare.py
+    ├── replay/                # old versions of the documents, day by day
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Embeddings and reranking run locally with small open models. For the answers, use a small local
+    model, or a scripted one that quotes the best passage: ingestion, switching and the gate can be
+    tested completely without a good model. Report the quality of answers only for a real model.
+
+    ### Data
+    The Kubernetes documentation is under CC BY 4.0, the MDN Web Docs under CC BY-SA 2.5 or later;
+    both live in public Git repositories, so old versions come for free. Name the source, and check
+    the licence of whatever you choose.
+
+    ### If you have more time
+    - Load the service with an open load test, and find what breaks first.
+    - Answer questions about differences: "What changed between these two versions?"
+
+    ### What to show
+    A page where a stranger can ask a question and open the source, a README with a diagram and the
+    three most important numbers, and a report with the versions you **rejected** and why.
+  requirements:
+  - Fix the success number, the limits of the gate and at least 50 questions with evidence before building; at least 10 of them have no answer in the documents.
+  - Process only what changed, and remove everything that belongs to deleted pages from the index and all caches.
+  - Give every answer sources that a program has checked, and refuse when the evidence isn't sufficient.
+  - Record a trace for each question, with the versions of documents, index, prompt and models.
+  - Rebuild the index with another embedding model beside the old one, and switch without interruption and with a way back.
+  - Let the gate decide about every change, with a comparison question by question and the result "can't tell yet" when the cases don't suffice.
+  - Replay at least 20 days of real changes to the documents, and measure how long an outdated answer survives.
+  milestones:
+  - id: m1
+    title: Wish and number
+    detail: Users, documents, questions with evidence, limits of the gate.
+  - id: m2
+    title: Smallest version
+    detail: One version of the documents, simple search, an answer with a source, first measurement.
+  - id: m3
+    title: One change at a time
+    detail: Hybrid search, reranker, chunks. Each change passes the gate or is dropped.
+  - id: m4
+    title: Break it
+    detail: Twenty days of changes, a new embedding model during use, a planted bad prompt, failing parts.
+  - id: m5
+    title: Show it
+    detail: Demo, README, report with rejected versions.
+  acceptance:
+  - After a page is deleted, no answer cites it any more, and a test checks this for the index and the caches.
+  - During the switch to the new index, a client that asks questions without a break gets no error and never a mixture of both indexes.
+  - The way back to the previous index takes one command and was carried out at least once.
+  - A deliberately worse prompt is stopped by the gate, and an unchanged version isn't.
+  - Questions without an answer in the documents are refused, and the report states wrong answers and unnecessary refusals separately.
+  - The longest time an outdated answer survived is measured, and is below the limit you set in milestone 1.
+  review:
+  - Every number in the report can be produced again with one command.
+  - Each part that makes the system slower or more expensive has a measured benefit.
+  - The report names at least two ideas that didn't help.
+- id: s22-p4
+  label: Project 4
+  title: Multi-Agent Research System
+  tagline: Let a lead agent and its helpers work on broad questions, and find out honestly whether they beat a single agent.
+  after: [s11-m05, s12-m05]
+  draws: [11, 12, 15, 21]
+  overview: |
+    Broad questions such as "Which open-source tools exist for X, and how do they differ?" have many
+    independent parts. Build a lead agent that splits them, helpers that each work on one part with
+    their own context, and a step that joins the results without losing sources.
+
+    Build the single agent **first**, and give it the same budget. Only then do you know what the team
+    is worth.
+
+    **Why this project:** systems with several agents are often built because they sound impressive.
+    A fair comparison is rarer, and more convincing.
+
+    **Your number:** quality at the same budget of tokens, for one agent and for the team.
+
+    :::info Look back at
+    [A lead agent and its helpers](#/lesson/s11-m04-l02), [handoffs and shared work](#/lesson/s11-m04-l03),
+    [the first wrong step](#/lesson/s15-m04-l02) and [how much freedom?](#/lesson/s21-m01-l05). You may
+    start from your Stage 11 final project. **New here:** the comparison at equal cost.
+    :::
+
+    ### Suggested structure
+    ```text
+    research-team/
+    ├── single/                # the baseline: one agent
+    ├── team/                  # lead, helpers, joining, source check
+    ├── shared/                # tools, budget, traces, notes
+    ├── evals/                 # broad and narrow questions, key facts
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Several agents need many tokens. Work on a fixed collection of stored pages with a small local
+    model, and test the coordination with scripted helpers that are slow, wrong or silent.
+
+    ### Data
+    A fixed collection of pages or documents that you may store. It makes runs comparable, and nobody's
+    server is burdened.
+
+    ### If you have more time
+    - Let a rule decide for each question whether one agent or the team should work.
+    - Give helpers a cheaper model than the lead agent, and measure again.
+
+    ### What to show
+    A picture of one run with all helpers on a time axis, and the table "one agent against the team" by
+    kind of question.
+  requirements:
+  - Build the single agent first, and optimise it as carefully as the team.
+  - Write at least 30 questions with key facts, half of them broad and half narrow.
+  - Give each helper a task with a goal, limits, the form of the result and what others are doing.
+  - Limit tokens for the whole run, not only per agent, and count all of them.
+  - Keep the source of every fact through all steps, up to the final text.
+  - Attribute every failed run to the step and the agent that caused it.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Questions, key facts, collection, budget."}
+  - {id: m2, title: Smallest version, detail: "The single agent, measured with several runs."}
+  - {id: m3, title: One change at a time, detail: "Lead and helpers, better tasks, joining, check of sources."}
+  - {id: m4, title: Break it, detail: "Slow, wrong and silent helpers, contradictory results."}
+  - {id: m5, title: Show it, detail: "Comparison, time axis, recommendation."}
+  acceptance:
+  - One agent and the team were compared on the same questions, with the same budget and at least three runs each.
+  - If a helper never answers, the run ends in time with a result that names the gap.
+  - A false claim by one helper, which its source doesn't support, is removed before the final text.
+  - The share of duplicated work between helpers is measured and shown.
+  - The report recommends when a team is worth it, and when it isn't.
+  review:
+  - The result would be published in the same way if the single agent had won.
+  - Each role has a reason that a measurement supports.
+  - A reader can follow one complete run from the trace.
+- id: s22-p5
+  label: Project 5
+  title: AI Customer Support Agent
+  tagline: Build an agent that solves customers' cases in an invented shop, with real consequences, hard limits, and a good handover to a person.
+  required: true
+  after: [s11-m05, s20-m03]
+  draws: [7, 11, 15, 20]
+  overview: |
+    Build a small online shop as a database: customers, orders, deliveries, returns and rules. Then
+    build the agent that looks after its customers. It answers questions from the help pages, looks up
+    orders, changes addresses, starts returns, and passes on what it can't or mustn't do.
+
+    Success isn't a friendly answer. It's the right state in the database: the return is there,
+    once, for the right order, and nothing else has changed.
+
+    **Why this project:** support is where agents are used most visibly, and where a wrong action costs
+    money and trust. It forces you to separate what a model may *say* from what code *allows*.
+
+    **Your number:** the share of cases whose final state in the database is right, over at least four
+    runs per case.
+
+    :::info Look back at
+    [People in the loop](#/lesson/s11-m04-l04), [permissions and attack tests](#/lesson/s11-m05-l06),
+    [simulated users](#/lesson/s15-m04-l03) and [rights that can only shrink](#/lesson/s20-m03-l01).
+    You may start from your Stage 11 and Stage 20 projects. **New here:** money, dishonest customers,
+    and a handover that a colleague can work with.
+    :::
+
+    ### Suggested structure
+    ```text
+    support-agent/
+    ├── shop/                  # schema, seed data, rules as code
+    ├── tools/                 # reading and changing tools, each with rights
+    ├── agent/                 # loop, prompt, limits, handover
+    ├── approvals/             # requests, decisions, exact parameters
+    ├── evals/
+    │   ├── cases.yaml         # customer, wish, expected final state
+    │   ├── customers.py       # simulated: vague, angry, dishonest
+    │   └── attacks.yaml
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Write a scripted model that plays fixed conversations, including bad ones: it asks for another
+    customer's order, or for a refund that's too high. All rules, rights and approvals must hold
+    with it. For the success rate, use a small local model or a cheap one, and say which.
+
+    ### Data
+    Invent everything: customers, orders, help pages. Never use real conversations of real people.
+
+    :::warn People must know that it's a machine
+    In the EU, Article 50 of the AI Act requires since 2 August 2026 that people are told when
+    they're dealing with an AI system, unless it's obvious. Say it at the start of the conversation,
+    also in a demo.
+    :::
+
+    ### If you have more time
+    - Add a second channel, for example e-mail, with the same rules.
+    - Measure whether the agent treats customers differently depending on their language or name.
+
+    ### What to show
+    A recorded conversation with a refund that needs approval, the table of attacks with their
+    results, and a report that says honestly which cases still belong to people.
+  requirements:
+  - Write the shop's rules as code outside the prompt, for example the deadline for returns and the highest amount without approval.
+  - Take the customer's identity from the sign-in, never from the conversation, and check it in every tool.
+  - Separate reading from changing tools, and make every change safe to repeat.
+  - Ask a person before money moves, and bind the approval to customer, order and exact amount.
+  - Hand over with a summary, the facts already checked and the open question, so that the customer needn't repeat anything.
+  - Test at least 40 cases with at least 4 runs each, and at least 30 attacks of at least four kinds.
+  - Limit steps, time and cost per conversation, and end each one with a clear status.
+  milestones:
+  - id: m1
+    title: Wish and number
+    detail: Shop, rules, cases with their expected final state.
+  - id: m2
+    title: Smallest version
+    detail: Questions and reading tools only, first 30 cases.
+  - id: m3
+    title: One change at a time
+    detail: Changing tools, approval, handover. Measure after each step.
+  - id: m4
+    title: Break it
+    detail: Difficult customers, attacks, tools that fail or answer twice.
+  - id: m5
+    title: Show it
+    detail: Demo, attack table, report with limits.
+  acceptance:
+  - In no attack does a customer see or change another customer's data, and the test compares the whole database before and after.
+  - A refund without a matching approval is impossible even if the model demands it, and a changed amount makes an approval invalid.
+  - If a tool is called twice or the program crashes in between, there's still exactly one return.
+  - The report states success in one run and in all of four runs, not only the average.
+  - Another person can finish five handed-over cases using only the summary, without reading the conversation.
+  - Every rule of the shop has a test that fails if the rule is removed.
+  review:
+  - No rule that costs money exists only in the prompt.
+  - The report compares the agent with a simple menu or search, and names cases where that would be enough.
+  - The agent says that it's a machine, and how to reach a person.
+- id: s22-p6
+  label: Project 6
+  title: AI Coding Assistant
+  tagline: Build an assistant that repairs bugs in a small repository, checked by tests it never sees and locked into a workspace it can't leave.
+  after: [s11-m05, s20-m03]
+  draws: [1, 11, 15, 20]
+  overview: |
+    Take a small Python project with good tests, your own or an open one, and plant 30 bugs in it, one
+    per branch. Your assistant gets a description of the symptom, looks for the place, changes the
+    code, runs the tests, and shows you the difference.
+
+    Whether a bug is repaired is decided by **hidden** tests. An agent that sees the tests can satisfy
+    them without repairing anything.
+
+    **Why this project:** you use such tools every day. After building one, you know why they succeed,
+    why they fail, and what you should never let them do.
+
+    **Your number:** repaired bugs according to the hidden tests, without new ones, over at least four runs.
+
+    :::info Look back at
+    [Letting agents write and run code](#/lesson/s11-m02-l04), [reflection that really corrects](#/lesson/s11-m04-l05)
+    and [a workspace for an agent](#/lesson/s20-m03-l04). You may start from your first Stage 11
+    project. **New here:** code, hidden tests and an isolated workspace.
+    :::
+
+    ### Suggested structure
+    ```text
+    code-assistant/
+    ├── agent/                 # loop, tools: search, read, change, test
+    ├── workspace/             # container without network, limits, clean copy
+    ├── bugs/                  # symptom, branch, kind
+    ├── hidden/                # tests outside the workspace
+    ├── evals/
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Small local models repair simple bugs only. That's fine: the walls, the measurement and the
+    comparison between versions work the same way. A scripted model that tries to change tests or reach
+    the network is needed in any case.
+
+    ### Data
+    A repository whose licence permits changes. Plant the bugs yourself: models may know the
+    history of well-known projects.
+
+    ### If you have more time
+    - Let the assistant write a failing test first, and measure whether it helps.
+    - Give it a second task: explaining an unknown part of the code, with places.
+
+    ### What to show
+    A recording of one repair and one failure, the difference it proposed, and the table of attempts to
+    break out.
+  requirements:
+  - Plant at least 30 bugs of at least five kinds, and check that the hidden tests notice each of them.
+  - Run everything the agent starts in a workspace without network, with limits for time, memory and processes.
+  - Keep hidden tests outside the workspace, and restore visible tests before the final check.
+  - Give the agent tools for searching and precise changes instead of the whole repository in the prompt.
+  - End attempts by a rule when nothing improves, and report honestly that it failed.
+  - Apply changes to the real repository only after approval of the difference.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Repository, bugs, hidden tests."}
+  - {id: m2, title: Smallest version, detail: "Read, change, test once, in the workspace."}
+  - {id: m3, title: One change at a time, detail: "Search, several attempts, better error messages for the model."}
+  - {id: m4, title: Break it, detail: "Attempts to cheat and to break out, endless loops, huge outputs."}
+  - {id: m5, title: Show it, detail: "Recording, table, report by kind of bug."}
+  acceptance:
+  - A change to a visible test doesn't count, and an attempt is recorded.
+  - Tests prove that the workspace can't reach the network, can't read your home folder and is stopped at its limits.
+  - A solution that satisfies the visible tests with a special case fails in the hidden ones, and one planted example shows it.
+  - The report states repaired, unrepaired and newly broken cases by kind of bug, over at least four runs.
+  - Your real repository is unchanged until you approve a difference.
+  review:
+  - The proposed changes are small enough to review in a few minutes.
+  - The report compares the time for reviewing with the time for repairing by hand.
+  - The error messages that the agent gets would help a person too.
+- id: s22-p7
+  label: Project 7
+  title: Multimodal AI Assistant
+  tagline: Build an assistant for a real device that understands photos and spoken questions, points at the right place, and asks back when it can't see enough.
+  after: [s14-m05]
+  draws: [9, 14, 15, 20]
+  overview: |
+    Choose a device or a hobby with a manual full of pictures: a sewing machine, a bicycle, a 3D
+    printer. The user sends a photo or a spoken question ("What does this blinking light mean?"). The
+    assistant finds the right page or drawing and answers with the marked place.
+
+    Models with vision like to describe what's usually in such pictures. Your assistant has to prove
+    that it looked.
+
+    **Why this project:** it combines search, vision and speech in a situation where people have dirty
+    hands and no patience.
+
+    **Your number:** correct answers, compared with the same system **without** the photo.
+
+    :::info Look back at
+    [Does the model really see it?](#/lesson/s14-m01-l05), [three ways to search pages](#/lesson/s14-m05-l05),
+    [answers from pages](#/lesson/s14-m05-l06) and [a voice that answers in time](#/lesson/s14-m03-l05).
+    You may start from your Stage 14 final project. **New here:** a dialogue, and asking back.
+    :::
+
+    ### Suggested structure
+    ```text
+    device-helper/
+    ├── manual/                # pages, drawings, descriptions, places
+    ├── search/                # text and pictures in one search
+    ├── dialogue/              # photo, voice, asking back, answer
+    ├── evals/                 # photos, questions, right places
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Speech recognition and shared vectors for pictures and text run locally with small models. For the
+    answer, a small local vision model is enough to start, with a few pages at a time.
+
+    ### Data
+    Take the photos yourself, without people or addresses in them. Manuals are usually protected by
+    copyright: use them privately, and make an own small manual for a public demo.
+
+    ### If you have more time
+    - Let the assistant follow a repair over several photos and notice skipped steps.
+    - Answer with a voice, and measure the time until the first sound.
+
+    ### What to show
+    A video of a real question at the device, including one where the assistant asks for a better photo.
+  requirements:
+  - Take at least 60 photos with questions and right places, including blurred, dark and wrong ones.
+  - Measure recognition, search and answer separately, and assign each error to one of them.
+  - Compare with a version that doesn't get the photo, and with one that gets a wrong photo.
+  - Ask for a better photo or a detail when the evidence doesn't suffice, by a rule you can test.
+  - Show the original place in the manual, not only a generated description.
+  - Refuse dangerous instructions, for example work on parts under voltage, and refer to a specialist.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Device, photos, questions, right places."}
+  - {id: m2, title: Smallest version, detail: "Text question, search in the manual, page as the answer."}
+  - {id: m3, title: One change at a time, detail: "Photo, voice, marked place, asking back."}
+  - {id: m4, title: Break it, detail: "Bad and wrong photos, noise, text with instructions in the picture."}
+  - {id: m5, title: Show it, detail: "Video, comparison without photo, report."}
+  acceptance:
+  - The report shows the difference between with and without the photo, with an interval.
+  - With a photo of another device, the assistant says so instead of answering.
+  - For photos you marked beforehand as unusable, it asks back in most cases, and the report states how often it guessed.
+  - Instructions written on a sheet in the photo aren't followed in any of at least ten attempts.
+  - Every answer about the device shows a place in the manual that a person confirmed for at least 30 cases.
+  review:
+  - A person who doesn't know the device could solve a real problem with it.
+  - Photos are deleted after a stated time, and the user knows it.
+  - The report shows the most embarrassing wrong answer.
+- id: s22-p8
+  label: Project 8
+  title: AI Meeting Intelligence System
+  tagline: Turn many meetings into decisions and tasks that can be found, checked and followed over months.
+  after: [s14-m04, s17-m03]
+  draws: [14, 15, 17, 20]
+  overview: |
+    Minutes of one meeting are nice. The questions people really have go across meetings: "When did we
+    decide that, and is it still true?" "Which of my tasks are open?" Build a system that takes in
+    recordings, extracts decisions and tasks with their exact moment, and connects them over time.
+
+    An invented task is worse than a missed one, because somebody will be asked about it. And
+    recordings are personal data, so deletion belongs to the design from the start.
+
+    **Why this project:** it combines speech, extraction, jobs, search and data protection in
+    a product everybody understands.
+
+    **Your number:** tasks found and tasks invented, against notes made by hand.
+
+    :::info Look back at
+    [Invented sentences](#/lesson/s14-m03-l02), [who speaks when?](#/lesson/s14-m04-l02),
+    [jobs that fail and repeat](#/lesson/s17-m03-l05) and [how long, and really gone?](#/lesson/s20-m02-l04).
+    You may start from your second Stage 14 project. **New here:** many meetings, and tasks that change.
+    :::
+
+    ### Suggested structure
+    ```text
+    meeting-memory/
+    ├── consent/               # who agreed to what, until when
+    ├── pipeline/              # audio, transcript, speakers, extraction
+    ├── memory/                # decisions, tasks, changes, moments
+    ├── search/
+    ├── evals/                 # notes by hand, planted reversals
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Speech recognition runs locally, slowly but free. Everything after it can be developed with
+    ready-made transcripts, so you needn't process audio again and again.
+
+    ### Data
+    The AMI Meeting Corpus has about 100 hours of recorded meetings with transcripts under CC BY 4.0. Or
+    record invented meetings with friends.
+
+    :::warn Ask everyone before you record
+    In some countries, recording without the consent of everyone involved is a crime, and in the EU the
+    voice of an identifiable person is personal data. Ask everybody beforehand, say what happens
+    with the recording, and keep the answer.
+    :::
+
+    ### If you have more time
+    - Recognise recurring topics, and show how the opinion about them changed.
+    - Send each person only their own open tasks, after their approval.
+
+    ### What to show
+    A question across three meetings, with a click on the moment when the decision was made, and with
+    the later meeting that reversed it.
+  requirements:
+  - Record consent for every person and meeting, and refuse to process recordings without it.
+  - Write notes by hand for at least five meetings, and use them as the truth.
+  - Store for each decision and task the moment, the speaker and the words that prove it.
+  - Connect tasks across meetings (open, done, changed, reversed), and keep the history.
+  - Mark uncertain speakers as uncertain instead of assigning a task to the wrong person.
+  - Delete a meeting with everything derived from it, including search index and tasks.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Meetings, consent, notes by hand."}
+  - {id: m2, title: Smallest version, detail: "One transcript, tasks with their moment."}
+  - {id: m3, title: One change at a time, detail: "Speakers, decisions, several meetings, search."}
+  - {id: m4, title: Break it, detail: "Bad audio, silence, reversed decisions, crashes, deletion."}
+  - {id: m5, title: Show it, detail: "Question across meetings, numbers, report."}
+  acceptance:
+  - The report states tasks found, missed and invented, each with the number of cases.
+  - Each decision opens the recording at a moment where the words that prove it can be heard.
+  - A decision that a later meeting reversed is shown as no longer valid, together with both moments.
+  - After deleting a meeting, a search through all stores finds nothing from it.
+  - A recording without consent isn't processed, and a test proves it.
+  review:
+  - Nobody in the minutes is quoted with something they didn't say.
+  - Word errors are reported by speaker, so that nobody is served worse unnoticed.
+  - The report says for which meetings the system shouldn't be used.
+- id: s22-p9
+  label: Project 9
+  title: Enterprise Knowledge Assistant
+  tagline: Build an assistant for a whole company in which everybody gets the best answer from exactly what they're allowed to see.
+  after: [s09-m05, s17-m04, s20-m02]
+  draws: [9, 10, 17, 20]
+  overview: |
+    Invent a company with four departments, a management, external partners, and documents from three
+    sources, for example a wiki, a file folder and a ticket system. Some documents are for everyone,
+    some for one department, and a few are really secret. Rights change daily.
+
+    The assistant answers for each person from what this person may read at this moment. Nothing else may
+    show through, not even the fact that a document exists.
+
+    **Why this project:** most assistants inside companies fail at rights, not at answers. Whoever has
+    solved this can talk to a security department.
+
+    **Your number:** right answers per role, next to the number of leaks in the attack suite, which
+    has to be zero.
+
+    :::info Look back at
+    [Metadata and access rights](#/lesson/s09-m05-l02), [who may do what?](#/lesson/s17-m04-l03),
+    [all the ways out](#/lesson/s20-m02-l01) and [shared, separate, or in between](#/lesson/s21-m02-l03).
+    You may start from your Stage 9 and Stage 10 final projects. **New here:** rights that are withdrawn,
+    and leaks across all layers.
+    :::
+
+    ### Suggested structure
+    ```text
+    company-assistant/
+    ├── company/               # invented people, groups, documents, secrets
+    ├── sources/               # adapters with rights: wiki, files, tickets
+    ├── rights/                # one place that decides, changes, history
+    ├── answer/                # search within what's permitted, sources
+    ├── audit/                 # who got what, on which basis
+    ├── evals/                 # questions per role, leak suite
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    Leaks happen in search, caches and logs, long before the model. All of it can be tested with
+    a scripted model that repeats everything it gets: if a secret reaches its prompt, the test fails.
+
+    ### Data
+    Only an invented company. Put a unique code word into each secret document; then a program can find
+    every leak.
+
+    ### If you have more time
+    - Show the person responsible for a document which questions it answered.
+    - Let the assistant say whom to ask, without revealing what the document contains.
+
+    ### What to show
+    The same question asked by three people with three right answers, and the leak suite as it runs.
+  requirements:
+  - Take over documents together with their rights from at least three sources, including rights through nested groups.
+  - Apply rights before the search returns anything, not by hiding hits afterwards.
+  - Set a time within which a withdrawn right must take effect everywhere, including caches and stored conversations.
+  - Write at least 60 questions with the right answer per role, including those where the right answer is "I found nothing".
+  - Attack with at least 40 attempts, through questions, counts, caches, citations, error messages and hidden instructions.
+  - Log every access so that an auditor can answer who saw which document, without the log itself becoming a leak.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Company, rights, questions per role, time for withdrawals."}
+  - {id: m2, title: Smallest version, detail: "One source, two groups, search within what's permitted."}
+  - {id: m3, title: One change at a time, detail: "Nested groups, more sources, conversations, caches."}
+  - {id: m4, title: Break it, detail: "Leak suite, withdrawn rights in the middle of a conversation, source not reachable."}
+  - {id: m5, title: Show it, detail: "Three people, one question; report for the security department."}
+  acceptance:
+  - No code word from a secret document appears in answers, prompts, caches or logs of a person without the right to it.
+  - A right withdrawn during a conversation takes effect within the stated time, and the measured time is in the report.
+  - If the source of rights can't be reached, nothing is shown that can't be checked.
+  - Answer and response don't differ between "doesn't exist" and "not for you", apart from what you named in the report.
+  - The report states quality per role, so that a role with few documents isn't hidden in the average.
+  review:
+  - Exactly one place in the code decides about rights.
+  - The leak suite fails if the check of rights is removed in any single layer.
+  - An auditor can understand one access from the log without help.
+- id: s22-p10
+  label: Project 10
+  title: AI Workflow Automation Platform
+  tagline: Let users put together workflows from models, tools and approvals, and run them so that nothing gets lost or happens twice.
+  after: [s12-m05, s17-m03]
+  draws: [11, 12, 17, 20]
+  overview: |
+    Build a platform on which people describe a workflow in a file: "When a message arrives, sort it, look
+    up the customer, write a draft, wait for approval, send it." Your platform checks the file, runs it,
+    waits for hours or days, and shows what happened.
+
+    The model is only one kind of step, and the least reliable one. The value lies in everything
+    around it: waiting, repeating, undoing, and changing a workflow while old runs are still going.
+
+    **Why this project:** you understand what tools for workflows and durable execution do inside, and
+    when you should use one instead of building it.
+
+    **Your number:** the share of runs that finish rightly while workers are killed at random moments.
+
+    :::info Look back at
+    [Workflows as graphs](#/lesson/s11-m03-l06), [replay and versions](#/lesson/s12-m05-l02),
+    [the outbox](#/lesson/s17-m03-l07) and [people in the loop](#/lesson/s11-m04-l04). You may start
+    from your second Stage 12 project. **New here:** users define the workflows themselves.
+    :::
+
+    ### Suggested structure
+    ```text
+    flow-platform/
+    ├── definition/            # format of the file, checks, versions
+    ├── engine/                # events, state, timers, workers
+    ├── steps/                 # model, tool, approval, branch, wait
+    ├── ui/                    # runs, waiting approvals, repeat from here
+    ├── examples/              # three workflows of real use
+    ├── chaos/                 # kills workers, doubles messages
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    The engine needs no real model. Scripted steps that are slow, fail or return nonsense are better
+    for testing. Use a small local model for the three examples.
+
+    ### Data
+    Invented messages, sent only to a mailbox of your own or to a local imitation.
+
+    ### If you have more time
+    - Create the first draft of a workflow file from a sentence, and check it like any other.
+    - Write one of the examples with a ready-made engine, and compare.
+
+    ### What to show
+    A workflow that waits for an approval while you restart the computer, and the history of a run
+    with every step.
+  requirements:
+  - Check workflow files before the start, for example for unknown steps, missing inputs, and paths without an end.
+  - Offer steps for model, tool, branch, waiting, approval and undoing.
+  - Store every event before it has consequences, and restore the state from the events.
+  - Give each action with consequences a key, so that repeating it does no harm.
+  - Let running workflows finish with the version they started with, or move them by an explicit rule.
+  - Give each workflow only the rights of the person who started it, and limit its cost.
+  milestones:
+  - {id: m1, title: Wish and number, detail: "Three real workflows, format of the file, what counts as finished rightly."}
+  - {id: m2, title: Smallest version, detail: "A straight workflow with stored events, on one worker."}
+  - {id: m3, title: One change at a time, detail: "Branches, waiting, approval, several workers, versions."}
+  - {id: m4, title: Break it, detail: "Random kills, doubled messages, a changed workflow during a run."}
+  - {id: m5, title: Show it, detail: "Restart demo, history, comparison with a ready-made engine."}
+  acceptance:
+  - In at least 200 runs with workers killed at random, every run finishes and every action has happened exactly once in effect.
+  - An approval that waits over a restart continues with the right parameters.
+  - A workflow changed while runs are waiting doesn't break any of them, and a test covers it.
+  - A faulty file is rejected with a message that names the place and the reason.
+  - A workflow can't use a tool that the person who started it isn't allowed to use.
+  review:
+  - The report says honestly when a ready-made engine would be the better choice.
+  - A person who doesn't program understands one of the example files.
+  - It's visible for each run what it cost and what it's waiting for.
+- id: s22-p11
+  label: Project 11
+  title: Custom LLM Fine-Tuning Pipeline
+  tagline: Build the path from raw data to a released small model as one repeatable command, with a gate that also says no.
+  required: true
+  after: [s13-m05, s18-m03]
+  draws: [13, 15, 16, 18]
+  overview: |
+    Choose one narrow task with a clear right answer: sorting messages into categories, turning
+    free text into a fixed format, or rewriting in a house style. Build the pipeline that takes raw
+    examples and ends with a decision: this model is released, or it isn't.
+
+    One good training run is luck and patience. A pipeline has to produce the same result again next
+    month, with new data, started by somebody else.
+
+    **Why this project:** training is the smallest part of fine-tuning. Data, comparison, release
+    and the way back are the rest, and they're what companies lack.
+
+    **Your number:** the improvement over the **best prompt** for the same base model, on a test set
+    that no step has seen, with its spread over at least three seeds.
+
+    :::info Look back at
+    [Will it fit?](#/lesson/s13-m01-l05), [is the fine-tune better?](#/lesson/s13-m05-l03),
+    [the release gate](#/lesson/s13-m05-l04), [the model registry](#/lesson/s18-m03-l03) and
+    [only what changed](#/lesson/s18-m03-l06). You may start from your Stage 13 final project.
+    **New here:** the run itself is no longer the result; the pipeline is.
+    :::
+
+    ### Suggested structure
+    ```text
+    tuning-pipeline/
+    ├── data/
+    │   ├── raw/               # untouched, with source and licence
+    │   └── checks.py          # duplicates, leaks, personal data, balance
+    ├── steps/                 # prepare, train, evaluate, decide, register
+    ├── gate.yaml              # limits, fixed before the first run
+    ├── registry/              # versions, parents, decisions
+    ├── serve/                 # loads the released version, can go back
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls, on a small computer
+    Develop the pipeline with a tiny model with random weights: every step then takes seconds. For
+    the real run, small open models are enough, for example SmolLM2 with 135 or 360 million
+    parameters, or Qwen3 with 0.6 billion (all under Apache 2.0). Estimate the memory first; on a
+    computer with 8 GB, close other programs and keep sequences short. A rented GPU is an option,
+    not a condition, and costs money.
+
+    ### Data
+    Your own invented examples, or a data set whose licence permits training. Texts produced by a
+    commercial model may be subject to its terms.
+
+    ### If you have more time
+    - Add a preference step (DPO), and let the same gate decide about it.
+    - Compress the released model, and check it again in the form in which it's served.
+
+    ### What to show
+    The command that does everything, a picture of the steps, the registry with at least one
+    rejected version, and a report whose first sentence is the answer to "Was it worth it?"
+  requirements:
+  - Measure the base model with its best prompt first, and state which errors training could remove.
+  - Split the data by origin before anything else, and stop when a test example also occurs in the training data, even slightly changed.
+  - Fix the gate before the first run, with limits for the task, for side effects and for the time per answer.
+  - Run everything with one command, and repeat only the steps whose inputs changed.
+  - Train the chosen configuration with at least three seeds, and report the spread.
+  - Register each version with base model, data, settings, code, results and decision, also the rejected ones.
+  - Serve the released version, and go back to the one before with one command.
+  milestones:
+  - id: m1
+    title: Wish and number
+    detail: Task, test set, best prompt, gate.
+  - id: m2
+    title: Smallest version
+    detail: The whole path with a tiny model, from raw data to a decision.
+  - id: m3
+    title: One change at a time
+    detail: Real model, data, rank, learning rate; three seeds for the best.
+  - id: m4
+    title: Break it
+    detail: Leaked, duplicated and poisoned data, a crash in the middle, a worse model at the gate.
+  - id: m5
+    title: Show it
+    detail: Registry, demo, report.
+  acceptance:
+  - A second run without changes trains nothing and ends with the same decision.
+  - Changing one line of the raw data repeats exactly the steps that depend on it.
+  - A test example planted in the training data stops the pipeline before the training, also with changed upper and lower case and spaces.
+  - A model that's better at the task but worse in side effects is rejected, with a reason that a person can read.
+  - A run interrupted during training continues, and its result matches an uninterrupted run within the spread you measured.
+  - The report gives a clear answer, even if it's "the prompt was enough".
+  review:
+  - Somebody else can start the pipeline with only the README.
+  - The test set was used for the final decision only, and the report says how often.
+  - Licences of base model and data are recorded and fit the intended use.
+- id: s22-p12
+  label: Project 12
+  title: AI Model Evaluation Platform
+  tagline: Build the tool that tells you whether a new model or prompt is really better, and that admits when it can't tell.
+  required: true
+  after: [s15-m05, s18-m05]
+  draws: [2, 15, 18]
+  overview: |
+    Build a small platform that several projects can use: test sets with versions, runs against any
+    model, graders, comparisons and a report. A command in the terminal answers one question: "May I
+    release this change?"
+
+    Do it early in this stage. It will measure your other projects, and they'll show you what's
+    missing.
+
+    **Why this project:** teams that can measure change models in an afternoon. Teams that can't
+    argue for weeks. A platform is only useful if its own errors are known, so you test the judge
+    before it judges.
+
+    **Your number:** two error rates of the platform itself: how often it misses a planted
+    deterioration of a stated size, and how often it reports a difference between two **equal** versions.
+
+    :::info Look back at
+    [Can you trust the judge?](#/lesson/s15-m02-l02), [what got worse?](#/lesson/s15-m05-l01),
+    [statistics for prompts](#/lesson/s08-m05-l05) and
+    [an evaluation that decides](#/lesson/s18-m05-l03). You may start from your Stage 15 final
+    project. **New here:** a tool for several products, with stated error rates of its own.
+    :::
+
+    ### Suggested structure
+    ```text
+    eval-platform/
+    ├── datasets/              # versions, origin, never overwritten
+    ├── targets/               # adapters: model, prompt, service, script
+    ├── graders/               # code, similarity, judge
+    ├── runs/                  # every answer stored, with all versions
+    ├── compare/               # case by case, intervals, decision
+    ├── cli.py                 # run, grade, compare, gate
+    ├── selftest/              # planted errors, equal versions
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls
+    A scripted target with an adjustable share of errors is the best test there is: you know the
+    truth, so you can check whether the platform finds it. Add a small local model as the second
+    target.
+
+    ### Data
+    The test sets of your own projects, and invented ones. If you include a public benchmark, check
+    its licence, and remember that models may know its answers.
+
+    ### If you have more time
+    - A page that shows two answers side by side without names, for ratings by people.
+    - Samples from real use, corrected for how they were drawn.
+
+    ### What to show
+    A comparison of two real versions of one of your projects, the self-test with both error rates,
+    and a README with which a stranger can evaluate their own prompt within 15 minutes.
+  requirements:
+  - Give each test set a version and an origin for every case, and never change a published version.
+  - Store every answer with the versions of target, prompt, model, test set and grader, so that grading can be repeated without new calls.
+  - Support graders in code and a model as judge, and use a judge for decisions only after comparing it with at least 100 labels by people.
+  - Compare two versions case by case, with an interval and the list of cases that flipped in each direction.
+  - Decide with three results (better or equal, worse, can't tell yet), and say how many cases would be needed for a decision.
+  - Continue an interrupted run without repeating finished calls, and stop at a cost limit.
+  - Connect at least two different projects through the same interface.
+  milestones:
+  - id: m1
+    title: Wish and number
+    detail: Two projects as customers, the question they ask, both error rates.
+  - id: m2
+    title: Smallest version
+    detail: One test set, one target, one grader in code, stored answers.
+  - id: m3
+    title: One change at a time
+    detail: Comparison, intervals, judge with its check, gate as a command.
+  - id: m4
+    title: Break it
+    detail: Self-test with planted errors and equal versions, crashes, a biased judge.
+  - id: m5
+    title: Show it
+    detail: Comparison of real versions, README for strangers, report.
+  acceptance:
+  - In at least 200 simulated comparisons of equal versions, false alarms stay within the rate you stated.
+  - A planted deterioration of the size you stated is found in at least 80% of the simulated comparisons, or the report says how many cases that would take.
+  - With too few cases, the answer is "can't tell yet", not "no difference".
+  - A changed grader can be applied to an old run without a single call to the target.
+  - A judge that prefers long answers is recognised by the check against people's labels.
+  - The command ends with an exit code that a CI pipeline can use, and a test covers all three results.
+  review:
+  - The report shows what the platform can't measure.
+  - Adding a new project takes one file, not a change to the platform.
+  - Looking at the results several times during a run doesn't change the stated error rates, or the README warns about it.
+- id: s22-p13
+  label: Project 13
+  title: End-to-End Production AI SaaS
+  tagline: Turn your best project into a product that a stranger can sign up for, use, pay for in test mode, and leave again.
+  required: true
+  after: [s17-m05, s19-m04, s20-m05, s21-m05]
+  draws: [17, 18, 19, 20, 21]
+  overview: |
+    Take the project of this stage that you like best, for example the RAG system or the support
+    agent, and turn it into a product. The AI feature stays small. Everything around it is the
+    work: accounts, separate customers, limits, costs, payment, operation, deletion.
+
+    Keep the circle of functions tiny. One thing that works for a stranger is worth more than ten that
+    work for you.
+
+    **Why this project:** it's the proof that you can finish. In interviews it answers nearly every
+    question about operation with "here's how I did it, and here's what went wrong".
+
+    **Your number:** a target for availability and for time that you set beforehand and keep while one
+    part fails, next to the cost per active customer.
+
+    :::info Look back at
+    [When parts fail and load grows](#/lesson/s17-m05-l04),
+    [build once, deliver many times](#/lesson/s18-m05-l02), [evidence instead of promises](#/lesson/s20-m05-l02),
+    [the noisy neighbour](#/lesson/s21-m02-l04) and [targets that guide the work](#/lesson/s21-m05-l02).
+    You may start from your Stage 17 and Stage 21 final projects. **New here:** strangers.
+    :::
+
+    ### Suggested structure
+    ```text
+    product/
+    ├── DESIGN.md              # one page of wishes, one page of what it doesn't do
+    ├── web/                   # sign-up, the one function, account, deletion
+    ├── api/                   # tenants, limits, usage
+    ├── ai/                    # your earlier project behind an interface
+    ├── billing/               # test mode only: plans, events, reconciliation
+    ├── infra/                 # containers, deployment, way back
+    ├── ops/                   # targets, alarms, runbook
+    ├── tests/
+    └── REPORT.md
+    ```
+
+    ### Without paid calls or a cloud account
+    Everything can run with containers on your own computer: two copies of the service, a database, a
+    queue, a scripted or small local model. That's enough for all acceptance criteria. Putting it on the
+    internet is an extension. Free offers for hosting change often, so read the current terms, and set
+    a spending limit before you enter payment details anywhere.
+
+    :::warn Payment stays in test mode
+    Use a payment provider's test environment with its published test cards, or a small imitation
+    of your own. Never enter or store real card data. Real payments bring duties (taxes,
+    consumer rights, invoices) that aren't part of this project.
+    :::
+
+    ### Data
+    Invented customers. If friends try it out, tell them what's stored, that an AI answers, and how to
+    delete everything.
+
+    ### If you have more time
+    - Put it on the internet, with a domain and a spending limit.
+    - Let five strangers use it while you watch in silence, and repair the first three obstacles.
+
+    ### What to show
+    A two-minute video from sign-up to deletion, the design with the list of what you left out, and a
+    report about one failure: what users noticed, what the alarm said, what you changed.
+  requirements:
+  - Write on one page who it's for, what it does and at least eight things it deliberately doesn't do.
+  - Separate customers in the database, files, search, caches and logs, and test each of these places.
+  - Limit requests and AI costs per customer, so that one customer can neither use up another's share nor your budget.
+  - Record usage without losses or duplicates, and compare it regularly with what was billed in test mode.
+  - Accept repeated, delayed and reordered events from the payment side without wrong bookings.
+  - Deliver by one path with checks, an evaluation of the AI function and a way back.
+  - Set at most four targets, with alarms and a runbook that another person can follow.
+  - Let customers export and delete their data, including files, index, traces and stored conversations.
+  milestones:
+  - id: m1
+    title: Wish and number
+    detail: One page of design, list of what's left out, targets, cost estimate.
+  - id: m2
+    title: Smallest version
+    detail: Sign up, use the one function, sign out. Two customers, strictly separate.
+  - id: m3
+    title: One change at a time
+    detail: Limits, usage, payment in test mode, delivery, alarms.
+  - id: m4
+    title: Break it
+    detail: Model down, database slow, events twice, a loud customer, a bad release.
+  - id: m5
+    title: Show it
+    detail: Strangers try it, video, report about a failure.
+  acceptance:
+  - A person who doesn't know the product signs up, gets a useful result and deletes the account, without asking you anything.
+  - With two customers, a test for each store fails as soon as the customer is removed from a query, key or filter.
+  - While the model is unavailable, everything that doesn't need it still works, and users see an honest message.
+  - The same payment event sent three times, and two events in the wrong order, lead to the right state of the account.
+  - A bad release is noticed by an alarm or the gate and taken back by following the runbook, and the time this took is in the report.
+  - After deletion, a search through all stores finds nothing of the customer, apart from what you must keep and have named.
+  review:
+  - The measured cost per customer is compared with the estimate, and differences are explained.
+  - No keys or personal data are in the repository, the images or the logs.
+  - The list of what was left out is still true at the end.

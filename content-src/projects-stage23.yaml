@@ -1,0 +1,202 @@
+projects:
+- id: s23-p1
+  label: Project 1
+  title: Three Projects a Stranger Understands
+  tagline: Turn what you've already built into three pieces of evidence that somebody grasps in two minutes and can check in ten.
+  after:
+  - s23-m01
+  overview: |
+    You've built a lot in this course. Now choose three pieces that together show what you can do,
+    and bring them into a state in which a stranger understands, starts and believes them without you.
+
+    Nothing new is built here, apart from what's missing: an evaluation with a number, a demo that
+    can't get expensive, a README whose first screen is enough. Then you write a resume from it in
+    which every line leads to a piece of evidence, tailored to one real advertisement.
+
+    **Why this project:** ten half-finished repositories say less than three finished ones. And
+    whoever has watched a stranger fail at their README writes a different one afterwards.
+
+    :::info Concepts you will use
+    Module 1: choosing projects, README and demo, resume, reading advertisements. Stage 15: a small
+    evaluation with intervals. Stage 19: running it. Stage 20: keys, limits and other people's data.
+    :::
+
+    ### Suggested structure
+    ```text
+    portfolio/
+    ├── choice.md              # all candidates, points, reasons
+    ├── projects/
+    │   ├── one/README.md      # problem, number, picture, start, limits
+    │   ├── two/README.md
+    │   └── three/README.md
+    ├── adverts/               # ten advertisements, evaluated
+    ├── resume/
+    │   ├── base.md            # everything that's true, with evidence
+    │   └── tailored.md        # for one advertisement
+    ├── tests/                 # links, numbers, forgotten keys
+    └── WATCHED.md             # what strangers stumbled over
+    ```
+  requirements:
+  - Choose three from at least six candidates with a rule written down beforehand, and record why the others were left out.
+  - Give each project one evaluation with number of cases, comparison and uncertainty, and one limit you know of.
+  - Secure each demo so that a stranger can neither cause costs nor see data, with a test that proves it.
+  - Evaluate ten real advertisements, and separate what's required, what's wished for and what you can show.
+  - Write a resume in which every number is backed by a file, a link or a script, in English or in Arabic, depending on the reader.
+  - Watch two people who don't know the projects for ten minutes without helping them.
+  milestones:
+  - id: m1
+    title: Choice
+    detail: Candidates, rule, three projects.
+  - id: m2
+    title: Evidence
+    detail: Evaluation, demo, limits for each.
+  - id: m3
+    title: Resume
+    detail: Ten advertisements, one basic version, one tailored.
+  - id: m4
+    title: Strangers
+    detail: Watch two people, improve, watch again.
+  acceptance:
+  - A person who doesn't know the projects can say after two minutes per project what it does, for whom, and how well.
+  - Each project starts with at most three commands on a computer on which it has never run.
+  - Every number in the README and resume can be recalculated with one command, or it carries a source.
+  - A search through the complete history finds no keys and no data of other people.
+  review:
+  - The first screen of each README shows the problem, the number and a picture.
+  - Every project names a limit that isn't flattering.
+  - The resume contains nothing you couldn't talk about for five minutes.
+
+- id: s23-p2
+  label: Project 2
+  title: Eight Interviews Before the First
+  tagline: Eight mock interviews with a clock and a recording, scored by your own yardstick, so that the first real one is your ninth.
+  after:
+  - s23-m04
+  overview: |
+    You hold eight mock interviews: two on code, one on a pandas or SQL task, one on foundations, two
+    on system design, one on an ill system and one on your own experience. If possible, half of them with a
+    person. For the rest, a language model may ask the questions and follow up.
+
+    You write the yardstick beforehand. After each one, you record the points, the place where you
+    got stuck, and **one** thing you'll practise before the next one. In the end, you can see whether
+    it helped, and where chance is a sufficient explanation.
+
+    **Why this project:** knowledge that's only been read disappears under observation. Speaking
+    while thinking can only be practised by speaking.
+
+    :::info Concepts you will use
+    Modules 2 to 4: coding aloud, explaining, designing, calculating, diagnosing, telling. Stage 2:
+    small numbers and intervals. Stage 15: a yardstick that two people understand in the same way.
+    :::
+
+    ### Suggested structure
+    ```text
+    interviews/
+    ├── yardstick.md           # 4–6 criteria, with examples for 1, 3 and 5 points
+    ├── questions/             # per kind, with source or "own"
+    ├── rounds/
+    │   ├── 01.md              # points, place, one consequence
+    │   └── ...
+    ├── stories.md             # eight true ones, key words
+    ├── sheets/                # sums, explanations, designs on one page
+    ├── analyse.py             # course, weakest category, uncertainty
+    └── REPORT.md
+    ```
+  requirements:
+  - Write the yardstick before the first round, and have a second person score one recording with it.
+  - Hold every round with a clock, aloud and without aids, apart from those the round permits.
+  - Record exactly one consequence after each round, and check in the next one whether it worked.
+  - Include at least two rounds in your second language, Arabic or English.
+  - Practise with questions and tasks that don't come from this course in at least three rounds.
+  - Check every technical statement by a language model that surprises you against the documentation or a test of your own.
+  milestones:
+  - id: m1
+    title: Yardstick
+    detail: Criteria, examples, questions collected.
+  - id: m2
+    title: Rounds 1 to 4
+    detail: Hold, score, one consequence each.
+  - id: m3
+    title: Practice
+    detail: Two weeks on the weakest category.
+  - id: m4
+    title: Rounds 5 to 8
+    detail: Hold, compare, report.
+  acceptance:
+  - All eight rounds are documented with date, duration, points per criterion, sticking place and consequence.
+  - Two people scoring the same recording differ by at most one point on average, or the yardstick was improved.
+  - The program shows the course per criterion and says which change may be chance.
+  - For the weakest category, there are at least six exercises between the first and the second half.
+  review:
+  - The consequences are concrete enough for a stranger to check them.
+  - At least one round went badly, and the report says so.
+  - Recordings of other people were made only with their consent, and deleted as agreed.
+
+- id: s23-final
+  label: Final Project
+  title: The Search
+  tagline: Run a real or practice job search for four weeks like a small engineering project, with a list, a rhythm, reviews and evidence.
+  after:
+  - s23-m05
+  overview: |
+    Now it all comes together: three projects, a resume, practice, stories, contacts. You run the
+    search for four weeks with a plan: choose ten positions by your own rules, prepare tailored
+    applications, make one contribution to a project or publish an article, hold conversations, and
+    look at the numbers once a week.
+
+    If you aren't searching at the moment, do it as practice: everything's prepared to the last
+    step, and nothing is sent. That counts in full.
+
+    **This project is complete when the work is done, not when there's a job.** An offer also
+    depends on budgets, competition and luck. You're responsible for the part that's in your hands.
+
+    **Why this project:** it's the bridge from the course to work. And the method, a chain, a
+    measurement, one change, is the same as with every system you've built here.
+
+    :::info Concepts you will use
+    The whole stage. Stage 2: small numbers. Stage 15: one change, then measure again. Stage 20:
+    foreign code, your data and other people's.
+    :::
+
+    ### Suggested structure
+    ```text
+    search/                    # private, not public!
+    ├── rules.md               # what I want, what I don't, weights
+    ├── positions.csv          # company, place found, stage, version, next step
+    ├── applications/          # one folder each, tailored
+    ├── public/                # contribution or article, with drafts
+    ├── offers.md              # questions, comparison, open points
+    ├── safety.md              # sandbox, verification, first hour
+    ├── analyse.py             # funnel with intervals
+    └── weekly/                # four reviews, half a page each
+    ```
+  requirements:
+  - Write rules and weights before looking at positions, and find ten positions in at least three different places.
+  - Verify each company by a route that doesn't come from the advertisement or the message.
+  - Prepare at least four complete, tailored applications in which everything's true and backed by evidence.
+  - Prepare one contribution to someone else's project or one article to the point at which only publishing is left.
+  - Hold a review every week with numbers per stage, their uncertainty, and at most one change.
+  - Check country-specific statements on probation, notice, programmes and quotas on the official page, and note the date.
+  milestones:
+  - id: m1
+    title: Rules and list
+    detail: Weights, places, ten positions, verified.
+  - id: m2
+    title: Applications
+    detail: Four tailored ones, sent or ready.
+  - id: m3
+    title: Out into the world
+    detail: Contribution or article, two conversations.
+  - id: m4
+    title: Review
+    detail: Four weeks in numbers, next plan.
+  acceptance:
+  - The list shows the stage, date, version and next step for every position, and the program calculates the funnel with intervals from it.
+  - A second person finds nothing in two of the applications that isn't backed by evidence.
+  - The environment for foreign coding tests was checked from inside, and has no access to keys, files and the network.
+  - There are four weekly reviews, and every change in them refers to an observation.
+  review:
+  - No private data about you or others is in a public place.
+  - At least one decision not to apply is documented with a reason.
+  - The last review says what you'd do in the same way again, and what you wouldn't.
+  - The plan includes rest, and somebody who knows about it.

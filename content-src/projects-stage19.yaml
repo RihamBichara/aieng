@@ -1,0 +1,201 @@
+projects:
+- id: s19-p1
+  label: Project 1
+  title: The Cluster in a Notebook
+  tagline: Build the heart of Kubernetes yourself, and let it survive an hour of chaos.
+  after:
+  - s19-m03
+  overview: |
+    Write a small orchestrator in plain Python: a store for wishes with versions, a controller for
+    copies, a scheduler, updates with probes, services that find ready pods, and rules about who
+    may talk to whom. Time is simulated, so an hour takes a second.
+
+    Then write its opponent: a program that kills machines, makes programs start slowly, delivers
+    broken versions and takes the store away for a while. After each round, the cluster has to be
+    back where the wishes want it.
+
+    **Why this project:** whoever has built the loop once will never again wonder why a deleted
+    pod comes back, why one stays pending, or why an update stands still.
+
+    :::info Concepts you will use
+    Module 3: images, processes, controllers, scheduler, updates, services. Stage 17: versions and
+    lost updates. Stage 9: consistency.
+    :::
+
+    ### Suggested structure
+    ```text
+    cluster/
+    ├── store.py               # wishes and states, with versions
+    ├── controllers.py         # copies, updates, jobs
+    ├── scheduler.py           # filter, score, preemption
+    ├── machines.py            # imitation of machines and programs
+    ├── network.py             # services, endpoints, policies
+    ├── chaos.py               # the opponent
+    ├── app/                   # one real service with a Dockerfile
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Let the parts communicate only through the store, and refuse writes that are based on an old version.
+  - Give each controller one function that compares wish and reality and returns the next small steps.
+  - Support requests, taints, priorities and groups that are only placed as a whole.
+  - Carry out updates with a surplus and a limit for missing copies, and stop when new copies don't become ready.
+  - Write a real Dockerfile and real Kubernetes files for one small service, and check them with a tool (for example `docker build --check` and `kubeconform`).
+  - Make the chaos repeatable with a seed.
+  milestones:
+  - id: m1
+    title: Wish and reality
+    detail: Store, one controller, machines that die.
+  - id: m2
+    title: Placing
+    detail: Scheduler with reasons, priorities, groups for GPUs.
+  - id: m3
+    title: Updating and connecting
+    detail: Probes, rolling update, services, policies.
+  - id: m4
+    title: Chaos
+    detail: A hundred seeds, and a report about each one that didn't recover.
+  acceptance:
+  - After the end of the chaos, wish and reality agree again for each of 100 seeds within a number of rounds that you stated beforehand.
+  - A second pass without any change produces no action at all.
+  - A broken version never reduces the ready copies below the limit set.
+  - For each waiting pod, there is a reason that names the number of machines per cause.
+  - The real service's container ends within two seconds after SIGTERM with exit code 0.
+  review:
+  - The report explains one failure that was only found through the chaos.
+  - No controller remembers anything that is not in the store.
+  - The differences from real Kubernetes are listed.
+
+- id: s19-p2
+  label: Project 2
+  title: Everything from One Repository
+  tagline: From an empty folder to a running application and back again, with nothing done by hand.
+  after:
+  - s19-m04
+  overview: |
+    Describe a small AI application completely as text: its image, its checks, its infrastructure,
+    its configuration for two environments. Locally is enough: Docker as the machine, OpenTofu or
+    Terraform for the parts, and a small controller of your own that applies what's in Git. If you
+    use a real cloud account, set a budget and an alarm first, and take everything down every
+    evening.
+
+    Then come the tests that matter: somebody changes something by hand, a plan wants to delete
+    the data, a preview is forgotten, the state disappears.
+
+    **Why this project:** "it's all in Git" is quickly said. Deleting everything and building it
+    again from Git shows whether it's true.
+
+    :::info Concepts you will use
+    Module 4: matrix, final job, shared workflows, GitOps, previews, plan, state. Module 3:
+    Compose, health checks. Stage 18: digests and gates.
+    :::
+
+    ### Suggested structure
+    ```text
+    everything/
+    ├── app/                   # program, tests, Dockerfile
+    ├── .github/workflows/     # checks and delivery
+    ├── infra/                 # modules and two environments
+    ├── config/                # base and overlays
+    ├── tools/                 # controller, sweeper, guard for plans
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Build one image per commit and refer to it by its digest everywhere.
+  - Combine all checks in one final result that also fails if a check was skipped or cancelled.
+  - Pin all outside actions by commit, and give each job only the rights it needs.
+  - Write a guard that reads plans as JSON and stops every loss of data.
+  - Create and remove a preview per branch, with an expiry date and a sweeper that has a brake.
+  - Keep the state in a shared place with a lock and versions, and secrets out of it.
+  milestones:
+  - id: m1
+    title: Building and checking
+    detail: Image, matrix, one result, a linter for the workflows.
+  - id: m2
+    title: Infrastructure
+    detail: Modules, plan, guard, state with a lock.
+  - id: m3
+    title: Delivery
+    detail: Overlays, controller, waves, way back by revert.
+  - id: m4
+    title: Tidying up and trying out
+    detail: Previews, sweeper, drift, and rebuilding from nothing.
+  acceptance:
+  - After deleting everything except the repository, the backups and the secret store, one documented command rebuilds the application, and its tests pass.
+  - A change made by hand is noticed within a time that you stated beforehand, and either undone or reported.
+  - The guard stops a plan that would replace the database.
+  - Straight after an apply, a second plan shows no changes.
+  - A preview whose clean-up job failed is gone after its lifetime.
+  review:
+  - No secret is in Git, in an image layer or in the state, and a test looks for them.
+  - The report states how long rebuilding took and which step was forgotten the first time.
+  - Each workflow states who can trigger it and what it may do.
+
+- id: s19-final
+  label: Final Project
+  title: Ready for a Bad Day
+  tagline: Plan a platform for a growing AI application, with real prices, and let it live through the worst day of the year.
+  after:
+  - s19-m05
+  overview: |
+    You run an application with a chat, a search over documents and a nightly training job. It has
+    30,000 users on three continents, a strict rule about where data may be stored, and a monthly
+    budget. Plan its infrastructure: which GPUs, where, paid how; what scales by what; what
+    happens when something fails.
+
+    The plan isn't a slide but a program: a simulator with your numbers. It plays a normal week,
+    a day with ten times the load, spot machines vanishing, a model provider failing, and a region
+    that goes dark. Your design has to pass, and you have to be able to say what it costs.
+
+    **Why this project:** designs look good until somebody asks "and what if?". Here, a program
+    asks.
+
+    :::info Concepts you will use
+    The whole stage: storage and roles, services of the clouds, cluster, infrastructure as text,
+    GPUs, checkpoints, autoscaler, reserve, failover. Stage 16: throughput and latency. Stage 18:
+    promises and alarms.
+    :::
+
+    ### Suggested structure
+    ```text
+    badday/
+    ├── facts.yaml             # prices, limits, start times: with source and date
+    ├── design/                # your design as data, plus two alternatives
+    ├── simulator/             # load, machines, queues, regions
+    ├── scenarios/             # normal week, rush, spot, provider, region
+    ├── infra/                 # the design as text, checked with a plan
+    ├── runbook.md             # what a person does, and in which order
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - State for each part how much data may be lost and how long it may be down, and why.
+  - Give every price and limit a source and a date, and recalculate the costs from them.
+  - Compare at least three designs in all scenarios, with the same random events.
+  - Include start times, limited GPU supply in the second region, and refusal of less important requests.
+  - Let the training job survive interruptions with an interval between checkpoints that you've justified.
+  - Write a runbook that somebody else can follow, and that's still reachable when the main region is down.
+  milestones:
+  - id: m1
+    title: Facts and goals
+    detail: Numbers with sources, promises per part, the budget.
+  - id: m2
+    title: Simulator
+    detail: Load, copies with start times, prices; checked against simple cases by hand.
+  - id: m3
+    title: Designs
+    detail: Three designs, all scenarios, one table.
+  - id: m4
+    title: The bad day
+    detail: Runbook, a practice day with a second person, the decision.
+  acceptance:
+  - The chosen design keeps its promises in all five scenarios, or the report says clearly where it doesn't and what closing the gap would cost.
+  - For a case with constant load, the simulator agrees with a calculation by hand to within 2%.
+  - The monthly bill can be recalculated from the facts file, split by chat, search and training.
+  - Changing one price or start time in the facts file changes all the results without touching the code.
+  - A person who hasn't seen the project carries out the switch with the runbook alone.
+  review:
+  - The cheapest design that was rejected is named, with the reason.
+  - The report shows which assumption the decision depends on most.
+  - At least one common cause that would hit both regions is named, with a countermeasure.

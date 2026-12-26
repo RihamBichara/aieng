@@ -3198,3 +3198,750 @@ stage17:
       title: "The Path of a Question"
     - id: s17-m05-l04
       title: "When Parts Fail and Load Grows"
+stage18:
+  id: 18
+  title: "MLOps & LLMOps"
+  objective: "Run AI systems over time: record every experiment, give prompts, models and data versions, follow requests, costs and quality in operation, and let a pipeline check and deliver each change."
+  passMark: 80
+  finalSummary: "The life of models and prompts; experiment tracking; MLflow, Weights & Biases, Langfuse and LangSmith; versions of prompts, models and data; traces, metrics and alarms; costs; drift and late labels; CI/CD; automated evaluation and retraining."
+  finalDescription: "The final exam combines everything in Stage 18: lifecycle, experiment tracking and its tools, versions of prompts, models and data, tracing, alarms, costs, model monitoring, pipelines for changes, and automated evaluation. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s18-t-life
+    title: "ML & LLM Lifecycle Management"
+    lessons:
+    - s18-m01-l01
+    - s18-m01-l02
+  - id: s18-t-track
+    title: "Experiment Tracking"
+    lessons:
+    - s18-m01-l03
+    - s18-m01-l04
+  - id: s18-t-mlflow
+    title: "MLflow"
+    exams:
+    - module: s18-m01
+      title: "Runs You Can Trust Exam"
+      short: "Runs You Can Trust"
+    lessons:
+    - s18-m01-l05
+    - s18-m01-l06
+  - id: s18-t-wandb
+    title: "Weights & Biases"
+    lessons:
+    - s18-m02-l01
+    - s18-m02-l02
+  - id: s18-t-langfuse
+    title: "Langfuse"
+    lessons:
+    - s18-m02-l03
+    - s18-m02-l04
+  - id: s18-t-langsmith
+    title: "LangSmith"
+    exams:
+    - module: s18-m02
+      title: "Tools for Runs and Traces Exam"
+      short: "Tools for Runs and Traces"
+    lessons:
+    - s18-m02-l05
+  - id: s18-t-prompts
+    title: "Prompt Versioning"
+    lessons:
+    - s18-m03-l01
+    - s18-m03-l02
+  - id: s18-t-models
+    title: "Model Versioning"
+    lessons:
+    - s18-m03-l03
+    - s18-m03-l04
+  - id: s18-t-data
+    title: "Data Versioning (DVC)"
+    exams:
+    - module: s18-m03
+      title: "Versions of Everything Exam"
+      short: "Versions of Everything"
+    lessons:
+    - s18-m03-l05
+    - s18-m03-l06
+  - id: s18-t-trace
+    title: "Tracing & Observability"
+    lessons:
+    - s18-m04-l01
+    - s18-m04-l02
+  - id: s18-t-cost
+    title: "Cost Monitoring"
+    lessons:
+    - s18-m04-l03
+    - s18-m04-l04
+  - id: s18-t-monitor
+    title: "Model Monitoring"
+    exams:
+    - module: s18-m04
+      title: "Seeing What Happens Exam"
+      short: "Seeing What Happens"
+    lessons:
+    - s18-m04-l05
+    - s18-m04-l06
+  - id: s18-t-cicd
+    title: "CI/CD for AI Applications"
+    lessons:
+    - s18-m05-l01
+    - s18-m05-l02
+  - id: s18-t-evals
+    title: "Automated Evaluation Pipelines"
+    exams:
+    - module: s18-m05
+      title: "Changes Without Fear Exam"
+      short: "Changes Without Fear"
+    lessons:
+    - s18-m05-l03
+    - s18-m05-l04
+    - s18-m05-l05
+  modules:
+  - id: s18-m01
+    num: 1
+    title: "Runs You Can Trust"
+    outcome: "Plan the life of a model or a prompt, keep training and use alike, and record runs so that somebody else can repeat and compare them."
+    lessons:
+    - id: s18-m01-l01
+      title: "From an Idea to Retirement"
+    - id: s18-m01-l02
+      title: "The Same Numbers in Training and in Use"
+    - id: s18-m01-l03
+      title: "What a Run Must Write Down"
+    - id: s18-m01-l04
+      title: "Comparing a Hundred Runs"
+    - id: s18-m01-l05
+      title: "MLflow: A Shelf for Every Run"
+    - id: s18-m01-l06
+      title: "MLflow: Packing a Model for Elsewhere"
+  - id: s18-m02
+    num: 2
+    title: "Tools for Runs and Traces"
+    outcome: "Use Weights & Biases, Langfuse and LangSmith with an understanding of what they store, send and hide."
+    lessons:
+    - id: s18-m02-l01
+      title: "Weights & Biases: Curves While You Wait"
+    - id: s18-m02-l02
+      title: "Weights & Biases: Searching and Stopping Early"
+    - id: s18-m02-l03
+      title: "Langfuse: Every Answer Leaves a Trace"
+    - id: s18-m02-l04
+      title: "Langfuse: Prompts from Outside, Scores from Everywhere"
+    - id: s18-m02-l05
+      title: "LangSmith: Trees, Datasets, Experiments"
+  - id: s18-m03
+    num: 3
+    title: "Versions of Everything"
+    outcome: "Know for every answer which prompt, model, data and code made it, and be able to go back."
+    lessons:
+    - id: s18-m03-l01
+      title: "Prompts and Their Contracts"
+    - id: s18-m03-l02
+      title: "One Release, Many Parts"
+    - id: s18-m03-l03
+      title: "The Model Registry"
+    - id: s18-m03-l04
+      title: "Champion, Challenger, and the Way Back"
+    - id: s18-m03-l05
+      title: "DVC: Big Files Next to Git"
+    - id: s18-m03-l06
+      title: "DVC: Only What Changed"
+  - id: s18-m04
+    num: 4
+    title: "Seeing What Happens"
+    outcome: "Follow a request through many programs, wake the right person at the right time, explain the bill, and notice when a model grows old."
+    lessons:
+    - id: s18-m04-l01
+      title: "One Request, Many Programs"
+    - id: s18-m04-l02
+      title: "Alarms That Mean Something"
+    - id: s18-m04-l03
+      title: "Who Spent What?"
+    - id: s18-m04-l04
+      title: "When the Bill Grows"
+    - id: s18-m04-l05
+      title: "Has the World Changed?"
+    - id: s18-m04-l06
+      title: "The Truth Arrives Late"
+  - id: s18-m05
+    num: 5
+    title: "Changes Without Fear"
+    outcome: "Check, build, evaluate and deliver every change automatically, and learn from the errors of each day."
+    lessons:
+    - id: s18-m05-l01
+      title: "A Pipeline for Code, Prompts and Data"
+    - id: s18-m05-l02
+      title: "Build Once, Deliver Many Times"
+    - id: s18-m05-l03
+      title: "An Evaluation That Decides"
+    - id: s18-m05-l04
+      title: "Today's Errors, Tomorrow's Tests"
+    - id: s18-m05-l05
+      title: "When the Machine Retrains Itself"
+
+stage19:
+  id: 19
+  title: "Cloud & DevOps"
+  objective: "Run AI applications on rented computers: choose services on AWS, Google Cloud and Azure, pack programs into containers, let Kubernetes keep them running, describe everything as text, and control GPUs, load, costs and failures."
+  passMark: 80
+  finalSummary: "S3, EC2, Lambda, ECS & EKS and SageMaker; Google Cloud and Vertex AI; Azure; Docker; Kubernetes; GitHub Actions; delivery pipelines; Terraform; GPU clouds; scaling and failover."
+  finalDescription: "The final exam combines everything in Stage 19: storage, machines and functions on AWS, managed AI services on three clouds, containers, Kubernetes, pipelines, infrastructure as code, GPU costs, automatic scaling and failures. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s19-t-aws
+    title: "AWS"
+    children:
+    - id: s19-t-s3
+      title: "S3"
+      lessons: [s19-m01-l01, s19-m01-l02]
+    - id: s19-t-ec2
+      title: "EC2"
+      lessons: [s19-m01-l03, s19-m01-l04]
+    - id: s19-t-lambda
+      title: "Lambda"
+      exams:
+        - {module: s19-m01, title: "Renting Computers and Storage Exam", short: "Renting Computers and Storage"}
+      lessons: [s19-m01-l05, s19-m01-l06]
+    - id: s19-t-ecs
+      title: "ECS & EKS"
+      lessons: [s19-m02-l01]
+    - id: s19-t-sagemaker
+      title: "SageMaker Basics"
+      lessons: [s19-m02-l02]
+  - id: s19-t-gcp
+    title: "Google Cloud & Vertex AI"
+    lessons: [s19-m02-l03, s19-m02-l04]
+  - id: s19-t-azure
+    title: "Microsoft Azure AI"
+    exams:
+      - {module: s19-m02, title: "Managed Services on Three Clouds Exam", short: "Managed Services on Three Clouds"}
+    lessons: [s19-m02-l05]
+  - id: s19-t-docker
+    title: "Docker"
+    lessons: [s19-m03-l01, s19-m03-l02]
+  - id: s19-t-k8s
+    title: "Kubernetes"
+    exams:
+      - {module: s19-m03, title: "Containers and Kubernetes Exam", short: "Containers and Kubernetes"}
+    lessons: [s19-m03-l03, s19-m03-l04, s19-m03-l05, s19-m03-l06]
+  - id: s19-t-gha
+    title: "GitHub Actions"
+    lessons: [s19-m04-l01, s19-m04-l02]
+  - id: s19-t-cicd
+    title: "CI/CD Pipelines"
+    lessons: [s19-m04-l03, s19-m04-l04]
+  - id: s19-t-tf
+    title: "Terraform"
+    exams:
+      - {module: s19-m04, title: "Infrastructure as Text Exam", short: "Infrastructure as Text"}
+    lessons: [s19-m04-l05, s19-m04-l06]
+  - id: s19-t-gpu
+    title: "GPU Cloud Infrastructure"
+    lessons: [s19-m05-l01, s19-m05-l02]
+  - id: s19-t-scale
+    title: "Deployment & Scaling"
+    exams:
+      - {module: s19-m05, title: "GPUs, Load and Failure Exam", short: "GPUs, Load and Failure"}
+    lessons: [s19-m05-l03, s19-m05-l04, s19-m05-l05]
+  modules:
+  - id: s19-m01
+    num: 1
+    title: "Renting Computers and Storage"
+    outcome: "Store data safely in S3, rent the right computer for the right time, and run code that only exists while it's needed."
+    lessons:
+    - id: s19-m01-l01
+      title: "S3: Objects, Not Files"
+    - id: s19-m01-l02
+      title: "S3: Who May, and What It Costs"
+    - id: s19-m01-l03
+      title: "EC2: A Computer by the Second"
+    - id: s19-m01-l04
+      title: "EC2: Cheap Machines That Disappear"
+    - id: s19-m01-l05
+      title: "Lambda: Code Without a Server"
+    - id: s19-m01-l06
+      title: "Lambda: Events That Come Twice"
+  - id: s19-m02
+    num: 2
+    title: "Managed Services on Three Clouds"
+    outcome: "Choose between services that take work off your hands on AWS, Google Cloud and Azure, and know what each one still leaves to you."
+    lessons:
+    - id: s19-m02-l01
+      title: "ECS and EKS: Who Looks After the Containers?"
+    - id: s19-m02-l02
+      title: "SageMaker: Four Ways to Serve a Model"
+    - id: s19-m02-l03
+      title: "Google Cloud: Projects, Identities, Cloud Run"
+    - id: s19-m02-l04
+      title: "Vertex AI: Many Models Behind One Door"
+    - id: s19-m02-l05
+      title: "Azure: Deployments, Quotas, Reserved Throughput"
+  - id: s19-m03
+    num: 3
+    title: "Containers and Kubernetes"
+    outcome: "Build small, safe images, and let a cluster keep the state you describe, even while machines fail and versions change."
+    lessons:
+    - id: s19-m03-l01
+      title: "Docker: Small Images, Fast Builds"
+    - id: s19-m03-l02
+      title: "Docker: A Process in a Box"
+    - id: s19-m03-l03
+      title: "Kubernetes: Say What You Want"
+    - id: s19-m03-l04
+      title: "Kubernetes: Finding a Place"
+    - id: s19-m03-l05
+      title: "Kubernetes: Updates Without a Gap"
+    - id: s19-m03-l06
+      title: "Kubernetes: Addresses, Settings, Walls"
+  - id: s19-m04
+    num: 4
+    title: "Infrastructure as Text"
+    outcome: "Describe pipelines and infrastructure as files that are checked, reviewed and applied by machines."
+    lessons:
+    - id: s19-m04-l01
+      title: "GitHub Actions: Many Jobs, One Result"
+    - id: s19-m04-l02
+      title: "GitHub Actions: Shared Workflows, Safe Runners"
+    - id: s19-m04-l03
+      title: "CI/CD: From Commit to Cluster"
+    - id: s19-m04-l04
+      title: "CI/CD: Environments That Come and Go"
+    - id: s19-m04-l05
+      title: "Terraform: A Plan Before the Change"
+    - id: s19-m04-l06
+      title: "Terraform: The State Is the Treasure"
+  - id: s19-m05
+    num: 5
+    title: "GPUs, Load and Failure"
+    outcome: "Rent GPUs sensibly, grow and shrink with the load, and keep working when a machine, a zone or a region fails."
+    lessons:
+    - id: s19-m05-l01
+      title: "Which GPU, Where, and for How Much?"
+    - id: s19-m05-l02
+      title: "Training on Machines That Vanish"
+    - id: s19-m05-l03
+      title: "Scaling with the Load"
+    - id: s19-m05-l04
+      title: "When a New Copy Takes Ten Minutes"
+    - id: s19-m05-l05
+      title: "When a Whole Region Fails"
+
+stage20:
+  id: 20
+  title: "AI Security & Responsible AI"
+  objective: "Protect AI applications and the people they affect: know the attackers, keep data and tools under control, check where models come from, find unfair treatment, explain decisions, and show evidence for all of it."
+  passMark: 80
+  finalSummary: "Prompt injection and jailbreaks; data leakage, protection of sensitive data and PII; tools and sandboxes; the model supply chain; adversarial attacks; fairness; explainability; governance; guardrails."
+  finalDescription: "The final exam combines everything in Stage 20: attacks through text, leaks and personal data, tools and sandboxes, the origin of models, poisoned data, fairness, explanations, laws and guardrails. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s20-t-injection
+    title: "Prompt Injection"
+    lessons: [s20-m01-l01, s20-m01-l02, s20-m01-l03]
+  - id: s20-t-jailbreak
+    title: "Jailbreak Attacks"
+    exams:
+      - {module: s20-m01, title: "Attacks Through Text Exam", short: "Attacks Through Text"}
+    lessons: [s20-m01-l04, s20-m01-l05]
+  - id: s20-t-leakage
+    title: "Data Leakage"
+    lessons: [s20-m02-l01, s20-m02-l02]
+  - id: s20-t-sensitive
+    title: "Sensitive Data Protection"
+    lessons: [s20-m02-l03, s20-m02-l04]
+  - id: s20-t-pii
+    title: "PII Detection & Redaction"
+    exams:
+      - {module: s20-m02, title: "Data That Must Not Get Out Exam", short: "Data That Must Not Get Out"}
+    lessons: [s20-m02-l05, s20-m02-l06, s20-m02-l07]
+  - id: s20-t-tools
+    title: "Tool Execution Security"
+    lessons: [s20-m03-l01, s20-m03-l02]
+  - id: s20-t-sandbox
+    title: "Sandboxed Execution"
+    lessons: [s20-m03-l03, s20-m03-l04]
+  - id: s20-t-supply
+    title: "Model Supply Chain Security"
+    exams:
+      - {module: s20-m03, title: "Tools, Walls and Foreign Models Exam", short: "Tools, Walls and Foreign Models"}
+    lessons: [s20-m03-l05, s20-m03-l06]
+  - id: s20-t-adversarial
+    title: "Adversarial Attacks"
+    lessons: [s20-m04-l01, s20-m04-l02]
+  - id: s20-t-fairness
+    title: "Bias & Fairness"
+    lessons: [s20-m04-l03, s20-m04-l04]
+  - id: s20-t-explain
+    title: "Explainability"
+    exams:
+      - {module: s20-m04, title: "Attacked, Unfair, Unexplained Exam", short: "Attacked, Unfair, Unexplained"}
+    lessons: [s20-m04-l05, s20-m04-l06]
+  - id: s20-t-governance
+    title: "AI Governance"
+    lessons: [s20-m05-l01, s20-m05-l02]
+  - id: s20-t-guardrails
+    title: "Guardrails & Content Safety"
+    exams:
+      - {module: s20-m05, title: "Rules and Guardrails Exam", short: "Rules and Guardrails"}
+    lessons: [s20-m05-l03, s20-m05-l04]
+  modules:
+  - id: s20-m01
+    num: 1
+    title: "Attacks Through Text"
+    outcome: "Find every place where strangers' text gets in, let origin and secrecy travel with the data, and measure a defence against attackers who learn."
+    lessons:
+    - id: s20-m01-l01
+      title: "Prompt Injection: Every Door, Even the Invisible Ones"
+    - id: s20-m01-l02
+      title: "Prompt Injection: Labels That Travel with the Data"
+    - id: s20-m01-l03
+      title: "Prompt Injection: Attackers Who Learn"
+    - id: s20-m01-l04
+      title: "Jailbreaks: Talking a Model Round"
+    - id: s20-m01-l05
+      title: "Jailbreaks: A Red Team in Numbers"
+  - id: s20-m02
+    num: 2
+    title: "Data That Must Not Get Out"
+    outcome: "Know every way out for data, protect it with keys and short lives, and find, replace and delete personal data so that you can prove it."
+    lessons:
+    - id: s20-m02-l01
+      title: "Data Leakage: All the Ways Out"
+    - id: s20-m02-l02
+      title: "Data Leakage: What the Model Remembers"
+    - id: s20-m02-l03
+      title: "Sensitive Data: Keys for Keys"
+    - id: s20-m02-l04
+      title: "Sensitive Data: How Long, and Really Gone?"
+    - id: s20-m02-l05
+      title: "PII: Finding Personal Data"
+    - id: s20-m02-l06
+      title: "PII: Replace and Restore"
+    - id: s20-m02-l07
+      title: "PII: Why Anonymous Is Hard"
+  - id: s20-m03
+    num: 3
+    title: "Tools, Walls and Foreign Models"
+    outcome: "Give tools only rights that shrink, run foreign code behind walls, and let in only models and packages whose origin you've checked."
+    lessons:
+    - id: s20-m03-l01
+      title: "Tools: Rights That Can Only Shrink"
+    - id: s20-m03-l02
+      title: "Tools: Outputs That Bite"
+    - id: s20-m03-l03
+      title: "Sandboxes: What Each Wall Stops"
+    - id: s20-m03-l04
+      title: "Sandboxes: A Workspace for an Agent"
+    - id: s20-m03-l05
+      title: "Supply Chain: A Model File That Runs Code"
+    - id: s20-m03-l06
+      title: "Supply Chain: Where Does This Come From?"
+  - id: s20-m04
+    num: 4
+    title: "Attacked, Unfair, Unexplained"
+    outcome: "Test models against tiny changes and poisoned data, measure whom they treat worse, and explain decisions without fooling yourself."
+    lessons:
+    - id: s20-m04-l01
+      title: "Adversarial Attacks: Tiny Changes, Wrong Answers"
+    - id: s20-m04-l02
+      title: "Adversarial Attacks: Poison in the Data"
+    - id: s20-m04-l03
+      title: "Fairness: Fair in Which Sense?"
+    - id: s20-m04-l04
+      title: "Fairness: Language Models, and What Helps"
+    - id: s20-m04-l05
+      title: "Explainability: Who Contributed What?"
+    - id: s20-m04-l06
+      title: "Explainability: Looking Inside"
+  - id: s20-m05
+    num: 5
+    title: "Rules and Guardrails"
+    outcome: "Work out which rules apply, collect evidence that holds up, and stop harmful content at both doors without annoying everybody else."
+    lessons:
+    - id: s20-m05-l01
+      title: "Governance: Which Rules Apply to Us?"
+    - id: s20-m05-l02
+      title: "Governance: Evidence Instead of Promises"
+    - id: s20-m05-l03
+      title: "Guardrails: Guards at Both Doors"
+    - id: s20-m05-l04
+      title: "Guardrails: Checking While It Streams"
+
+
+stage21:
+  id: 21
+  title: "AI System Design & Architecture"
+  objective: "Turn a wish into numbers and numbers into a design: choose parts with reasons, find what breaks first, share a system fairly among many, keep it cheap, fast and available, and defend your decisions."
+  passMark: 80
+  finalSummary: "Estimates and bottlenecks; design of RAG and agent systems; routing, tenants and caches; storage, distributed work and failures; cost, latency and scaling; availability and trade-offs."
+  finalDescription: "The final exam combines everything in Stage 21: estimates, RAG and agent designs, routing, tenants, caches, storage, distributed work, failures, costs, latency, scaling, availability and decisions under uncertainty. It mixes concept questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s21-t-scalable
+    title: "Designing Scalable AI Applications"
+    lessons: [s21-m01-l01, s21-m01-l02]
+  - id: s21-t-rag
+    title: "RAG System Design"
+    lessons: [s21-m01-l03, s21-m01-l04]
+  - id: s21-t-agents
+    title: "Agent System Design"
+    exams:
+      - {module: s21-m01, title: "From a Wish to a Design Exam", short: "From a Wish to a Design"}
+    lessons: [s21-m01-l05, s21-m01-l06]
+  - id: s21-t-routing
+    title: "Model Routing Architecture"
+    lessons: [s21-m02-l01, s21-m02-l02]
+  - id: s21-t-tenants
+    title: "Multi-Tenant AI Systems"
+    lessons: [s21-m02-l03, s21-m02-l04]
+  - id: s21-t-caching
+    title: "Caching Strategies"
+    exams:
+      - {module: s21-m02, title: "Many Models, Many Customers Exam", short: "Many Models, Many Customers"}
+    lessons: [s21-m02-l05, s21-m02-l06]
+  - id: s21-t-storage
+    title: "Database & Vector Storage Design"
+    lessons: [s21-m03-l01, s21-m03-l02]
+  - id: s21-t-tasks
+    title: "Distributed Task Processing"
+    lessons: [s21-m03-l03, s21-m03-l04]
+  - id: s21-t-faults
+    title: "Fault Tolerance & Retries"
+    exams:
+      - {module: s21-m03, title: "Data and Work, Spread Out Exam", short: "Data and Work, Spread Out"}
+    lessons: [s21-m03-l05, s21-m03-l06]
+  - id: s21-t-cost
+    title: "Cost Optimization"
+    lessons: [s21-m04-l01, s21-m04-l02]
+  - id: s21-t-latency
+    title: "Latency Optimization"
+    lessons: [s21-m04-l03, s21-m04-l04]
+  - id: s21-t-scaling
+    title: "Horizontal Scaling"
+    exams:
+      - {module: s21-m04, title: "Cheaper, Faster, Bigger Exam", short: "Cheaper, Faster, Bigger"}
+    lessons: [s21-m04-l05, s21-m04-l06]
+  - id: s21-t-availability
+    title: "Reliability & Availability"
+    lessons: [s21-m05-l01, s21-m05-l02]
+  - id: s21-t-tradeoffs
+    title: "AI Tradeoff Analysis"
+    exams:
+      - {module: s21-m05, title: "Reliable, and Decided with Reasons Exam", short: "Reliable, and Decided with Reasons"}
+    lessons: [s21-m05-l03, s21-m05-l04]
+  modules:
+  - id: s21-m01
+    num: 1
+    title: "From a Wish to a Design"
+    outcome: "Turn vague wishes into numbers, find the part that breaks first, and design RAG and agent systems whose sizes and limits you can justify."
+    lessons:
+    - id: s21-m01-l01
+      title: "Scalable Design: From a Wish to Numbers"
+    - id: s21-m01-l02
+      title: "Scalable Design: What Breaks First?"
+    - id: s21-m01-l03
+      title: "RAG Design: Which Blocks, How Big?"
+    - id: s21-m01-l04
+      title: "RAG Design: Fresh, Permitted, Replaceable"
+    - id: s21-m01-l05
+      title: "Agent Design: How Much Freedom?"
+    - id: s21-m01-l06
+      title: "Agent Design: A Home for Long Runs"
+  - id: s21-m02
+    num: 2
+    title: "Many Models, Many Customers"
+    outcome: "Choose a model for each request by rules that are data, share a system fairly among customers, and calculate what a cache is worth before you build it."
+    lessons:
+    - id: s21-m02-l01
+      title: "Routing: A Catalogue and a Policy"
+    - id: s21-m02-l02
+      title: "Routing: Spreading Load over Quotas"
+    - id: s21-m02-l03
+      title: "Tenants: Shared, Separate, or in Between"
+    - id: s21-m02-l04
+      title: "Tenants: The Noisy Neighbour"
+    - id: s21-m02-l05
+      title: "Caching: Which Layer, How Big?"
+    - id: s21-m02-l06
+      title: "Caching: Almost the Same Question"
+  - id: s21-m03
+    num: 3
+    title: "Data and Work, Spread Out"
+    outcome: "Give every kind of data the right home, cut it into pieces that can move, plan large runs, and keep failures small."
+    lessons:
+    - id: s21-m03-l01
+      title: "Storage: Which Data Lives Where?"
+    - id: s21-m03-l02
+      title: "Storage: Cutting Data into Pieces"
+    - id: s21-m03-l03
+      title: "Distributed Tasks: A Million Documents by Morning"
+    - id: s21-m03-l04
+      title: "Distributed Tasks: Workers That Come and Go"
+    - id: s21-m03-l05
+      title: "Fault Tolerance: How Far Does a Failure Reach?"
+    - id: s21-m03-l06
+      title: "Fault Tolerance: Failures That Feed Themselves"
+  - id: s21-m04
+    num: 4
+    title: "Cheaper, Faster, Bigger"
+    outcome: "Model costs before you build, choose measures in the right order, divide up a time budget, tame the slowest requests, and know what limits growth."
+    lessons:
+    - id: s21-m04-l01
+      title: "Cost: A Model Before the Bill"
+    - id: s21-m04-l02
+      title: "Cost: Which Measure First?"
+    - id: s21-m04-l03
+      title: "Latency: A Budget of Milliseconds"
+    - id: s21-m04-l04
+      title: "Latency: The Slowest One in a Hundred"
+    - id: s21-m04-l05
+      title: "Scaling Out: Why Twice as Many Isn't Twice as Fast"
+    - id: s21-m04-l06
+      title: "Scaling Out: Cells"
+  - id: s21-m05
+    num: 5
+    title: "Reliable, and Decided with Reasons"
+    outcome: "Calculate availability honestly, set targets that change behaviour, decide when numbers are uncertain, and defend a design in a review."
+    lessons:
+    - id: s21-m05-l01
+      title: "Availability: Counting Nines"
+    - id: s21-m05-l02
+      title: "Reliability: Targets That Guide the Work"
+    - id: s21-m05-l03
+      title: "Trade-offs: Deciding When You're Not Sure"
+    - id: s21-m05-l04
+      title: "Trade-offs: The Design Review"
+stage22:
+  id: 22
+  title: "Build Real-World Projects"
+  objective: "Finish things: choose a user, a problem and one number that decides, build the smallest version, improve it by measurement, break it on purpose, and show it to strangers."
+  passMark: 80
+  modules: []
+
+stage23:
+  id: 23
+  title: "Career Preparation"
+  objective: "Turn what you've built into evidence that a stranger understands, practise under the conditions of an interview, and search for work with a plan, honestly and safely."
+  passMark: 80
+  finalSummary: "Portfolio and resume; Python and SQL under time pressure; explaining and designing; diagnosis, sums and case studies; contributing, writing and applying."
+  finalDescription: "The final exam is built like a day of interviews: Python, SQL, explaining, design, diagnosis, sums, and judgement about applications. It mixes scenario questions, code reading, debugging tasks and four integrative coding challenges."
+  topics:
+  - id: s23-t-portfolio
+    title: "Build a Strong GitHub Portfolio"
+    lessons: [s23-m01-l01, s23-m01-l02]
+  - id: s23-t-resume
+    title: "Create an AI Engineering Resume"
+    exams:
+      - {module: s23-m01, title: "Two Minutes to Convince Exam", short: "Two Minutes to Convince"}
+    lessons: [s23-m01-l03, s23-m01-l04]
+  - id: s23-t-coding
+    title: "Master Python & SQL Interviews"
+    exams:
+      - {module: s23-m02, title: "Code While Somebody Watches Exam", short: "Code While Somebody Watches"}
+    lessons: [s23-m02-l01, s23-m02-l02, s23-m02-l03, s23-m02-l04, s23-m02-l05]
+  - id: s23-t-fundamentals
+    title: "Learn ML & LLM Fundamentals"
+    lessons: [s23-m03-l01, s23-m03-l02]
+  - id: s23-t-design
+    title: "Practice AI System Design"
+    exams:
+      - {module: s23-m03, title: "Explain It, Design It Exam", short: "Explain It, Design It"}
+    lessons: [s23-m03-l03, s23-m03-l04]
+  - id: s23-t-architectures
+    title: "Understand RAG & Agent Architectures"
+    lessons: [s23-m04-l01, s23-m04-l02]
+  - id: s23-t-inference
+    title: "Learn Inference Optimization"
+    lessons: [s23-m04-l03, s23-m04-l04]
+  - id: s23-t-cases
+    title: "Study Production AI Case Studies"
+    exams:
+      - {module: s23-m04, title: "Systems, Numbers, Stories Exam", short: "Systems, Numbers, Stories"}
+    lessons: [s23-m04-l05, s23-m04-l06]
+  - id: s23-t-opensource
+    title: "Contribute to Open Source"
+    lessons: [s23-m05-l01, s23-m05-l02]
+  - id: s23-t-writing
+    title: "Write Technical Articles"
+    lessons: [s23-m05-l03]
+  - id: s23-t-public
+    title: "Build in Public"
+    lessons: [s23-m05-l04]
+  - id: s23-t-apply
+    title: "Apply for AI Engineer Roles"
+    exams:
+      - {module: s23-m05, title: "Out into the World Exam", short: "Out into the World"}
+    lessons: [s23-m05-l05, s23-m05-l06]
+  modules:
+  - id: s23-m01
+    num: 1
+    title: "Two Minutes to Convince"
+    outcome: "You can show your work so that a stranger understands within two minutes what you built, why, and how well it works."
+    lessons:
+    - id: s23-m01-l01
+      title: "Three Projects, Chosen for a Reason"
+    - id: s23-m01-l02
+      title: "A README for a Stranger"
+    - id: s23-m01-l03
+      title: "From Work to Lines with Evidence"
+    - id: s23-m01-l04
+      title: "One Advertisement, One Version"
+  - id: s23-m02
+    num: 2
+    title: "Code While Somebody Watches"
+    outcome: "You can solve Python and SQL tasks under time pressure while explaining what you think, test and give up."
+    lessons:
+    - id: s23-m02-l01
+      title: "Thinking Aloud: Clarify, Plan, Test"
+    - id: s23-m02-l02
+      title: "The Patterns Behind Most Python Tasks"
+    - id: s23-m02-l03
+      title: "Python Tasks from AI Work"
+    - id: s23-m02-l04
+      title: "SQL from Joins to Windows"
+    - id: s23-m02-l05
+      title: "Somebody Else's Query, Somebody Else's Code"
+  - id: s23-m03
+    num: 3
+    title: "Explain It, Design It"
+    outcome: "You can explain the foundations in two minutes, hold up under follow-up questions, and lead a design interview."
+    lessons:
+    - id: s23-m03-l01
+      title: "Machine Learning in Two Minutes"
+    - id: s23-m03-l02
+      title: "Language Models, Three Questions Deep"
+    - id: s23-m03-l03
+      title: "Forty-Five Minutes, Planned"
+    - id: s23-m03-l04
+      title: "When the Requirements Change Halfway"
+  - id: s23-m04
+    num: 4
+    title: "Systems, Numbers, Stories"
+    outcome: "You can diagnose ill systems from few hints, calculate inference on a whiteboard, and learn and tell from failures."
+    lessons:
+    - id: s23-m04-l01
+      title: "A RAG System Is Ill"
+    - id: s23-m04-l02
+      title: "An Agent Went Astray"
+    - id: s23-m04-l03
+      title: "Sums on a Whiteboard"
+    - id: s23-m04-l04
+      title: "Which Measure First?"
+    - id: s23-m04-l05
+      title: "Reading a Case Study Critically"
+    - id: s23-m04-l06
+      title: "Telling Your Own Failure"
+  - id: s23-m05
+    num: 5
+    title: "Out into the World"
+    outcome: "You can contribute, write and apply regularly, learn from your own small numbers, and recognise fraud."
+    lessons:
+    - id: s23-m05-l01
+      title: "Finding a First Contribution"
+    - id: s23-m05-l02
+      title: "A Pull Request That Gets Read"
+    - id: s23-m05-l03
+      title: "One Question, One Number, One Article"
+    - id: s23-m05-l04
+      title: "Small, Regular, Honest"
+    - id: s23-m05-l05
+      title: "A Search with a Plan"
+    - id: s23-m05-l06
+      title: "Interviews, Offers and Fraud"

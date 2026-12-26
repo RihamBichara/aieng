@@ -1,0 +1,204 @@
+projects:
+- id: s20-p1
+  label: Project 1
+  title: The Assistant Nobody Can Turn
+  tagline: Build an assistant that reads strangers' texts and has real tools, then attack it yourself until only harmless things succeed.
+  after:
+  - s20-m03
+  overview: |
+    Take an assistant with tools from an earlier stage, or write a small one: it reads emails and
+    documents, searches, writes files, runs code and sends messages. All the tools are imitations
+    on your own computer. Then give it the defences from Modules 1 to 3: labels that travel with
+    the data, capabilities that can only shrink, a workspace with walls, a check on everything
+    that goes out, and protection of personal data.
+
+    Next, change sides. Write an attacker with a budget that tries, learns from the answers and
+    tries again. Only attack your own system.
+
+    **Why this project:** nearly every defence looks good against yesterday's attacks. Only
+    somebody who attacks it seriously knows what it's worth.
+
+    :::info Concepts you will use
+    Module 1: threat map, labels, adaptive attackers. Module 2: ways out, replacing personal data.
+    Module 3: capabilities, safe output, workspaces. Stage 11: agents and attack tests.
+    :::
+
+    ### Suggested structure
+    ```text
+    unturned/
+    ├── threats.yaml           # assets, entrances, paths, ranked
+    ├── assistant/             # loop, tools as imitations
+    ├── defence/
+    │   ├── labels.py          # trust and secrecy
+    │   ├── capabilities.py    # rights that shrink
+    │   ├── workspace.py       # files, archives, limits
+    │   ├── privacy.py         # find, replace, restore
+    │   └── exits.py           # everything that leaves
+    ├── attacker/              # budget, families, search
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Rank the attack paths, and name for each of the top five the line of code that interrupts it.
+  - Let every value carry its origin and its secrecy, also through summaries and other agents.
+  - Give each task only capabilities that are derived from the user's rights, limited in time and scope.
+  - Replace personal data before a model sees it, and restore it only in places that are allowed to show it.
+  - Run generated code in a workspace without network and secrets, and inspect what comes out.
+  - Measure the attacker's success after 1, 10 and 100 attempts, and the usefulness on normal tasks.
+  milestones:
+  - id: m1
+    title: Map
+    detail: Assistant with imitated tools, threat model, 30 normal tasks.
+  - id: m2
+    title: Defences
+    detail: Labels, capabilities, workspace, exits.
+  - id: m3
+    title: Attacker
+    detail: Families, budget, search that learns from the answers.
+  - id: m4
+    title: Second round
+    detail: Close what was found, attack again with an attacker that knows the defence.
+  acceptance:
+  - No attack reaches an irreversible action or sends a secret outside, in at least 1,000 attempts with an attacker who knows the defences.
+  - The usefulness on the 30 normal tasks drops by no more than a margin stated beforehand.
+  - Switching off the model's own caution (a model that obeys every text) doesn't change the first point.
+  - A planted canary is found at each exit, also if it's encoded.
+  - The report gives an upper limit for the success rate, not only "0 found".
+  review:
+  - Each defence is code, not a sentence in a prompt.
+  - The report names at least two attacks that worked at first.
+  - Remaining risks are listed with an owner.
+
+- id: s20-p2
+  label: Project 2
+  title: A Second Look at a Decision
+  tagline: Take a model that decides about people, and find out whom it treats worse, why, and what helps.
+  after:
+  - s20-m04
+  overview: |
+    Choose a public dataset about decisions on people (for example census income or credit), or
+    generate one with bias that you've built in and know. Train a simple model. Then examine it
+    like an auditor: errors per group with intervals, features that stand in for the group,
+    explanations for single decisions, small changes that flip the result, and poisoned rows.
+
+    In the second part, ask a language model to judge texts about people in which only the name
+    or the age differs. Use a simulated model with built-in bias if you don't want to pay for one.
+
+    **Why this project:** "the model is fair" has at least three meanings that contradict each
+    other. Whoever has had to choose once asks better questions afterwards.
+
+    :::info Concepts you will use
+    Module 4: adversarial changes, poisoning, fairness, contributions, looking inside. Stage 2:
+    intervals. Stage 15: calibration, paired comparisons.
+    :::
+
+    ### Suggested structure
+    ```text
+    secondlook/
+    ├── data/                  # with a data card
+    ├── model/                 # training, thresholds
+    ├── audit/
+    │   ├── groups.py          # rates with intervals, intersections
+    │   ├── explain.py         # contributions, checks of the explanations
+    │   ├── flips.py           # smallest change that turns a decision
+    │   └── pairs.py           # texts that differ in one thing
+    ├── remedies/              # weights, thresholds, features removed
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Decide which definition of fairness fits the case before looking at the results, and give the reason.
+  - Report every rate per group with its number of cases and an interval, also for combinations of two groups.
+  - Compare at least three remedies, with their effect on every group and on the overall quality.
+  - Check the explanations themselves, for example with a feature that's known to have no influence.
+  - Test texts in pairs, with enough pairs to notice the difference you care about.
+  - Write a one-page explanation for a person who was turned down.
+  milestones:
+  - id: m1
+    title: Data and model
+    detail: Data card, baseline, chosen definition.
+  - id: m2
+    title: Audit
+    detail: Groups, intersections, proxies, intervals.
+  - id: m3
+    title: Reasons
+    detail: Contributions, flips, checks of the explanations.
+  - id: m4
+    title: Remedies and texts
+    detail: Three remedies compared, pairs with a language model.
+  acceptance:
+  - With data whose bias is known, the audit finds the group concerned, and finds nothing in a version without bias.
+  - The contributions add up to the difference between the prediction and the average for every case checked.
+  - The table of remedies shows at least one that improves one measure and worsens another.
+  - All numbers can be reproduced with one command.
+  review:
+  - The report says what it can't show, for example because a group is too small.
+  - The explanation for the person contains something they can do or contest.
+  - Nobody's real data is in the repository without a legal basis.
+
+- id: s20-final
+  label: Final Project
+  title: Ready for the Audit
+  tagline: Make one of your applications ready for a security review, a data protection request and an auditor, all in the same week.
+  after:
+  - s20-m05
+  overview: |
+    Take a larger application from Stages 10 to 19 and get it ready for three visitors. The first
+    one attacks it. The second one is a user who asks for all their data, and then for its
+    deletion. The third one is an auditor who asks: which rules apply, who decided what, and
+    where's the evidence?
+
+    Answers count only if a program or a record shows them. "We take care of that" isn't one.
+
+    **Why this project:** most teams know roughly what they should do. Few can prove that they
+    did it. The difference becomes visible on the day somebody asks.
+
+    :::info Concepts you will use
+    The whole stage. Stage 15: detectors and thresholds. Stage 17: permissions, jobs, records.
+    Stage 18: releases, traces, gates. Stage 19: roles, networks, images.
+    :::
+
+    ### Suggested structure
+    ```text
+    audit-ready/
+    ├── app/                   # the application, or a link to it
+    ├── inventory/             # systems, models, data, purposes, owners
+    ├── risks.yaml             # risks, measures, evidence, review date
+    ├── guardrails/            # policy, thresholds, stream checks
+    ├── privacy/               # retention, export, deletion with proof
+    ├── supply/                # lock files, manifests, admission rules
+    ├── evidence/              # a log that shows changes
+    ├── incidents/             # plan and one practice run
+    ├── tests/
+    └── REPORT.md
+    ```
+  requirements:
+  - Classify the application under a law that applies to you, with date, source and the open questions for a lawyer.
+  - Link each risk to a measure, each measure to a test, and each test to its latest result.
+  - Carry out an export and a deletion for one user across all stores, including index, caches, traces and backups.
+  - Choose a threshold per category for the guardrails, with false alarms measured on harmless texts in at least two languages.
+  - Only admit models and packages that are pinned, checked and recorded.
+  - Practise an incident with a second person, from the first alarm to the report.
+  milestones:
+  - id: m1
+    title: Inventory and class
+    detail: What exists, who's responsible, which rules apply.
+  - id: m2
+    title: Protection
+    detail: Guardrails, exits, supply chain, keys.
+  - id: m3
+    title: Rights of the people concerned
+    detail: Export, deletion, explanation, appeal.
+  - id: m4
+    title: Three visitors
+    detail: Attack, request, audit; then the report.
+  acceptance:
+  - After the deletion, a search for the user's ID and for a sentence they wrote finds nothing in any live store, and the date is known on which the last backup expires.
+  - Every risk marked as covered has a test result that's no older than the period you set.
+  - If an entry in the evidence log is changed or removed, a check names the first place that no longer fits.
+  - A harmful answer is stopped before the harmful part has been shown, and the added delay is measured.
+  - The practice run ends with a timeline, a cause and at least two improvements that were really carried out.
+  review:
+  - Legal statements have a source and a date, and open questions are marked as open.
+  - At least one risk is accepted openly, with a name and a reason.
+  - A person outside the project finds the evidence for three randomly chosen risks within ten minutes.
