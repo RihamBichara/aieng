@@ -461,8 +461,27 @@ def main() -> int:
         for mid in p.get("after", []):
             if mid not in all_ids:
                 print(f"ERROR project {p['id']}: unknown module in after: {mid}"); errors += 1
+    known_keys = {"id", "stage", "label", "title", "tagline", "after", "draws", "required", "requirements", "milestones",
+                  "acceptance", "review", "overview_html", "body_html"}
+    for p in all_projects:
+        if set(p) - known_keys:
+            print(f"ERROR project {p['id']}: unknown fields {sorted(set(p) - known_keys)}"); errors += 1
+        if "required" in p and not isinstance(p["required"], bool):
+            print(f"ERROR project {p['id']}: required must be true or false"); errors += 1
+        for k in p.get("draws", []):
+            if f"stage{k}" not in curriculum:
+                print(f"ERROR project {p['id']}: unknown stage in draws: {k}"); errors += 1
     for skey in stage_keys:
         n = curriculum[skey]["id"]
+        # a stage of projects only (no modules): its project titles are the roadmap's topics, in order
+        if not curriculum[skey].get("modules"):
+            own = [p for p in all_projects if p["stage"] == n]
+            want = [t["title"] for t in roadmap.get(n, {}).get("topics", [])]
+            have = [p["title"] for p in own]
+            if want != have:
+                print(f"ERROR {skey}: project titles {have} differ from roadmap {want}"); errors += 1
+            if any("required" in p for p in own) and not any(p.get("required") for p in own):
+                print(f"ERROR {skey}: no project is required"); errors += 1
         cnt = sum(1 for p in all_projects if p["stage"] == n)
         print(f"  {skey}: {cnt} projects")
     projects = {"projects": all_projects}

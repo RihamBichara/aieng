@@ -137,6 +137,8 @@
     const total = ms + cr + rv + 1, done = msDone + crDone + rvDone + (r.signedOff ? 1 : 0);
     return { ms, msDone, cr, crDone, rv, rvDone, complete, pct: Math.round((done / total) * 100) };
   }
+  const hasOptional = (n) => ST[n].projects.some((p) => p.required);
+  const neededProjects = (n) => (hasOptional(n) ? ST[n].projects.filter((p) => p.required) : ST[n].projects);
   function stageStats(n = 1) {
     const st = ST[n];
     if (!st) return { lessonsTotal: 0, lessonsDone: 0, modulesComplete: 0, modulesTotal: 0, finalPassed: false, projDone: 0, projTotal: 0, complete: false, pct: 0 };
@@ -148,12 +150,14 @@
     const fr = P.final && P.final[n];
     const finalPassed = !!((fr && fr.passed) || (P.exams[st.finalId] && P.exams[st.finalId].passed));
     const hasFinal = !!(st.S.finalExamReady || modules.length);
-    const projDone = projects.filter((p) => projectStats(p).complete).length;
-    // a stage needs: every module complete, the final exam passed (if the stage has one) and every project signed off
-    const complete = (modules.length || projects.length) > 0 && modulesComplete === modules.length && (finalPassed || !hasFinal) && projDone === projects.length;
-    const units = lessonsTotal + modules.length + (hasFinal ? 1 : 0) + projects.length;
+    // a stage may mark some projects as `required: true`; the others are optional then and don't count. No marks = all count.
+    const need = neededProjects(n);
+    const projDone = need.filter((p) => projectStats(p).complete).length;
+    // a stage needs: every module complete, the final exam passed (if the stage has one) and every needed project signed off
+    const complete = (modules.length || projects.length) > 0 && modulesComplete === modules.length && (finalPassed || !hasFinal) && projDone === need.length;
+    const units = lessonsTotal + modules.length + (hasFinal ? 1 : 0) + need.length;
     const unitsDone = lessonsDone + ms.filter((s) => s.examPassed).length + (hasFinal && finalPassed ? 1 : 0) + projDone;
-    return { lessonsTotal, lessonsDone, modulesComplete, modulesTotal: modules.length, finalPassed, hasFinal, projDone, projTotal: projects.length, complete, pct: units ? Math.round((unitsDone / units) * 100) : 0 };
+    return { lessonsTotal, lessonsDone, modulesComplete, modulesTotal: modules.length, finalPassed, hasFinal, projDone, projTotal: need.length, complete, pct: units ? Math.round((unitsDone / units) * 100) : 0 };
   }
   /* ---- unlocking. ALL_STAGES_OPEN = true: every implemented stage and its final exam is open in any order.
      Completion (and the progress counters) still follow the rules: all lessons, module exams, the final exam and projects.
@@ -207,9 +211,12 @@
     const om = openMistakes().length;
     if (om >= 3) recs.push({ kind: 'revise', title: 'Practise your mistakes', reason: `${om} incorrect answers are waiting for review in the Revision Center.`, href: '#/revision' });
     weakLessons().slice(0, 2).forEach((w) => recs.push({ kind: 'revise', title: `Revise: ${w.lesson.title}`, reason: w.why, href: `#/lesson/${w.lesson.id}` }));
-    projects.forEach((p) => {
+    // required projects first; optional ones only when no required one is left
+    const needed = neededProjects(n);
+    const pool = needed.every((p) => projectStats(p).complete) ? projects : needed;
+    pool.forEach((p) => {
       const prereq = (p.after || []).every((mid) => moduleById[mid] && moduleStats(moduleById[mid]).complete);
-      if (prereq && !projectStats(p).complete) recs.push({ kind: 'project', title: p.title, reason: 'Prerequisite modules complete. Start building.', href: `#/project/${p.id}` });
+      if (prereq && !projectStats(p).complete) recs.push({ kind: 'project', title: p.title, reason: hasOptional(n) ? `${p.required ? 'Required' : 'Optional'} project. The modules it builds on are complete.` : 'Prerequisite modules complete. Start building.', href: `#/project/${p.id}` });
     });
     if (!next) {
       const pend = modules.find((m) => !m.lessons.every((l) => l.ready));
@@ -344,7 +351,7 @@
       ${link(`#/stage/${n}`, `🎯 Stage ${n} Overview`, view === 'stage' && (+arg || 1) === n)}
       ${link('#/revision', '🔁 Revision Center', view === 'revision', om ? `<span class="badge bad">${om}</span>` : '')}
       ${link(`#/projects/${n}`, `🛠 Stage ${n} Projects`, view === 'projects' || view === 'project')}
-      ${link(finalHref, `🏁 Stage ${n} Final Exam`, view === 'final-exam')}
+      ${stageStats(n).hasFinal ? link(finalHref, `🏁 Stage ${n} Final Exam`, view === 'final-exam') : ''}
       ${link('#/settings', '⚙️ Settings & Backup', view === 'settings')}
     </div>`;
     if (!stageUnlocked(n)) {
@@ -373,6 +380,8 @@
       html += `<div class="nav-group"><div class="nav-label">${n} · ${esc(st.S.title)}</div>${topics.map((t, i) => navTopic(t, i + 1)).join('')}</div>`;
     } else if (st.modules.length) {
       html += `<div class="nav-group"><div class="nav-label">${n} · ${esc(st.S.title)}</div>${st.modules.map((m) => `<a class="nav-link ${(view === 'module' || view === 'exam') && arg === m.id ? 'active' : ''}" href="#/module/${m.id}">${esc(m.title)}</a>`).join('')}</div>`;
+    } else if (st.projects.length) {
+      html += `<div class="nav-group"><div class="nav-label">${n} · ${esc(st.S.title)}</div>${st.projects.map((p) => `<a class="nav-link ${view === 'project' && arg === p.id ? 'active' : ''}" href="#/project/${p.id}"><span class="dot ${projectStats(p).complete ? 'done' : projectStats(p).pct ? 'started' : ''}"></span>${esc(p.title)}</a>`).join('')}</div>`;
     }
     sb.innerHTML = html;
   }
@@ -392,20 +401,20 @@
       <h1>${esc(S.title)}</h1>
       <p>${esc(S.objective)}</p>
       ${bar(ss.pct)}
-      <div class="small" style="margin-top:6px;opacity:.9">${ss.pct}% of Stage ${n} complete · ${ss.lessonsDone}/${ss.lessonsTotal} lessons · ${ss.modulesComplete}/${ss.modulesTotal} modules</div>
+      <div class="small" style="margin-top:6px;opacity:.9">${ss.pct}% of Stage ${n} complete · ${projectsOnly(n) ? `${ss.projDone}/${ss.projTotal} ${hasOptional(n) ? 'required ' : ''}projects` : `${ss.lessonsDone}/${ss.lessonsTotal} lessons · ${ss.modulesComplete}/${ss.modulesTotal} modules`}</div>
       <div class="btn-row">${first ? `<a class="btn" href="${first.href}">${first.kind === 'lesson' ? 'Continue: ' : ''}${esc(first.title)} →</a>` : ''}
       <a class="btn ghost" href="#/stage/${n}">Stage overview</a></div>
     </section>
     <div class="grid grid-4">
-      <div class="card stat"><div class="num">${ss.lessonsDone}</div><div class="lbl">Lessons completed</div></div>
+      <div class="card stat"><div class="num">${projectsOnly(n) ? allLessons.filter(lessonComplete).length : ss.lessonsDone}</div><div class="lbl">Lessons completed${projectsOnly(n) ? ' (all stages)' : ''}</div></div>
       <div class="card stat"><div class="num">${avg == null ? '–' : avg + '%'}</div><div class="lbl">Average best quiz score</div></div>
       <div class="card stat"><div class="num">${exercisesDoneCount()}</div><div class="lbl">Exercises completed</div></div>
       <div class="card stat"><div class="num">${om}</div><div class="lbl">Mistakes to review</div></div>
     </div>
     <h2>Recommended next</h2>
-    <div class="card" style="padding:6px 0">${recs.length ? recs.slice(0, 5).map((r) => `<a class="lesson-row" href="${r.href}"><span class="ln ${r.kind === 'revise' ? 'started' : ''}">${{ lesson: '▶', exam: '✎', revise: '↺', project: '🛠', pending: '…' }[r.kind]}</span><span class="lt"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.reason)}</span></span></a>`).join('') : '<div class="empty">Everything available is complete. Great work!</div>'}</div>
-    <h2>Stage ${n} topics</h2>
-    <div class="grid grid-2">${topics.length ? topics.map(topicCard).join('') : ST[n].modules.map(moduleCard).join('')}</div>
+    <div class="card" style="padding:6px 0">${recs.length ? recs.slice(0, 5).map((r) => `<a class="lesson-row" href="${r.href}"><span class="ln ${r.kind === 'revise' ? 'started' : ''}">${{ lesson: '▶', exam: '✎', revise: '↺', project: '🛠', pending: '…' }[r.kind]}</span><span class="lt"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.reason)}</span></span></a>`).join('') : `<div class="empty">${projectsOnly(n) && !ss.complete ? 'The projects of this stage build on modules you haven’t completed yet. You can open any project below at any time.' : 'Everything available is complete. Great work!'}</div>`}</div>
+    ${projectsOnly(n) ? projectGroups(n, 'h2') : `<h2>Stage ${n} topics</h2>
+    <div class="grid grid-2">${topics.length ? topics.map(topicCard).join('') : ST[n].modules.map(moduleCard).join('')}</div>`}
     <h2>Your AI Engineering roadmap</h2>
     <div class="card">${roadmapHtml(n)}</div>`;
     render(html, true);
@@ -441,7 +450,7 @@
     const reqs = [];
     if (modules.length) reqs.push([ss.modulesComplete === modules.length, `Complete every lesson (quiz ≥ ${PASS}% plus all exercises) and pass all ${modules.length} module exams (${ss.modulesComplete}/${modules.length})`]);
     if (ss.hasFinal) reqs.push([ss.finalPassed, `Pass the Stage ${n} comprehensive final exam (≥ ${PASS}%)`]);
-    if (projects.length) reqs.push([ss.projDone === projects.length, `Complete and self-review all projects against their acceptance criteria (${ss.projDone}/${projects.length})`]);
+    if (projects.length) reqs.push([ss.projDone === ss.projTotal, `Complete and self-review ${hasOptional(n) ? `the ${ss.projTotal} required projects` : 'all projects'} against their acceptance criteria (${ss.projDone}/${ss.projTotal})`]);
     const label = n === currentStage() ? 'Current learning stage' : ss.complete ? 'Complete' : earnedUnlock(n) ? 'Unlocked' : 'Preview (locked)';
     let html = `<div class="crumbs"><a href="#/">Dashboard</a> / Stage ${n}</div>
       <div class="eyebrow">Stage ${n} · ${label}</div><h1>${esc(S.title)}</h1>
@@ -449,7 +458,7 @@
       ${earnedUnlock(n) ? '' : `<div class="lock-note" style="margin-bottom:14px">👁 You are previewing a locked stage. Progress you make here is kept, and the stage unlocks for real once Stage ${n - 1} is complete.</div>`}
       <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>Stage progress</b><span class="badge ${ss.complete ? 'ok' : 'accent'}">${ss.pct}%</span></div>
       <div style="margin:10px 0 14px">${bar(ss.pct, ss.complete)}</div>
-      <div class="small muted" style="margin-bottom:6px">Completion requirements (a passing exam score alone is not mastery):</div>
+      <div class="small muted" style="margin-bottom:6px">Completion requirements${ss.hasFinal ? ' (a passing exam score alone is not mastery)' : ''}:</div>
       ${reqs.map(([met, t]) => `<div class="req ${met ? 'met' : ''}"><span class="ic">${met ? '✓' : ''}</span>${esc(t)}</div>`).join('')}
       ${ss.complete ? `<p><b>Stage ${n} is complete.${ST[n + 1] && !ALL_STAGES_OPEN ? ` Stage ${n + 1} is now unlocked.` : ''}</b></p>` : ''}</div>`;
     if (topics.length) {
@@ -464,7 +473,7 @@
     } else if (modules.length) {
       html += `<div class="part-title">Modules</div><div class="grid grid-2">${modules.map(moduleCard).join('')}</div>`;
     }
-    if (projects.length) html += `<div class="part-title">${topics.length || modules.length ? 'Cumulative Projects' : 'Projects'}</div><div class="grid grid-2">${projects.map(projectCard).join('')}</div>`;
+    if (projects.length) html += hasOptional(n) ? projectGroups(n) : `<div class="part-title">${topics.length || modules.length ? 'Cumulative Projects' : 'Projects'}</div><div class="grid grid-2">${projects.map(projectCard).join('')}</div>`;
     if (ss.hasFinal) html += `<div class="part-title">Stage assessment</div>
       <a class="card mod-card" href="${n === 1 ? '#/final-exam' : '#/final-exam/' + n}"><div class="mc-top"><span class="eyebrow" style="margin:0">Final</span>${ss.finalPassed ? '<span class="badge ok">Passed</span>' : ALL_STAGES_OPEN ? (S.finalExamReady ? '<span class="badge">Open</span>' : '<span class="badge">Coming soon</span>') : '<span class="badge">Locked until all module exams are passed</span>'}</div><div class="mc-title">${esc(finalTitle(n))}</div><div class="small muted">${esc(S.finalSummary || (n === 1 ? 'Python, data structures and algorithms, Git, the command line, HTTP and APIs, software design, and practical coding.' : 'Everything in this stage: concepts, code reading, debugging and integrative coding challenges.'))}</div></a>`;
     render(html, true);
@@ -479,6 +488,11 @@
   }
   function afterLabel(p) {
     const after = p.after || [];
+    // modules of other stages: name the stages, since module names alone wouldn't say where they are
+    if (after.length && after.every((mid) => moduleById[mid] && moduleById[mid].stage !== p.stage)) {
+      const ks = [...new Set(after.map((mid) => moduleById[mid].stage))].sort((a, b) => a - b);
+      return `Stage${ks.length > 1 ? 's' : ''} ${ks.length > 1 ? `${ks.slice(0, -1).join(', ')} and ${ks[ks.length - 1]}` : ks[0]}`;
+    }
     if (after.length && after.length === ST[p.stage].modules.length) return 'all module exams';
     const groups = []; // collapse "Python 1, Python 2, Python 3" into "Python 1–3"
     [...new Set(after.map(examShort))].forEach((sh) => {
@@ -523,6 +537,13 @@
     if (t.lessonObjs.length) html += `<h2>Lessons</h2>${lessonListHtml(t.lessonObjs)}`;
     html += `<h2>${t.exams && t.exams.length ? 'Exams for this part' : 'Assessed in'}</h2><div class="grid grid-2">${(t.exams && t.exams.length ? t.exams.map((e) => e.module) : mods.map((m) => m.id)).filter((mid) => moduleById[mid]).map(examCard).join('')}</div>`;
     render(html);
+  }
+  const projectsOnly = (n) => !ST[n].modules.length && ST[n].projects.length > 0;
+  // project cards of a stage; required and optional ones apart, if the stage marks any
+  function projectGroups(n, tag) {
+    const group = (title, list) => (list.length ? `${tag ? `<${tag}>${title}</${tag}>` : `<div class="part-title">${title}</div>`}<div class="grid grid-2">${list.map(projectCard).join('')}</div>` : '');
+    const list = ST[n].projects;
+    return hasOptional(n) ? group('Required projects', list.filter((p) => p.required)) + group('Optional projects', list.filter((p) => !p.required)) : group('Projects', list);
   }
   function projectCard(p) {
     const s = projectStats(p);
@@ -923,6 +944,10 @@
     const ss = stageStats(n);
     const allDone = ss.modulesComplete === st.modules.length;
     const crumbs = `<a href="#/">Dashboard</a> / <a href="#/stage/${n}">Stage ${n}</a> / Final exam`;
+    if (!ss.hasFinal) {
+      render(`<div class="crumbs">${crumbs}</div><h1>No final exam</h1><p>Stage ${n} is assessed through its <a href="#/projects/${n}">projects</a>.</p>`);
+      return;
+    }
     // with "Preview locked stages" on, the final exam opens even before the module exams are passed (for checking content)
     if (!S.finalExamReady || !(allDone || previewOn() || ALL_STAGES_OPEN)) {
       const desc = S.finalDescription || (n === 1 ? 'The final exam combines everything in Stage 1: conceptual questions, Python code interpretation, debugging tasks, data structures and algorithms problems, Git and command-line exercises, HTTP and API scenarios, software design questions and practical coding assignments.' : `The final exam combines everything in Stage ${n}: conceptual questions, code reading, debugging tasks and integrative coding challenges.`);
@@ -951,8 +976,8 @@
     if (!guard(n)) return;
     const list = ST[n].projects;
     render(`<div class="crumbs"><a href="#/">Dashboard</a> / <a href="#/stage/${n}">Stage ${n}</a> / Projects</div><div class="eyebrow">Stage ${n} · ${esc(stageName(n))}</div><h1>${ST[n].modules.length ? 'Cumulative Projects' : 'Projects'}</h1>
-      <p class="muted">Progressive projects that combine everything in the stage. Track milestones, tick off acceptance criteria and sign off each project once it genuinely meets them. All projects are required to complete Stage ${n}.</p>
-      ${list.length ? `<div class="grid grid-2">${list.map(projectCard).join('')}</div>` : '<div class="card empty">This stage has no projects yet.</div>'}`, true);
+      <p class="muted">${ST[n].modules.length ? 'Progressive projects that combine everything in the stage.' : 'Real-world projects that combine everything you have learned.'} Track milestones, tick off acceptance criteria and sign off each project once it genuinely meets them. ${hasOptional(n) ? `The ${neededProjects(n).length} required projects complete Stage ${n}; the others are optional.` : `All projects are required to complete Stage ${n}.`}</p>
+      ${hasOptional(n) ? projectGroups(n) : list.length ? `<div class="grid grid-2">${list.map(projectCard).join('')}</div>` : '<div class="card empty">This stage has no projects yet.</div>'}`, true);
   }
   function viewProject(pid) {
     const p = projectById[pid]; if (!p) return notFound();
@@ -960,7 +985,7 @@
     const r = projectRec(pid); const s = projectStats(p);
     const prereq = (p.after || []).filter((mid) => moduleById[mid]).map((mid) => { const m = moduleById[mid]; const done = moduleStats(m).complete; return `<a href="#/exam/${mid}" class="badge ${done ? 'ok' : ''}">${done ? '✓ ' : ''}${esc(examTitle(mid))}</a>`; }).join(' ');
     let html = `<div class="crumbs"><a href="#/">Dashboard</a> / <a href="#/projects/${p.stage}">Stage ${p.stage} Projects</a> / ${esc(p.label || '')}</div>
-      <div class="eyebrow">${esc(p.label || 'Project')}</div><h1>${esc(p.title)}</h1>
+      <div class="eyebrow">${esc(p.label || 'Project')}${hasOptional(p.stage) ? (p.required ? ' · Required' : ' · Optional') : ''}</div><h1>${esc(p.title)}</h1>
       <p class="muted">${esc(p.tagline || '')}</p>
       <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Project progress</b><span class="badge ${s.complete ? 'ok' : 'accent'}">${s.complete ? 'Complete' : s.pct + '%'}</span></div><div style="margin-top:10px">${bar(s.pct, s.complete)}</div>
       ${prereq ? `<p class="small" style="margin-bottom:0">Recommended after: ${prereq}</p>` : ''}${(p.draws || []).length ? `<p class="small" style="margin-bottom:0">Draws on: ${p.draws.map((k) => `<a class="badge" href="#/stage/${k}">Stage ${k}: ${esc(stageName(k))}</a>`).join(' ')}</p>` : ''}</div>
@@ -1072,7 +1097,7 @@
       <div class="card"><h3 style="margin-top:0">Your progress</h3><p class="muted">Progress is saved automatically in this browser (local storage). It survives restarts, but clearing browser data or switching browsers or computers will not carry it over. Export a backup now and then.</p>
       <div class="btn-row"><button class="btn primary" data-a="export">⬇ Export progress (.json)</button><label class="btn">⬆ Import progress<input type="file" accept="application/json,.json" hidden data-a="import"></label><button class="btn" data-a="reset" style="color:var(--bad)">Reset all progress</button></div>
       <p class="small muted">Started ${fmtDate(P.created)}. Includes quiz attempts, exercise completion, mistakes, exam results and project milestones. Your exercise code is stored separately and is included in the export.</p></div>
-      ${ALL_STAGES_OPEN ? `<div class="card"><h3 style="margin-top:0">All stages are open</h3><p class="muted">Every stage whose lessons are published, and its final exam, can be opened in any order. A stage still counts as complete only when all its lessons and module exams, its final exam and all its projects are done, and the progress counters work exactly as before.</p></div>` : `<div class="card"><h3 style="margin-top:0">Preview locked stages</h3><p class="muted">Opens every implemented stage even before the previous one is complete, so you can look at upcoming content. Unlocking for real still follows the completion rules, and the stage progress counters are not affected.</p>
+      ${ALL_STAGES_OPEN ? `<div class="card"><h3 style="margin-top:0">All stages are open</h3><p class="muted">Every stage whose lessons are published, and its final exam, can be opened in any order. A stage still counts as complete only when all its lessons and module exams, its final exam and all its projects (or those marked as required) are done, and the progress counters work exactly as before.</p></div>` : `<div class="card"><h3 style="margin-top:0">Preview locked stages</h3><p class="muted">Opens every implemented stage even before the previous one is complete, so you can look at upcoming content. Unlocking for real still follows the completion rules, and the stage progress counters are not affected.</p>
       <label class="done-toggle"><input type="checkbox" data-a="preview" ${previewOn() ? 'checked' : ''}> Preview locked stages</label></div>`}
       <div class="card"><h3 style="margin-top:0">Running Python</h3><p class="muted">Runnable examples and exercises execute in your browser with Pyodide (CPython compiled to WebAssembly), loaded on first use from cdn.jsdelivr.net. This needs an internet connection the first time. Everything else in the academy works offline.</p>
       <div class="btn-row"><button class="btn" data-a="warm">Load Python now</button><span class="small muted" id="warmStatus"></span></div></div>`);

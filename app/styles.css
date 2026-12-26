@@ -255,6 +255,8 @@ a.lesson-row:hover { background: var(--surface-2); text-decoration: none; }
 .t-nd { color: #d2a8ff; }
 .t-s, .t-s1, .t-s2, .t-sd, .t-sa, .t-sb, .t-sc, .t-sh, .t-si, .t-sx, .t-se { color: #a5d6ff; }
 .t-sd { color: #8b949e; }
+/* neighbouring Arabic strings keep their order in a line of code */
+.t-s, .t-s1, .t-s2 { unicode-bidi: isolate; }
 .t-si { color: #79c0ff; }
 .t-mi, .t-mf, .t-m, .t-mh, .t-mo, .t-mb, .t-il { color: #79c0ff; }
 .t-c, .t-c1, .t-cm, .t-ch, .t-cs { color: #8b949e; font-style: italic; }

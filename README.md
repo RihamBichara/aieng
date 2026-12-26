@@ -1,6 +1,6 @@
 # AI Engineering Academy
 
-A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals**, **Stage 2: Mathematics & ML Foundations**, **Stage 3: Data Engineering & Processing**, **Stage 4: Deep Learning & Neural Networks**, **Stage 5: Deep Learning Frameworks**, **Stage 6: LLM Fundamentals**, **Stage 7: LLM APIs & Model Integration**, **Stage 8: Prompt & Context Engineering**, **Stage 9: Embeddings & Vector Databases**, **Stage 10: Retrieval-Augmented Generation (RAG)**, **Stage 11: AI Agents & Agentic Systems**, **Stage 12: AI Frameworks & Orchestration**, **Stage 13: Model Fine-Tuning & Adaptation**, **Stage 14: Multimodal AI Engineering**, **Stage 15: AI Evaluation & Testing**, **Stage 16: AI Infrastructure & Inference Engineering** and **Stage 17: Backend Engineering for AI** have full content. All stages with content are open in any order (completion still follows the rules below), and later stages show their topic outline until their lessons are written.
+A self-paced, interactive academy for becoming an AI engineer. It shows the full 23-stage roadmap. **Stage 1: Programming Fundamentals**, **Stage 2: Mathematics & ML Foundations**, **Stage 3: Data Engineering & Processing**, **Stage 4: Deep Learning & Neural Networks**, **Stage 5: Deep Learning Frameworks**, **Stage 6: LLM Fundamentals**, **Stage 7: LLM APIs & Model Integration**, **Stage 8: Prompt & Context Engineering**, **Stage 9: Embeddings & Vector Databases**, **Stage 10: Retrieval-Augmented Generation (RAG)**, **Stage 11: AI Agents & Agentic Systems**, **Stage 12: AI Frameworks & Orchestration**, **Stage 13: Model Fine-Tuning & Adaptation**, **Stage 14: Multimodal AI Engineering**, **Stage 15: AI Evaluation & Testing**, **Stage 16: AI Infrastructure & Inference Engineering**, **Stage 17: Backend Engineering for AI**, **Stage 18: MLOps & LLMOps**, **Stage 19: Cloud & DevOps**, **Stage 20: AI Security & Responsible AI**, **Stage 21: AI System Design & Architecture**, **Stage 22: Build Real-World Projects** and **Stage 23: Career Preparation** have full content, so **all 23 stages are complete**. They're open in any order (completion still follows the rules below).
 
 ## Open it
 
@@ -34,6 +34,12 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 | Stage 15 complete | All 5 modules + the Stage 15 final exam + all 3 projects signed off |
 | Stage 16 complete | All 5 modules + the Stage 16 final exam + all 3 projects signed off |
 | Stage 17 complete | All 5 modules + the Stage 17 final exam + all 3 projects signed off |
+| Stage 18 complete | All 5 modules + the Stage 18 final exam + all 3 projects signed off |
+| Stage 19 complete | All 5 modules + the Stage 19 final exam + all 3 projects signed off |
+| Stage 20 complete | All 5 modules + the Stage 20 final exam + all 3 projects signed off |
+| Stage 21 complete | All 5 modules + the Stage 21 final exam + all 3 projects signed off |
+| Stage 22 complete | The 5 required projects signed off (8 more are optional; there are no lessons and no exam) |
+| Stage 23 complete | All 5 modules + the Stage 23 final exam + all 3 projects signed off (the work counts, not whether there's a job offer) |
 | Unlocking | Every stage with content, and its final exam, is open from the start (`ALL_STAGES_OPEN` in `app/app.js`; set it to `false` for sequential unlocking, where Stage N + 1 opens when Stage N is complete) |
 
 - Quiz attempts, best scores, every incorrect answer, exercise completion, exam results (with weak concepts) and project milestones are **saved automatically** in your browser's local storage. Your exercise code is saved too.
@@ -337,6 +343,101 @@ Double-click **`index.html`** (or drag it into Chrome, Edge, Firefox or Safari).
 - Versions and defaults are dated December 2026.
 - The audit with coverage matrix and verification numbers is in [`docs/STAGE-17-AUDIT.md`](docs/STAGE-17-AUDIT.md); the plan is in [`docs/STAGE-17-PLAN.md`](docs/STAGE-17-PLAN.md); the handover for Stages 18–23 is [`docs/HANDOVER-Stages-18-to-23.md`](docs/HANDOVER-Stages-18-to-23.md).
 
+## Current content: Level 18 complete
+
+- **All 5 modules of Level 18: 28 lessons**, same 11-part structure, on the time after the first experiment: runs that can be repeated, versions of prompts, models and data, traces, costs, drift, and a pipeline that checks and delivers each change. Mechanisms are built in Python and run in the browser, with simulated time. Snippets for MLflow, Weights & Biases, Langfuse, LangSmith, DVC, OpenTelemetry and others are for your own computer; none needs an account.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Runs You Can Trust (lifecycle, features, run records, fair comparisons, MLflow) | 6 |
+  | 2 Tools for Runs and Traces (Weights & Biases, searches, Langfuse, LangSmith) | 5 |
+  | 3 Versions of Everything (prompt contracts, releases, registry, champion and challenger, DVC) | 6 |
+  | 4 Seeing What Happens (traces, metrics and alarms, costs, drift, late labels) | 6 |
+  | 5 Changes Without Fear (pipelines, delivery, evaluation gates, tests from errors, retraining) | 5 |
+
+- Five module exams and the **Stage 18 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a laboratory notebook that can't lie, a night shift with secret faults, and the way from commit to user and back. These run on your own computer.
+- Versions and defaults are dated December 2026.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-18-AUDIT.md`](docs/STAGE-18-AUDIT.md); the plan is in [`docs/STAGE-18-PLAN.md`](docs/STAGE-18-PLAN.md); the handover for Stages 19–23 is [`docs/HANDOVER-Stages-19-to-23.md`](docs/HANDOVER-Stages-19-to-23.md).
+
+## Current content: Level 19 complete
+
+- **All 5 modules of Level 19: 28 lessons**, same 11-part structure, on where AI applications run: rented storage and computers, managed services on three clouds, containers, Kubernetes, infrastructure as text, and GPUs, load and failure. Mechanisms are built in Python and run in the browser, with simulated time. Snippets for boto3, Docker, Kubernetes, GitHub Actions and Terraform are for your own computer. No cloud account is needed.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Renting Computers and Storage (S3, EC2, spot machines, Lambda, events) | 6 |
+  | 2 Managed Services on Three Clouds (ECS and EKS, SageMaker, Google Cloud, Vertex AI, Azure) | 5 |
+  | 3 Containers and Kubernetes (images, processes, controllers, scheduler, updates, network) | 6 |
+  | 4 Infrastructure as Text (workflows, delivery, previews, plan, state) | 6 |
+  | 5 GPUs, Load and Failure (choice and price, interruptible training, scaling, slow starts, regions) | 5 |
+
+- Five module exams and the **Stage 19 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a cluster in a notebook, everything from one repository, and a platform that survives a bad day. These run on your own computer.
+- Versions, limits and prices are dated December 2026.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-19-AUDIT.md`](docs/STAGE-19-AUDIT.md); the plan is in [`docs/STAGE-19-PLAN.md`](docs/STAGE-19-PLAN.md); the handover for Stages 20–23 is [`docs/HANDOVER-Stages-20-to-23.md`](docs/HANDOVER-Stages-20-to-23.md).
+
+## Current content: Level 20 complete
+
+- **All 5 modules of Level 20: 28 lessons**, same 11-part structure, on protecting AI applications and the people they affect: attacks through text, data that must not get out, tools and foreign models, unfair or unexplained decisions, rules and guardrails. The content is **defensive**: attacks are explained by family, with harmless toy targets, and every lesson is about how to notice and stop them. Mechanisms are built in Python and run in the browser; snippets for Presidio, cryptography, scikit-learn, SHAP and others are for your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Attacks Through Text (hidden instructions, labels, learning attackers, jailbreaks, red teams) | 5 |
+  | 2 Data That Must Not Get Out (ways out, memorisation, keys, deletion, finding and replacing personal data, anonymity) | 7 |
+  | 3 Tools, Walls and Foreign Models (rights, outputs, sandboxes, pickles, signatures) | 6 |
+  | 4 Attacked, Unfair, Unexplained (adversarial examples, poisoning, fairness, explanations) | 6 |
+  | 5 Rules and Guardrails (EU AI Act, evidence, categories and thresholds, streams) | 4 |
+
+- Five module exams and the **Stage 20 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: an assistant nobody can turn, a second look at a decision about people, and an application ready for the audit. These run on your own computer.
+- Laws, dates and versions are as of December 2026. The lessons on law aren't legal advice.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-20-AUDIT.md`](docs/STAGE-20-AUDIT.md); the plan is in [`docs/STAGE-20-PLAN.md`](docs/STAGE-20-PLAN.md); the handover for Stages 21–23 is [`docs/HANDOVER-Stages-21-to-23.md`](docs/HANDOVER-Stages-21-to-23.md).
+
+## Current content: Level 21 complete
+
+- **All 5 modules of Level 21: 28 lessons**, same 11-part structure, on the questions that come before building: how big does it get, which parts are needed, what breaks first, what does it cost, and why this design and not another one? Each lesson goes from a bad design through its problem to a better one and its trade-offs. Calculators, planners and simulations are built in Python and run in the browser; snippets for SimPy, PostgreSQL with pgvector, Redis, tenacity, SciPy and others are for your own computer.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 From a Wish to a Design (estimates, bottlenecks, RAG and agent designs) | 6 |
+  | 2 Many Models, Many Customers (routing, quotas, tenants, noisy neighbours, caches) | 6 |
+  | 3 Data and Work, Spread Out (stores, shards, large runs, workers, failures) | 6 |
+  | 4 Cheaper, Faster, Bigger (cost models, time budgets, tails, limits of growth, cells) | 6 |
+  | 5 Reliable, and Decided with Reasons (nines, targets, decisions under uncertainty, reviews) | 4 |
+
+- **Designs on paper:** the last exercise of each module is a written design. You assess it yourself with a rubric and compare it with a model answer. All the other exercises are checked automatically.
+- Five module exams and the **Stage 21 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: two designs and one decision, a system that you break on purpose, and a platform for a hundred teams. These run on your own computer.
+- Prices and loads in the lessons are invented and labelled so. Product facts are as of December 2026.
+- The audit with coverage matrix and verification numbers is in [`docs/STAGE-21-AUDIT.md`](docs/STAGE-21-AUDIT.md); the plan is in [`docs/STAGE-21-PLAN.md`](docs/STAGE-21-PLAN.md); the handover for Stages 22–23 is [`docs/HANDOVER-Stages-22-to-23.md`](docs/HANDOVER-Stages-22-to-23.md).
+
+## Current content: Level 22 complete
+
+- **13 real-world projects**, one for each roadmap topic, without lessons or exams. **Required:** Production-Ready RAG System, AI Customer Support Agent, Custom LLM Fine-Tuning Pipeline, AI Model Evaluation Platform, End-to-End Production AI SaaS. The other eight are optional.
+- **Suggested order:** RAG system → evaluation platform → support agent → fine-tuning pipeline → SaaS. The evaluation platform then measures the others, and the SaaS can turn one of them into a product.
+- Every project has one number that decides about success, five milestones (wish and number, smallest version, one change at a time, break it, show it), acceptance criteria that can be observed, links to the lessons it builds on, and a way to do it **without paid calls or a cloud account**.
+- **To change which projects are required,** edit `required: true` in `content-src/projects-stage22.yaml` and rebuild. If a stage marks no project, all of its projects are required.
+- The audit is in [`docs/STAGE-22-AUDIT.md`](docs/STAGE-22-AUDIT.md); the plan is in [`docs/STAGE-22-PLAN.md`](docs/STAGE-22-PLAN.md); the handover for Stage 23 is [`docs/HANDOVER-Stage-23.md`](docs/HANDOVER-Stage-23.md).
+
+## Current content: Level 23 complete
+
+- **All 5 modules of Level 23: 25 lessons**, same 11-part structure, on the way from the course into work, for the job market in **Saudi Arabia, in Arabic and English**.
+
+  | Module | Lessons |
+  |---|---|
+  | 1 Two Minutes to Convince (portfolio, README, resume, advertisements) | 4 |
+  | 2 Code While Somebody Watches (thinking aloud, patterns, AI tasks, SQL, reviews) | 5 |
+  | 3 Explain It, Design It (foundations, LLM questions, design interviews) | 4 |
+  | 4 Systems, Numbers, Stories (diagnosis, estimates, case studies, own failures) | 6 |
+  | 5 Out into the World (open source, articles, building in public, search, offers and fraud) | 6 |
+
+- **Practice you assess yourself:** 29 of the 75 exercises are written or spoken, with a rubric and a model answer. The other 46 are checked automatically.
+- Five module exams and the **Stage 23 final exam** (40 questions + 4 integrative challenges).
+- **3 projects**: a portfolio that a stranger understands, eight mock interviews, and a four-week search. Nothing has to be sent or published to complete them.
+- People and companies in the examples are invented. Country facts stand in boxes "In Saudi Arabia" with a date. They're pointers, not legal advice.
+- The audit is in [`docs/STAGE-23-AUDIT.md`](docs/STAGE-23-AUDIT.md); the plan is in [`docs/STAGE-23-PLAN.md`](docs/STAGE-23-PLAN.md). **What has to be refreshed, and when,** is in [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
+
 ## Folder layout
 
 ```
@@ -362,6 +463,12 @@ content-src/            the lesson sources: edit these
   projects-stage15.yaml Stage 15 projects
   projects-stage16.yaml Stage 16 projects
   projects-stage17.yaml Stage 17 projects
+  projects-stage18.yaml Stage 18 projects
+  projects-stage19.yaml Stage 19 projects
+  projects-stage20.yaml Stage 20 projects
+  projects-stage21.yaml Stage 21 projects
+  projects-stage22.yaml Stage 22 projects (required and optional; the stage has no lessons)
+  projects-stage23.yaml Stage 23 projects
   stage1/m01/*.md       one file per lesson, plus exam.md (m01 … m12)
   stage1/final-exam.md  the Stage 1 final exam
   stage2/s02-m01/*.md   Stage 2 lessons (s02-m01 … s02-m05), each module with exam.md
@@ -396,7 +503,17 @@ content-src/            the lesson sources: edit these
   stage16/final-exam.md the Stage 16 final exam (id stage16-final)
   stage17/s17-m01/*.md  Stage 17 lessons (s17-m01 … s17-m05), each module with exam.md
   stage17/final-exam.md the Stage 17 final exam (id stage17-final)
-docs/                   audits, plans, coverage matrices and the handover
+  stage18/s18-m01/*.md  Stage 18 lessons (s18-m01 … s18-m05), each module with exam.md
+  stage18/final-exam.md the Stage 18 final exam (id stage18-final)
+  stage19/s19-m01/*.md  Stage 19 lessons (s19-m01 … s19-m05), each module with exam.md
+  stage19/final-exam.md the Stage 19 final exam (id stage19-final)
+  stage20/s20-m01/*.md  Stage 20 lessons (s20-m01 … s20-m05), each module with exam.md
+  stage20/final-exam.md the Stage 20 final exam (id stage20-final)
+  stage21/s21-m01/*.md  Stage 21 lessons (s21-m01 … s21-m05), each module with exam.md
+  stage21/final-exam.md the Stage 21 final exam (id stage21-final)
+  stage23/s23-m01/*.md  Stage 23 lessons (s23-m01 … s23-m05), each module with exam.md
+  stage23/final-exam.md the Stage 23 final exam (id stage23-final)
+docs/                   audits, plans, coverage matrices, MAINTENANCE.md and the old handovers
 tools/build.py          compiles content-src → data (data/curriculum.js, data/stageN/*.js)
 tools/verify_content.py runs every code example and checks every exercise (solution passes, bare starter fails)
 tools/check_exam.py     checks exam challenges against a private solutions file (never shipped)
